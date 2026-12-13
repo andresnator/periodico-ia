@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap"]</script>
+<head><script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@500;600;700&display=swap&subset=latin,latin-ext"]</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Compilado — Edición de prueba 2026-12-13</title>
 <meta name="description" content="Periódico diario de desarrollo de software, agentes e IA explicado en lenguaje sencillo.">
+<script>/* Tema antes del primer pintado: preferencia guardada o la del sistema */
+(function(){var m=null;try{m=localStorage.getItem('compilado:edicion');}catch(e){}
+if(m!=='noche'&&m!=='dia'){m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'noche':'dia';}
+document.documentElement.dataset.edicion=m;document.documentElement.style.colorScheme=m==='noche'?'dark':'light';
+if('scrollRestoration' in history)history.scrollRestoration='manual';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@500;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
 <style>
 /* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
    Put this @layer first; product CSS outside the layer wins ordinary layout rules.
@@ -69,6 +74,33 @@
 }
 :root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
 /* /OD-LAYOUT-PRIMITIVES v1 */
+
+/* ======================= Vista de artículo a pantalla completa ======================= */
+.vista-articulo { position: fixed; inset: 0; z-index: 50; background: var(--paper); color: var(--ink);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.vista-articulo[hidden] { display: none !important; }
+html.leyendo, html.leyendo body { overflow: hidden; }
+.vista-articulo__barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4); padding-top: max(var(--sp-2), env(safe-area-inset-top));
+  background: var(--paper); border-bottom: 1px solid var(--rule); }
+.volver-btn { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-4);
+  border: 1px solid var(--ink); background: var(--paper-2); color: var(--ink); cursor: pointer;
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600; }
+.volver-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.vista-articulo__marca { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin-left: auto; padding-right: 56px; }
+.vista-articulo .sheet__body { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-4) var(--sp-8); max-height: none; overflow: visible; }
+.vista-articulo .sheet__kicker, .vista-articulo .sheet__title { padding-right: 0; }
+.vista-articulo .sheet__title { font-size: clamp(30px, 5vw, 48px); }
+/* Botón de tema siempre visible */
+.tema-btn { position: fixed; z-index: 60; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top));
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 20px; line-height: 1; }
+.tema-btn:focus-visible, .volver-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Diagramas SVG con colores fijos: en noche se presentan sobre una lámina clara */
+html[data-edicion="noche"] .sheet__text svg, html[data-edicion="noche"] .lead__body svg, html[data-edicion="noche"] .rich svg {
+  background: #f4f2ec; border-radius: 6px; padding: 8px; }
+html[data-edicion="noche"] img { filter: brightness(.92); }
 </style>
 <style data-od-inline-asset="styles.css">/* =========================================================
    EL CIRCUITO — diario de tecnología
@@ -92,9 +124,9 @@
   --focus:      #0b57d0;
 
   /* tipografía */
-  --font-display: "Bodoni Moda", "Iowan Old Style", "Hoefler Text", Georgia, "Times New Roman", serif;
-  --font-text:    "Spectral", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-meta:    "Archivo Narrow", "Helvetica Neue", "Arial Narrow", system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Hoefler Text", Georgia, "Times New Roman", serif;
+  --font-text:    "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-meta:    "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
 
   /* ritmo: múltiplos de 4 */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
@@ -261,7 +293,7 @@ img { max-width: 100%; }
 
 .logo {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(40px, 8.5vw, 96px);
   line-height: .92;
   letter-spacing: -.02em;
@@ -396,7 +428,7 @@ img { max-width: 100%; }
 .lead__body p:first-of-type::first-letter {
   float: left;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: 4.1em;
   line-height: .78;
   padding-right: .06em;
@@ -492,7 +524,7 @@ img { max-width: 100%; }
 
 .dato__stat { --od-gap: var(--sp-2); }
 .dato__figure {
-  font-family: var(--font-display); font-weight: 900;
+  font-family: var(--font-display); font-weight: 800;
   font-size: clamp(44px, 5vw, 60px); line-height: 1;
   color: var(--accent);
 }
@@ -651,7 +683,7 @@ html[data-edicion="noche"] .market__num--up { color: #5fd08a; }
   display: grid; gap: var(--sp-3); align-content: start;
 }
 .colophon__logo {
-  font-family: var(--font-display); font-weight: 900;
+  font-family: var(--font-display); font-weight: 800;
   font-size: 28px; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink);
 }
 .colophon__note { border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
@@ -965,15 +997,14 @@ html[data-edicion="noche"] .market__num--up { color: #5fd08a; }
 </footer>
 
 <!-- ============ Diálogos ============ -->
-<dialog class="sheet" id="dialogo-articulo" aria-labelledby="dlg-titulo">
-  <form method="dialog" class="sheet__close-form">
-    <button class="sheet__close" value="cerrar">
-      <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-      <span class="sr-only">Cerrar el artículo</span>
-    </button>
-  </form>
-  <div class="sheet__body" id="dlg-cuerpo"></div>
-</dialog>
+<section class="vista-articulo" id="vista-articulo" hidden aria-labelledby="dlg-titulo">
+  <div class="vista-articulo__barra">
+    <button type="button" class="volver-btn" id="volver-articulo">← Volver</button>
+    <span class="vista-articulo__marca">El Compilado</span>
+  </div>
+  <article class="sheet__body" id="dlg-cuerpo"></article>
+</section>
+<button type="button" class="tema-btn" id="tema-flotante" aria-label="Cambiar a modo noche" title="Modo día/noche">🌙</button>
 
 <dialog class="sheet sheet--narrow" id="dialogo-recortes" aria-labelledby="dlg-recortes-titulo">
   <form method="dialog" class="sheet__close-form">
@@ -1411,7 +1442,7 @@ function pintarRecortes() {
    7. Diálogo de artículo
    --------------------------------------------------------- */
 
-function abrirArticulo(id) {
+function abrirArticulo(id, desdeHistoria) {
   const articulo = ARTICULOS.find((a) => a.id === id);
   if (!articulo) return;
   estado.ultimoDisparadorId = id;
@@ -1429,11 +1460,33 @@ function abrirArticulo(id) {
       
     '</div>';
 
-  const dialogo = $('#dialogo-articulo');
-  if (!dialogo.open) dialogo.showModal();
-  // El foco se coloca con el diálogo ya visible.
+  const vista = $('#vista-articulo');
+  if (vista.hidden) estado.scrollGuardado = window.scrollY;
+  vista.hidden = false;
+  document.documentElement.classList.add('leyendo');
+  vista.scrollTop = 0;
+  if (desdeHistoria !== true && location.hash !== '#articulo-' + id) {
+    history.pushState({ articulo: id, scroll: estado.scrollGuardado }, '', '#articulo-' + id);
+  }
   const titulo = $('#dlg-titulo');
-  if (titulo) titulo.focus();
+  if (titulo) titulo.focus({ preventScroll: true });
+}
+
+function cerrarVista() {
+  const vista = $('#vista-articulo');
+  if (vista.hidden) return;
+  vista.hidden = true;
+  document.documentElement.classList.remove('leyendo');
+  const y = estado.scrollGuardado || 0;
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  devolverFoco();
+}
+
+function rutaActual() {
+  const m = location.hash.match(/^#articulo-(.+)$/);
+  if (m) abrirArticulo(decodeURIComponent(m[1]), true);
+  else cerrarVista();
 }
 
 /* El disparador se busca por su id estable. Si el filtro lo ha retirado de
@@ -1447,7 +1500,7 @@ function devolverFoco() {
       const contenedor = nodo.closest('dialog');
       return !contenedor || contenedor.open;
     });
-    if (disparador) { disparador.focus(); return; }
+    if (disparador) { disparador.focus({ preventScroll: true }); return; }
   }
   const buscador = $('#buscador');
   if (buscador) buscador.focus();
@@ -1530,14 +1583,17 @@ function enviarBoletin() {
    10. Edición de noche
    --------------------------------------------------------- */
 
-function aplicarEdicion(modo) {
+function aplicarEdicion(modo, guardar) {
   const esNoche = modo === 'noche';
   document.documentElement.dataset.edicion = esNoche ? 'noche' : 'dia';
   const boton = $('#modo-noche');
   const texto = $('#modo-noche-texto');
   if (boton) boton.setAttribute('aria-pressed', esNoche ? 'true' : 'false');
   if (texto) texto.textContent = esNoche ? 'Edición de día' : 'Edición de noche';
-  almacen.setItem('compilado:edicion', esNoche ? 'noche' : 'dia');
+  document.documentElement.style.colorScheme = esNoche ? 'dark' : 'light';
+  const flot = $('#tema-flotante');
+  if (flot) { flot.textContent = esNoche ? '☀️' : '🌙'; flot.setAttribute('aria-label', esNoche ? 'Cambiar a modo día' : 'Cambiar a modo noche'); }
+  if (guardar !== false) almacen.setItem('compilado:edicion', esNoche ? 'noche' : 'dia');
 }
 
 /* ---------------------------------------------------------
@@ -1545,7 +1601,7 @@ function aplicarEdicion(modo) {
    --------------------------------------------------------- */
 
 function recuperarPreferencias() {
-  aplicarEdicion(almacen.getItem('compilado:edicion') === 'noche' ? 'noche' : 'dia');
+  aplicarEdicion(document.documentElement.dataset.edicion === 'noche' ? 'noche' : 'dia', false);
   try {
     const crudo = almacen.getItem('compilado:recortes');
     if (crudo) {
@@ -1680,10 +1736,21 @@ function iniciar() {
     if (inicio) inicio.focus();
   });
 
-  $('#dialogo-articulo').addEventListener('close', devolverFoco);
+  $('#volver-articulo').addEventListener('click', () => {
+    if (history.state && history.state.articulo) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); cerrarVista(); }
+  });
+  window.addEventListener('popstate', rutaActual);
+  window.addEventListener('hashchange', rutaActual);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('#vista-articulo').hidden) $('#volver-articulo').click(); });
+  $('#tema-flotante').addEventListener('click', () => {
+    const esNoche = document.documentElement.dataset.edicion === 'noche';
+    aplicarEdicion(esNoche ? 'dia' : 'noche');
+  });
+  if (/^#articulo-/.test(location.hash)) { estado.scrollGuardado = 0; rutaActual(); }
   $('#dialogo-recortes').addEventListener('close', () => {
     // Si se cerró para abrir una pieza, el foco ya pertenece al artículo.
-    if ($('#dialogo-articulo').open) return;
+    if (!$('#vista-articulo').hidden) return;
     const boton = $('#abrir-recortes');
     if (boton) boton.focus();
   });
