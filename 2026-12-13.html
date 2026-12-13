@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Diario de la IA — 13 de diciembre de 2026</title>
+<style>
+  :root{--ink:#1d1d1f;--muted:#5f6368;--accent:#b3261e;--paper:#fbf8f1;--rule:#d8d2c4;--box:#f1ece0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 20px 60px}
+  header.mast{text-align:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:8px}
+  .mast h1{font-size:46px;letter-spacing:1px;margin:0;font-family:"Old English Text MT",Georgia,serif}
+  .mast .sub{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:2px}
+  .edition{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule);padding:4px 0 8px;margin-bottom:18px;flex-wrap:wrap;gap:6px}
+  .test{background:#fff3cd;border:1px solid #e0c36a;padding:8px 12px;font-size:14px;margin-bottom:18px}
+  h2.section{font-family:Helvetica,Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);border-top:2px solid var(--ink);padding-top:6px;margin:34px 0 10px}
+  article{border-bottom:1px solid var(--rule);padding:12px 0 16px}
+  article h3{font-size:24px;line-height:1.25;margin:4px 0 8px}
+  article.lead h3{font-size:32px}
+  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .sources{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:6px}
+  .sources a,.terms a{color:#1a5fb4}
+  .terms{font-size:14px;background:var(--box);padding:8px 12px;border-left:3px solid var(--accent);margin-top:8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}.mast h1{font-size:34px}}
+  figure{margin:14px 0;background:#fff;border:1px solid var(--rule);padding:10px}
+  figcaption{font-size:13px;color:var(--muted);font-family:Helvetica,Arial,sans-serif;margin-top:6px}
+  .why{font-style:italic}
+  .reco{background:#fff;border:1px solid var(--rule);padding:14px 18px;margin:12px 0}
+  .reco h3{margin-top:0;font-size:20px}
+  footer{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted);font-family:Helvetica,Arial,sans-serif}
+  footer li{margin:3px 0}
+  .warn{color:#8a4b00}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="sub">Inteligencia artificial y avances tecnológicos, explicados en sencillo</div>
+  <h1>El Diario de la IA</h1>
+</header>
+<div class="edition">
+  <span>Domingo, 13 de diciembre de 2026</span>
+  <span>Edición diaria · Periodo: 12 dic 14:03 → 13 dic 14:03 (CET)</span>
+  <span>Fuentes: Hacker News · InfoQ · DZone · Thoughtworks · YouTube</span>
+</div>
+<div class="test">🧪 <strong>Edición de prueba.</strong> Es la primera edición: no había ediciones anteriores, así que cubre las últimas 24 horas. A partir de ahora cada número recogerá todo lo publicado desde el anterior.</div>
+
+<!-- ===================== PORTADA ===================== -->
+<h2 class="section">Portada · IA y matemáticas</h2>
+<article class="lead">
+  <div class="kicker">Investigación · OpenAI · Matemáticas</div>
+  <h3>Una IA de OpenAI publica de golpe pruebas de famosos problemas matemáticos, y un matemático del MIT comprueba una de ellas con ayuda de otra IA</h3>
+  <p>OpenAI ha subido a un repositorio público (<a href="https://github.com/openai/math">openai/math</a>) <strong>748 manuscritos</strong> matemáticos escritos por un modelo interno sin nombre. Entre ellos hay propuestas de prueba para problemas que llevan décadas abiertos: la <strong>conjetura abc</strong>, la <strong>conjetura de Schanuel</strong>, la independencia algebraica de los valores de la función zeta en números impares y la <strong>hipótesis de Riemann extendida</strong> (ERH). Los tres primeros enlaces llegaron a la portada de Hacker News el sábado; el de la conjetura abc fue de lo más comentado del día (más de 500 comentarios).</p>
+  <p>La propia OpenAI advierte que esto es “datos de investigación en bruto”, no artículos pulidos: <strong>no todos tienen verificación formal</strong> y algunos “podrían tener errores”. Lo realmente interesante es cómo se comprueban. Muchos vienen acompañados de una prueba escrita en <a href="https://es.wikipedia.org/wiki/Lean_(asistente_de_pruebas)">Lean</a>, un lenguaje en el que un programa revisa paso a paso que la demostración es correcta, sin tener que fiarse de nadie.</p>
+  <p>El matemático <strong>Andrew Sutherland (MIT)</strong> publicó el estado de su comprobación independiente de la ERH: unas <strong>200 000 líneas de Lean</strong>, compiladas en una máquina aislada de internet, con <strong>todas las comprobaciones superadas</strong>. Él mismo usó Claude Code (la IA de Anthropic para programar) para dirigir las comprobaciones. Sutherland añade una advertencia importante: que el código sea correcto no prueba que los enunciados que escribió OpenAI digan exactamente lo que dicen los artículos; eso sigue habiendo que revisarlo a mano.</p>
+  <p>En los comentarios de HN se recuerda que el matemático Levent Alpöge (vinculado a Anthropic) ya había anunciado una prueba de la conjetura abc sin publicarla, y OpenAI se le ha adelantado. Es decir, la carrera de las IA por las “grandes medallas” de las matemáticas ya está en marcha.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 190" width="100%" role="img" aria-label="Cómo se verifica una prueba generada por IA">
+      <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+      <g font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle">
+        <rect x="10" y="40" width="150" height="70" rx="8" fill="#e8f0fe" stroke="#1a5fb4"/>
+        <text x="85" y="70">Modelo de IA</text><text x="85" y="90" font-size="12" fill="#555">propone la prueba</text>
+        <rect x="200" y="40" width="160" height="70" rx="8" fill="#fff" stroke="#555"/>
+        <text x="280" y="70">Manuscrito (PDF)</text><text x="280" y="90" font-size="12" fill="#555">para personas</text>
+        <rect x="400" y="40" width="160" height="70" rx="8" fill="#fff" stroke="#555"/>
+        <text x="480" y="70">Prueba en Lean</text><text x="480" y="90" font-size="12" fill="#555">para la máquina</text>
+        <rect x="600" y="40" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#188038"/>
+        <text x="665" y="70">Verificador</text><text x="665" y="90" font-size="12" fill="#555">acepta / rechaza</text>
+        <rect x="760" y="40" width="130" height="70" rx="8" fill="#fef7e0" stroke="#b06000"/>
+        <text x="825" y="65">Matemáticos</text><text x="825" y="83" font-size="12" fill="#555">¿el enunciado</text><text x="825" y="98" font-size="12" fill="#555">es el correcto?</text>
+        <line x1="160" y1="75" x2="198" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+        <line x1="360" y1="75" x2="398" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+        <line x1="560" y1="75" x2="598" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+        <line x1="730" y1="75" x2="758" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+        <text x="450" y="150" font-size="13" fill="#333">El verificador comprueba cada paso lógico; las personas comprueban que se demostró lo que de verdad importaba.</text>
+      </g>
+    </svg>
+    <figcaption>Por qué una prueba en Lean genera más confianza que un PDF: la máquina revisa la lógica, pero los humanos siguen siendo necesarios para revisar la pregunta.</figcaption>
+  </figure>
+
+  <div class="terms"><strong>Para entenderlo:</strong>
+    <a href="https://es.wikipedia.org/wiki/Conjetura_abc">Conjetura abc</a> ·
+    <a href="https://es.wikipedia.org/wiki/Conjetura_de_Schanuel">Conjetura de Schanuel</a> ·
+    <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_Riemann_generalizada">Hipótesis de Riemann generalizada/extendida</a> ·
+    <a href="https://es.wikipedia.org/wiki/Verificaci%C3%B3n_formal">¿Qué es la verificación formal?</a> ·
+    <a href="https://lean-lang.org/">Web oficial de Lean</a>
+  </div>
+  <div class="sources">Fuentes:
+    <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">Prueba abc (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50867875">HN</a> ·
+    <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50869920">HN</a> ·
+    <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Valores zeta impares (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50870425">HN</a> ·
+    <a href="https://math.mit.edu/~drew/erh/">Verificación de la ERH (MIT)</a> — <a href="https://news.ycombinator.com/item?id=50870672">HN</a>
+  </div>
+</article>
+
+<!-- ===================== NEGOCIO IA ===================== -->
+<h2 class="section">El negocio de la IA</h2>
+<div class="cols">
+<article>
+  <div class="kicker">OpenAI · Finanzas</div>
+  <h3>The Wall Street Journal: los ingresos de OpenAI crecen más despacio de lo esperado</h3>
+  <p>Según el WSJ (artículo de pago), las cuentas de OpenAI muestran que la empresa depende mucho de que sus próximos modelos sean un éxito. En Hacker News se recordó una idea útil: cuanto más alta es la <strong>valoración</strong> (lo que los inversores dicen que vale la empresa), más difícil es estar a la altura en la siguiente ronda de financiación. Otros apuntan a la competencia de precios: los modelos son cada vez más baratos y parecidos entre sí.</p>
+  <p class="why">Por qué importa: si el gran referente del sector frena, puede cambiar cuánto dinero llega a toda la industria de la IA.</p>
+  <div class="sources">Fuentes: <a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98">WSJ</a> · <a href="https://news.ycombinator.com/item?id=50869544">HN (154 comentarios)</a></div>
+</article>
+<article>
+  <div class="kicker">Anthropic · Precios</div>
+  <h3>Anthropic cambia cómo describe su plan “Ultra” de Claude: ahora “10 veces Pro”</h3>
+  <p>Un hilo popular en HN señala que la página de precios de Claude presenta el plan más caro (Ultra) como “10 veces el uso del plan Pro”. Los usuarios discuten si Anthropic ha recortado el plan alto o subido el básico, y varios comentan que las suscripciones a chatbots se están volviendo una <strong>mercancía</strong>: se parecen tanto que muchos eligen solo por precio y límite de uso. <em>(Detalle sin confirmar oficialmente más allá de la página de precios.)</em></p>
+  <div class="sources">Fuentes: <a href="https://claude.com/pricing">claude.com/pricing</a> · <a href="https://news.ycombinator.com/item?id=50869666">HN</a></div>
+</article>
+</div>
+
+<!-- ===================== IA COMO HERRAMIENTA ===================== -->
+<h2 class="section">La IA como herramienta de investigación</h2>
+<div class="cols">
+<article>
+  <div class="kicker">Ciencia · Integridad</div>
+  <h3>Con menos de 100 $ de IA encuentra imágenes reutilizadas en estudios de alzhéimer</h3>
+  <p>El físico Casey Handmer apuntó su “motor de detección de errores científicos” (un sistema basado en modelos de lenguaje) a la investigación sobre alzhéimer. Gastando menos de 100 dólares en <strong>tokens</strong> (la unidad con la que se paga el uso de una IA), encontró <strong>imágenes recicladas en 17 de los 200 grupos de investigación más citados</strong>. Reutilizar la misma foto de un experimento como si fueran resultados distintos puede ser un descuido… o un fraude. Handmer estima que en torno al 90 % de los errores científicos nunca se descubren.</p>
+  <p class="why">Por qué importa: la IA puede revisar miles de artículos de forma barata, algo imposible para personas. Es un “control de calidad” nuevo para la ciencia.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Crisis_de_replicaci%C3%B3n">Crisis de replicación</a> · <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_amiloide">Hipótesis amiloide del alzhéimer</a></div>
+  <div class="sources">Fuentes: <a href="https://science.caseyhandmer.com/alzheimers/">Casey Handmer</a> · <a href="https://news.ycombinator.com/item?id=50870018">HN (579 puntos)</a></div>
+</article>
+<article>
+  <div class="kicker">Curiosidades · Radio</div>
+  <h3>Una IA ayuda a descifrar la estructura de los mensajes de “UVB‑76”, la misteriosa radio rusa</h3>
+  <p>UVB‑76, conocida como “The Buzzer”, es una emisora militar rusa que lleva desde los años 70 emitiendo un zumbido en onda corta y, de vez en cuando, mensajes en clave. Un artículo explica cómo, con ayuda de IA, se relacionaron esos mensajes con las reglas de un manual soviético de radio de 1986: indicativo, número de cinco cifras, palabra clave y par de números. No revela “el secreto” de la emisora, pero sí <strong>cómo está construido cada mensaje</strong>.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/UVB-76">UVB‑76 en Wikipedia</a> · <a href="https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_n%C3%BAmeros">¿Qué es una estación de números?</a></div>
+  <div class="sources">Fuentes: <a href="https://100toolkit.com/blog/uvb-76/">100toolkit</a> · <a href="https://news.ycombinator.com/item?id=50869673">HN</a></div>
+</article>
+</div>
+
+<!-- ===================== IA LOCAL Y AGENTES ===================== -->
+<h2 class="section">IA en tu propio equipo y agentes</h2>
+<div class="cols">
+<article>
+  <div class="kicker">IA local · Hardware</div>
+  <h3>Un modelo gigante de 1,1 billones de parámetros funcionando sin internet en un portátil de 499 $</h3>
+  <p>Un experimento muestra un modelo “de frontera” (de la máxima categoría) ejecutándose en un portátil barato de 16 GB de memoria, <strong>totalmente desconectado</strong>. El truco: el modelo ocupa 622 GB, así que no cabe en memoria, y se va leyendo a trozos desde tres discos SSD a la vez mientras el procesador calcula. ¿El precio? Lentitud extrema: <strong>unos 90 minutos para una respuesta de una página</strong> (≈0,1 palabras por segundo). El autor lo plantea para preguntas muy privadas (abogados, empresas) o para emergencias sin internet.</p>
+  <p class="why">La lección, como resumía un comentario en HN: en IA local el límite casi nunca es la potencia de cálculo, sino <strong>cuánta memoria tienes y lo rápido que puedes leerla</strong>.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Modelo_de_lenguaje_grande">¿Qué es un modelo de lenguaje y qué son los “parámetros”?</a> · <a href="https://huggingface.co/blog/moe">Mixture of Experts (inglés)</a></div>
+  <div class="sources">Fuentes: <a href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/">Burritt Center</a> · <a href="https://news.ycombinator.com/item?id=50868221">HN</a></div>
+</article>
+<article>
+  <div class="kicker">Agentes de IA · Seguridad</div>
+  <h3>Cloudsmith lanza un “almacén vigilado” para las habilidades de los agentes de IA</h3>
+  <p>Los <strong>agentes de IA</strong> (programas que no solo responden, sino que ejecutan tareas) usan “skills”: paquetes de instrucciones y scripts que les enseñan a hacer algo concreto. Hoy esos paquetes circulan por Slack, correo o Git sin control. Cloudsmith propone tratarlos como cualquier otra pieza de software: con <strong>versiones, huellas digitales (checksums), listas de bloqueo y registro de quién descarga qué</strong>. El argumento: una skill sin revisar es tan peligrosa como una librería desconocida, porque el agente la ejecuta con todos los permisos que tenga.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Agente_inteligente_(inteligencia_artificial)">¿Qué es un agente inteligente?</a> · <a href="https://es.wikipedia.org/wiki/Ataque_a_la_cadena_de_suministro">Ataques a la cadena de suministro</a></div>
+  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/">InfoQ</a></div>
+</article>
+</div>
+
+<!-- ===================== SEGURIDAD ===================== -->
+<h2 class="section">Seguridad: lo que conviene revisar en casa</h2>
+<div class="cols">
+<article>
+  <div class="kicker">Wi‑Fi · Routers</div>
+  <h3>Graves fallos en el driver Wi‑Fi de MediaTek: se puede entrar en redes WPA2/WPA3 sin la contraseña</h3>
+  <p>Un investigador ha publicado, sin aviso previo al fabricante, varios fallos en <em>mt_wifi</em>, el software que controla el Wi‑Fi en muchos routers con chip MediaTek (GL.iNet, ASUS, Xiaomi, TP‑Link, Cudy…). Lo más grave: un atacante cercano <strong>puede conectarse a la red sin conocer la contraseña</strong>, tanto con WPA2 como con WPA3, aunque WPS esté desactivado. También describe cómo recuperar claves y tumbar el router. Como no hay parche coordinado, la recomendación del autor para muchos modelos es cambiar al firmware libre <a href="https://openwrt.org/">OpenWrt</a>, que usa otro driver (mt76).</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Wi-Fi_Protected_Access">WPA2 y WPA3</a> · <a href="https://es.wikipedia.org/wiki/Wi-Fi_Protected_Setup">WPS</a></div>
+  <div class="sources">Fuentes: <a href="https://www.openwall.com/lists/oss-security/2026/12/12/5">oss-security</a> · <a href="https://news.ycombinator.com/item?id=50867581">HN</a></div>
+</article>
+<article>
+  <div class="kicker">Hogar conectado</div>
+  <h3>Home Assistant pide actualizar ya a la versión 2026.12.2</h3>
+  <p>Trail of Bits descubrió fallos críticos en <strong>orjson</strong>, una librería de Python muy usada para leer y escribir <a href="https://es.wikipedia.org/wiki/JSON">JSON</a> (el formato de texto con el que se intercambian datos entre programas). Un atacante podría llegar a ejecutar código. Home Assistant, Music Assistant y ESPHome ya han sustituido orjson por una versión corregida. Por precaución, Nabu Casa ha <strong>desactivado el acceso remoto</strong> a las instalaciones sin actualizar. No hay pruebas de que se haya explotado.</p>
+  <div class="sources">Fuentes: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">Home Assistant</a> · <a href="https://news.ycombinator.com/item?id=50867211">HN</a></div>
+</article>
+<article>
+  <div class="kicker">Programación · Seguridad de memoria</div>
+  <h3>“Safe C/C++”: un comprobador que impide errores de memoria sin cambiar de lenguaje</h3>
+  <p>Gran parte de los fallos de seguridad graves vienen de errores de <strong>memoria</strong> en C y C++ (leer o escribir donde no se debe). Este proyecto acepta solo una parte “segura” del lenguaje y rechaza al compilar todo lo que no pueda demostrar seguro, sugiriendo siempre cómo arreglarlo. Sus autores dicen que las reglas están <strong>demostradas en Lean</strong> y que bloquea 21 de 21 vulnerabilidades reales probadas. Se puede adoptar fichero a fichero, mezclando con código antiguo.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Seguridad_de_memoria">¿Qué es la seguridad de memoria?</a></div>
+  <div class="sources">Fuentes: <a href="https://safe-c-project.github.io/">safe-c-project</a> · <a href="https://news.ycombinator.com/item?id=50873078">HN</a></div>
+</article>
+</div>
+
+<!-- ===================== NUBE ===================== -->
+<h2 class="section">Nube, web e infraestructura</h2>
+<div class="cols">
+<article>
+  <div class="kicker">Nube · Videojuegos</div>
+  <h3>El lanzamiento de GTA VI multiplicó por 4 el tráfico de Amazon CloudFront</h3>
+  <p>AWS cuenta cómo sirvió las descargas de más de 200 GB de GTA VI: un pico de <strong>122 terabits por segundo</strong>, 4,1 veces su máximo diario normal. La clave fue la <a href="https://es.wikipedia.org/wiki/Red_de_entrega_de_contenidos">CDN</a> (una red de “almacenes” repartidos por el mundo): el 98,4 % de las peticiones se resolvía en el almacén más cercano, sin molestar al servidor original. Ayudó que el juego se desbloqueaba a medianoche de cada país, repartiendo la carga a lo largo de 18 horas.</p>
+  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/cloudfront-gta-vi-launch/">InfoQ</a></div>
+</article>
+<article>
+  <div class="kicker">Nube · Redes</div>
+  <h3>AWS ofrece Envoy como servicio gestionado de balanceo de carga</h3>
+  <p><a href="https://www.envoyproxy.io/">Envoy</a> es un “recepcionista” de tráfico muy popular que reparte peticiones entre servidores. Hasta ahora, quien quería sus funciones avanzadas tenía que instalarlo y parchearlo por su cuenta. AWS ya lo ofrece gestionado: el cliente aporta su configuración y Amazon se encarga de escalarlo, actualizarlo y aislarlo en máquinas dedicadas, en 14 regiones.</p>
+  <div class="terms"><a href="https://es.wikipedia.org/wiki/Balance_de_carga">¿Qué es el balanceo de carga?</a></div>
+  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/">InfoQ</a></div>
+</article>
+<article>
+  <div class="kicker">Web · Navegadores</div>
+  <h3>Instalar aplicaciones web será tan fácil como pulsar un botón</h3>
+  <p>Microsoft Edge y otros navegadores basados en Chromium estrenan la <strong>Web Install API</strong>: las webs pueden mostrar su propio botón “Instalar” para que la app quede en tu equipo como cualquier otro programa. Son las llamadas <a href="https://es.wikipedia.org/wiki/Aplicaci%C3%B3n_web_progresiva">PWA (aplicaciones web progresivas)</a>, que hasta ahora mucha gente no sabía que podía instalar.</p>
+  <div class="sources">Fuentes: <a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/">Microsoft Edge Blog</a> · <a href="https://news.ycombinator.com/item?id=50871407">HN</a></div>
+</article>
+<article>
+  <div class="kicker">Hardware · Cuántica</div>
+  <h3>Transistores de grafeno para ordenadores cuánticos: 99,86 % de piezas válidas en una oblea</h3>
+  <p>La empresa S‑Transistors fabricó 2.178 transistores superconductores de grafeno en una oblea de 150 mm con procesos de fábrica de chips convencionales, y 2.175 superaron la prueba. Estos componentes servirían para controlar los <a href="https://es.wikipedia.org/wiki/C%C3%BAbit">cúbits</a> desde dentro del frigorífico ultrafrío, reduciendo el enjambre de cables que hoy limita el tamaño de los ordenadores cuánticos. Ojo: la prueba se hizo a temperatura ambiente, no en las condiciones reales de uso.</p>
+  <div class="sources">Fuentes: <a href="https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/">Quantum Computing Report</a> · <a href="https://news.ycombinator.com/item?id=50871717">HN</a></div>
+</article>
+</div>
+
+<!-- ===================== RECOMENDACIONES ===================== -->
+<h2 class="section">Recomendaciones (para profundizar)</h2>
+
+<div class="reco">
+  <h3>1. ¿Cómo saber si te puedes fiar de una prueba matemática hecha por una IA?</h3>
+  <p>Una IA puede escribir un texto que <em>parece</em> una demostración brillante y contener un error sutil. Por eso lo importante de la noticia de portada no es “la IA resolvió X”, sino <strong>que viene acompañada de una prueba formal</strong>. En Lean, cada paso se escribe con tanto detalle que un programa pequeño y muy revisado (el “núcleo”) puede comprobarlo de forma mecánica. Si el núcleo acepta la prueba, la lógica es correcta.</p>
+  <p>Pero queda una trampa, que Sutherland señala: hay que comprobar que el <strong>enunciado formal</strong> dice exactamente lo mismo que el problema famoso. Si alguien formaliza mal la pregunta, se puede “demostrar” algo correcto pero irrelevante. Por eso los matemáticos siguen siendo imprescindibles: ya no tanto para revisar cada línea, sino para revisar qué se ha preguntado. Fíjate también en los “axiomas” que aparecen en su informe: comprobar que la prueba solo usa los tres axiomas estándar de Lean descarta atajos tramposos.</p>
+  <p>Para empezar: <a href="https://lean-lang.org/">lean-lang.org</a> · <a href="https://adam.math.hhu.de/">Natural Number Game (juego para aprender Lean)</a> · <a href="https://math.mit.edu/~drew/erh/">informe de verificación del MIT</a>.</p>
+</div>
+
+<div class="reco">
+  <h3>2. Si tienes un router con chip MediaTek, revisa qué puedes hacer</h3>
+  <p>Mira la marca y el modelo de tu router (pegatina inferior) y busca si usa chip MediaTek. Los fallos solo los puede aprovechar alguien <strong>dentro del alcance de tu Wi‑Fi</strong>, así que el riesgo es mayor en pisos y oficinas. Mientras el fabricante saca una actualización: (1) instala cualquier firmware nuevo que aparezca, (2) si tu modelo está soportado y te ves con soltura, considera <a href="https://openwrt.org/toh/start">OpenWrt</a>, y (3) separa en una red de invitados los aparatos del hogar conectado. Y si usas Home Assistant, actualiza a 2026.12.2 hoy mismo.</p>
+</div>
+
+<div class="reco">
+  <h3>3. Las “skills” de agentes son el nuevo software que nadie revisa</h3>
+  <p>Cada vez más empresas dan a sus agentes de IA paquetes de instrucciones descargados de internet. Un agente que ejecuta una skill hace lo que la skill dice, con tus permisos. Las buenas prácticas son las mismas que con cualquier dependencia: <strong>fijar versiones, revisar el contenido antes de usarlo, usar solo fuentes de confianza y registrar qué se instala</strong>. Si estás empezando con agentes, conviene leer qué es la <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">lista OWASP de riesgos en aplicaciones con LLM</a> (en inglés), especialmente la “inyección de instrucciones”.</p>
+</div>
+
+<div class="reco">
+  <h3>4. IA en local: qué esperar de verdad</h3>
+  <p>El experimento del portátil de 499 $ demuestra que es <em>posible</em>, pero no práctico, mover un modelo gigante en un equipo modesto. Para uso diario, lo razonable es un <strong>modelo pequeño o mediano</strong> (de 7.000 a 30.000 millones de parámetros) que quepa en la memoria de tu ordenador; herramientas como <a href="https://ollama.com/">Ollama</a> o <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> lo hacen fácil. Regla rápida: cuanta más memoria (RAM o de la tarjeta gráfica), mayor modelo podrás usar a una velocidad aceptable.</p>
+</div>
+
+<footer>
+  <strong>Estado de las fuentes en esta edición</strong>
+  <ul>
+    <li>Hacker News: ✅ revisado (portada y búsqueda de historias de IA de las últimas 24 h).</li>
+    <li>InfoQ: ✅ 3 noticias en el periodo.</li>
+    <li class="warn">DZone (RSS): ✅ accesible, pero sin artículos nuevos en el periodo (lo último es del viernes 11 de diciembre).</li>
+    <li class="warn">Thoughtworks (en‑es y Radar): ✅ accesible, sin novedades en el periodo. El Radar vigente es el <a href="https://www.thoughtworks.com/en-es/radar">Vol. 35 (noviembre de 2026)</a>, con el tema “harness engineering at scale”.</li>
+    <li class="warn">YouTube @mreflow y @la_inteligencia_artificial: ✅ accesibles, sin vídeos nuevos en el periodo (último de Matt Wolfe: 12 dic, 03:06 CET; último de La Inteligencia Artificial: 11 dic).</li>
+    <li>X (Twitter): excluido por decisión del usuario.</li>
+  </ul>
+  <p>Edición generada automáticamente el 13/12/2026 a las 14:03 CET. Los resúmenes simplifican; consulta siempre las fuentes enlazadas.</p>
+</footer>
+</div>
+</body>
+</html>
