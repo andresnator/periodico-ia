@@ -1,252 +1,1700 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap"]</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Diario de la IA — 13 de diciembre de 2026</title>
+<title>El Compilado — Edición de prueba 2026-12-13</title>
+<meta name="description" content="Periódico diario de desarrollo de software, agentes e IA explicado en lenguaje sencillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1d1d1f;--muted:#5f6368;--accent:#b3261e;--paper:#fbf8f1;--rule:#d8d2c4;--box:#f1ece0}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-  .wrap{max-width:980px;margin:0 auto;padding:24px 20px 60px}
-  header.mast{text-align:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:8px}
-  .mast h1{font-size:46px;letter-spacing:1px;margin:0;font-family:"Old English Text MT",Georgia,serif}
-  .mast .sub{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:2px}
-  .edition{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule);padding:4px 0 8px;margin-bottom:18px;flex-wrap:wrap;gap:6px}
-  .test{background:#fff3cd;border:1px solid #e0c36a;padding:8px 12px;font-size:14px;margin-bottom:18px}
-  h2.section{font-family:Helvetica,Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);border-top:2px solid var(--ink);padding-top:6px;margin:34px 0 10px}
-  article{border-bottom:1px solid var(--rule);padding:12px 0 16px}
-  article h3{font-size:24px;line-height:1.25;margin:4px 0 8px}
-  article.lead h3{font-size:32px}
-  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
-  .sources{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:6px}
-  .sources a,.terms a{color:#1a5fb4}
-  .terms{font-size:14px;background:var(--box);padding:8px 12px;border-left:3px solid var(--accent);margin-top:8px}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-  @media(max-width:760px){.cols{grid-template-columns:1fr}.mast h1{font-size:34px}}
-  figure{margin:14px 0;background:#fff;border:1px solid var(--rule);padding:10px}
-  figcaption{font-size:13px;color:var(--muted);font-family:Helvetica,Arial,sans-serif;margin-top:6px}
-  .why{font-style:italic}
-  .reco{background:#fff;border:1px solid var(--rule);padding:14px 18px;margin:12px 0}
-  .reco h3{margin-top:0;font-size:20px}
-  footer{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted);font-family:Helvetica,Arial,sans-serif}
-  footer li{margin:3px 0}
-  .warn{color:#8a4b00}
+/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  /* media keeps its intrinsic ratio by default; never a distorted or cropped
+     cover by accident. height:auto lets the ratio win over an <img height="…">
+     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
+     AND add .od-media-cover together (per the core rule, only where a crop is
+     deliberate — tile thumbs, decorative fills — never on full-frame content). */
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
+  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+</style>
+<style data-od-inline-asset="styles.css">/* =========================================================
+   EL CIRCUITO — diario de tecnología
+   Dirección visual: papel neutro frío, tinta casi negra,
+   un único acento rojo de imprenta. Serif editorial para
+   titulares, grotesca condensada para antetítulos y datos.
+   ========================================================= */
+
+:root {
+  /* tinta y papel — edición de día */
+  --paper:      #f1f2f3;
+  --paper-2:    #ffffff;
+  --paper-sunk: #e7e9ea;
+  --ink:        #15181c;
+  --ink-2:      #3c4248;
+  --ink-3:      #5c646b;
+  --rule:       #c9ccce;
+  --rule-soft:  #dcdfe1;
+  --accent:     #a81016;
+  --accent-ink: #ffffff;
+  --focus:      #0b57d0;
+
+  /* tipografía */
+  --font-display: "Bodoni Moda", "Iowan Old Style", "Hoefler Text", Georgia, "Times New Roman", serif;
+  --font-text:    "Spectral", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-meta:    "Archivo Narrow", "Helvetica Neue", "Arial Narrow", system-ui, sans-serif;
+
+  /* ritmo: múltiplos de 4 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  --shell: 1280px;
+  --t-fast: 180ms;
+  --t-base: 240ms;
+  --ease-out: cubic-bezier(.2, .7, .3, 1);
+}
+
+html[data-edicion="noche"] {
+  --paper:      #14161a;
+  --paper-2:    #1b1e23;
+  --paper-sunk: #1f232a;
+  --ink:        #e8eaec;
+  --ink-2:      #c2c7cc;
+  --ink-3:      #99a0a7;
+  --rule:       #333942;
+  --rule-soft:  #262b32;
+  --accent:     #ef5f58;
+  --accent-ink: #14161a;
+  --focus:      #8ab4f8;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; }
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--sp-5);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: var(--sp-4); top: -64px;
+  z-index: 50;
+  background: var(--ink); color: var(--paper);
+  padding: var(--sp-3) var(--sp-4);
+  font-family: var(--font-meta); font-weight: 600;
+  text-decoration: none;
+  transition: top var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { top: var(--sp-4); }
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ======================= Franja de servicio ======================= */
+
+.utility {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--font-meta);
+}
+.utility__inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+}
+.utility__date {
+  font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+}
+.utility__sep { color: var(--rule); }
+.utility__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+.searchbox { display: flex; align-items: center; gap: var(--sp-2); }
+.searchbox__label {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.searchbox__control {
+  display: flex; align-items: center; gap: var(--sp-2);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding-inline: var(--sp-2);
+  min-height: 36px;
+}
+.searchbox__control:focus-within { border-color: var(--ink); }
+.searchbox__icon { --od-icon-size: 16px; color: var(--ink-3); }
+.searchbox__control input {
+  border: 0; background: none; color: var(--ink);
+  font-family: var(--font-meta); font-size: 15px;
+  inline-size: 190px; min-width: 0; padding-block: var(--sp-2);
+}
+.searchbox__control input:focus { outline: none; }
+.searchbox__control input::placeholder { color: var(--ink-3); opacity: 1; }
+.searchbox__clear {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; padding: 0;
+  border: 0; background: none; color: var(--ink-3); cursor: pointer;
+}
+.searchbox__clear:hover { color: var(--accent); }
+.searchbox__clear .od-icon { --od-icon-size: 15px; }
+
+.utility__btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-height: 36px; padding-inline: var(--sp-3);
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.utility__btn:hover { color: var(--accent); border-color: currentColor; }
+.utility__btn .od-icon { --od-icon-size: 15px; }
+.utility__btn[aria-pressed="true"] {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.utility__count {
+  display: inline-grid; place-items: center;
+  min-width: 20px; height: 20px; padding-inline: 5px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* ======================= Cabecera ======================= */
+
+.masthead { border-bottom: 3px solid var(--ink); }
+.masthead__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5) var(--sp-4);
+}
+.masthead__flank {
+  font-family: var(--font-meta);
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: grid; gap: 2px;
+}
+.masthead__flank--right { text-align: right; }
+.masthead__center { text-align: center; }
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 8.5vw, 96px);
+  line-height: .92;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tagline {
+  margin-top: var(--sp-2);
+  font-family: var(--font-meta);
+  font-size: clamp(11px, 1.6vw, 14px);
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ======================= Secciones ======================= */
+
+.sections {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.sections__list {
+  display: flex; gap: var(--sp-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sections__list::-webkit-scrollbar { display: none; }
+.sections__btn {
+  position: relative;
+  border: 0; background: none; cursor: pointer;
+  padding: var(--sp-3) var(--sp-3) calc(var(--sp-3) - 3px);
+  font-family: var(--font-meta);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.sections__btn:hover { color: var(--accent); }
+.sections__btn[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ======================= Última hora ======================= */
+
+.breaking { border-bottom: 1px solid var(--rule-soft); background: var(--paper-sunk); }
+.breaking__inner {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3);
+  padding-block: var(--sp-3);
+}
+.breaking__label {
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-meta); font-size: 12px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  padding: 3px var(--sp-2);
+}
+.breaking__text {
+  font-size: 15px; color: var(--ink-2); flex: 1 1 320px; min-width: 0;
+}
+
+/* ======================= Rejilla de portada ======================= */
+
+#contenido { padding-block: var(--sp-6) var(--sp-8); }
+
+.results-line {
+  font-family: var(--font-meta);
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: var(--sp-7);
+}
+.front__main { border-right: 1px solid var(--rule-soft); padding-right: var(--sp-7); }
+.rule-strong { border-top: 3px double var(--rule); margin-block: var(--sp-6); }
+
+/* --- apertura --- */
+.kicker {
+  font-family: var(--font-meta);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent);
+}
+.lead__kicker { margin-bottom: var(--sp-3); }
+
+.lead__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead__deck {
+  margin-top: var(--sp-4);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.byline {
+  margin-top: var(--sp-4);
+  font-family: var(--font-meta);
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+  align-items: center;
+}
+.byline strong { color: var(--ink); font-weight: 700; }
+.byline__dot { color: var(--rule); }
+
+.lead__figure { margin-top: var(--sp-5); }
+.lead__caption, .fig-caption {
+  margin-top: var(--sp-2);
+  font-family: var(--font-meta);
+  font-size: 13px; line-height: 1.45;
+  color: var(--ink-3);
+}
+.lead__body {
+  margin-top: var(--sp-5);
+  columns: 2; column-gap: var(--sp-6); column-rule: 1px solid var(--rule-soft);
+}
+.lead__body p { margin-bottom: var(--sp-4); }
+.lead__body p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4.1em;
+  line-height: .78;
+  padding-right: .06em;
+  color: var(--accent);
+}
+.lead__actions { margin-top: var(--sp-4); }
+
+/* --- noticias secundarias --- */
+.grid-secondary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.story { display: grid; gap: var(--sp-3); align-content: start; }
+.story + .story { }
+.story__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.14;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.story__deck { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.story__foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-2);
+  border-top: 1px solid var(--rule-soft);
+  padding-top: var(--sp-2);
+}
+.story__meta {
+  font-family: var(--font-meta); font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+}
+
+.open-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font-family: var(--font-meta); font-size: 13px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+}
+.open-link .od-icon { --od-icon-size: 14px; transition: transform var(--t-fast) var(--ease-out); }
+.open-link:hover { color: var(--ink); }
+.open-link:hover .od-icon { transform: translateX(3px); }
+
+.clip-btn {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink-3); cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.clip-btn .od-icon { --od-icon-size: 15px; }
+.clip-btn:hover { color: var(--accent); border-color: currentColor; }
+.clip-btn[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+
+/* ======================= Columna lateral ======================= */
+
+.rail-col { display: grid; gap: var(--sp-6); align-content: start; }
+.module { display: grid; gap: var(--sp-3); }
+.module__title {
+  font-family: var(--font-meta);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: var(--sp-2);
+}
+.module__title--wide { margin-bottom: var(--sp-5); }
+
+.latest { display: grid; }
+.latest__item { border-bottom: 1px solid var(--rule-soft); }
+.latest__btn {
+  display: grid; gap: var(--sp-1);
+  width: 100%; text-align: left;
+  border: 0; background: none; cursor: pointer;
+  padding: var(--sp-3) 0;
+  color: inherit; font-family: inherit;
+}
+.latest__time {
+  font-family: var(--font-meta); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+.latest__title {
+  font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink);
+  transition: color var(--t-fast) var(--ease-out);
+}
+.latest__btn:hover .latest__title { color: var(--accent); }
+
+.dato__stat { --od-gap: var(--sp-2); }
+.dato__figure {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(44px, 5vw, 60px); line-height: 1;
+  color: var(--accent);
+}
+.dato__caption { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.dato__source {
+  font-family: var(--font-meta); font-size: 12px;
+  color: var(--ink-3); letter-spacing: .04em;
+}
+
+.market__list { display: grid; }
+.market__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px auto auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.market__name {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  color: var(--ink-2);
+}
+.market__spark { display: block; width: 72px; height: 26px; }
+.market__value {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  font-variant-numeric: tabular-nums; text-align: right; color: var(--ink);
+}
+.market__num {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+.market__num--up { color: #1d6b3f; }
+.market__num--down { color: var(--accent); }
+html[data-edicion="noche"] .market__num--up { color: #5fd08a; }
+
+/* ======================= Tribuna ======================= */
+
+.opinion { margin-top: var(--sp-8); border-top: 3px solid var(--ink); padding-top: var(--sp-5); }
+.tribune {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+.tribune__portrait { border: 1px solid var(--rule); }
+.tribune__title {
+  font-family: var(--font-display);
+  font-weight: 700; font-style: italic;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-top: var(--sp-2);
+  text-wrap: balance;
+}
+.tribune__deck {
+  margin-top: var(--sp-4);
+  font-size: 18px; line-height: 1.6; color: var(--ink-2);
+  max-width: 62ch;
+}
+
+/* ======================= En breve ======================= */
+
+.briefs-wrap { margin-top: var(--sp-8); }
+.briefs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.brief { border-top: 1px solid var(--rule); padding-top: var(--sp-3); display: grid; gap: var(--sp-2); }
+.brief__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 19px; line-height: 1.18; color: var(--ink);
+}
+.brief__deck { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+/* ======================= Estado vacío ======================= */
+
+.empty {
+  display: grid; gap: var(--sp-3); justify-items: start;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  padding: var(--sp-6);
+}
+.empty--inline { border: 0; background: none; padding: var(--sp-5) 0; }
+.empty__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 26px; line-height: 1.2; color: var(--ink);
+}
+.empty__text { color: var(--ink-2); max-width: 54ch; }
+
+/* ======================= Botones ======================= */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 44px; padding-inline: var(--sp-5);
+  border: 1px solid transparent;
+  font-family: var(--font-meta); font-size: 15px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn[disabled] {
+  background: var(--paper-sunk); color: var(--ink-3); border-color: var(--rule);
+  cursor: progress;
+}
+
+/* ======================= Pie y boletín ======================= */
+
+.colophon { border-top: 3px solid var(--ink); background: var(--paper-sunk); }
+.colophon__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--sp-7);
+  padding-block: var(--sp-7);
+}
+.newsletter__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; color: var(--ink);
+}
+.newsletter__text { margin-top: var(--sp-3); color: var(--ink-2); max-width: 48ch; }
+.newsletter__form {
+  margin-top: var(--sp-5);
+  display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3);
+}
+.newsletter__field { --od-gap: var(--sp-2); flex: 1 1 260px; min-width: 0; }
+.newsletter__field label {
+  font-family: var(--font-meta); font-size: 13px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2);
+}
+.req { color: var(--accent); font-weight: 700; }
+.newsletter__field input {
+  width: 100%; min-height: 44px;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink); font-family: var(--font-text); font-size: 16px;
+  padding-inline: var(--sp-3);
+}
+.newsletter__field input:focus-visible { border-color: var(--focus); }
+.newsletter__field input[aria-invalid="true"] { border-color: var(--accent); border-width: 2px; }
+.field-error {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-family: var(--font-meta); font-size: 14px; color: var(--accent); font-weight: 600;
+}
+.field-error::before { content: "!"; font-weight: 700; }
+.newsletter__ok {
+  margin-top: var(--sp-4);
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: var(--sp-3);
+}
+
+.colophon__meta {
+  font-family: var(--font-meta); font-size: 14px; line-height: 1.6; color: var(--ink-3);
+  display: grid; gap: var(--sp-3); align-content: start;
+}
+.colophon__logo {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: 28px; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink);
+}
+.colophon__note { border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
+
+/* ======================= Diálogos ======================= */
+
+.sheet {
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(88vh, 900px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.sheet--narrow { width: min(520px, calc(100vw - 32px)); }
+.sheet::backdrop { background: rgba(10, 12, 15, .68); }
+.sheet[open] { animation: sheet-in var(--t-base) var(--ease-out); }
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.sheet__close-form { position: sticky; top: 0; z-index: 2; height: 0; }
+.sheet__close {
+  position: absolute; right: var(--sp-3); top: var(--sp-3);
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink); cursor: pointer;
+}
+.sheet__close:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sheet__close .od-icon { --od-icon-size: 18px; }
+.sheet__body {
+  max-height: min(88vh, 900px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--sp-6);
+}
+/* El botón de cierre queda fijo arriba a la derecha: la cabecera del
+   artículo reserva ese hueco en lugar de pasar por debajo. */
+.sheet__kicker, .sheet__title {
+  padding-right: 56px;
+}
+.sheet__kicker {
+  font-family: var(--font-meta); font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+}
+.sheet__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08;
+  margin-top: var(--sp-3); color: var(--ink);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.sheet__deck { margin-top: var(--sp-4); font-size: 19px; line-height: 1.55; color: var(--ink-2); }
+.sheet__figure { margin-top: var(--sp-5); }
+.sheet__text { margin-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+.sheet__text p { font-size: 17.5px; line-height: 1.72; }
+.sheet__foot {
+  margin-top: var(--sp-6); border-top: 1px solid var(--rule);
+  padding-top: var(--sp-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+}
+
+.clips { display: grid; margin-top: var(--sp-4); }
+.clip {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: var(--sp-3);
+  border-bottom: 1px solid var(--rule-soft);
+  padding-block: var(--sp-3);
+}
+.clip__open {
+  border: 0; background: none; padding: 0; cursor: pointer; text-align: left;
+  display: grid; gap: var(--sp-1); color: inherit; font-family: inherit;
+}
+.clip__section {
+  font-family: var(--font-meta); font-size: 11px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+}
+.clip__title { font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.clip__open:hover .clip__title { color: var(--accent); }
+.clip__remove {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink-3); cursor: pointer;
+}
+.clip__remove:hover { color: var(--accent); border-color: currentColor; }
+.clip__remove .od-icon { --od-icon-size: 15px; }
+
+/* ======================= Aviso ======================= */
+
+.toast {
+  position: fixed; left: 50%; bottom: var(--sp-5);
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600;
+  padding: var(--sp-3) var(--sp-5);
+  max-width: calc(100vw - 32px);
+  animation: toast-in var(--t-fast) var(--ease-out);
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ======================= Puntos de ruptura ======================= */
+
+@media (max-width: 1100px) {
+  .front { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--sp-6); }
+  .front__main { padding-right: var(--sp-6); }
+  .grid-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .briefs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .shell { padding-inline: var(--sp-4); }
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .front__main { border-right: 0; padding-right: 0; }
+  .rail-col {
+    border-top: 3px double var(--rule);
+    padding-top: var(--sp-6);
+  }
+  .lead__body { columns: 1; }
+  .colophon__inner { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .tribune { grid-template-columns: 140px minmax(0, 1fr); gap: var(--sp-5); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .masthead__inner { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-4) var(--sp-3); }
+  .masthead__flank { display: none; }
+  .utility__inner { justify-content: flex-start; }
+  .utility__date { font-size: 12px; }
+  .searchbox { flex: 1 1 100%; }
+  .searchbox__control { flex: 1 1 auto; }
+  .searchbox__control input { inline-size: 100%; }
+  .grid-secondary { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .briefs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .tribune { grid-template-columns: minmax(0, 1fr); }
+  .tribune__portrait-wrap { max-width: 200px; }
+  .sheet__body { padding: var(--sp-5) var(--sp-4); }
+  .newsletter__submit { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .open-link:hover .od-icon { transform: none; }
+}
+
+/* ===== Añadidos El Compilado ===== */
+.rich a, .sheet__text a, .pruebalo a, .reco a, .newsletter__text a { color: var(--accent); }
+.sheet__text svg, .lead__body svg { max-width: 100%; height: auto; display: block; margin: var(--sp-3) 0; }
+.sheet__text figure { margin: var(--sp-3) 0; }
+.sheet__text ul { list-style: disc; padding-left: 1.2em; display: grid; gap: var(--sp-2); }
+.sheet__text h4 { font-family: var(--font-meta); text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--accent); }
+.links { display: grid; gap: var(--sp-1); font-family: var(--font-meta); font-size: 14px; }
+.links a { color: var(--accent); }
+.pruebalo__body { display: grid; gap: var(--sp-2); font-size: 15.5px; color: var(--ink-2); }
+.pruebalo__name { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.15; color: var(--ink); }
+.pruebalo__ring { font-family: var(--font-meta); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pruebalo__body ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: var(--sp-1); }
+.recos { display: grid; gap: var(--sp-6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reco { border-top: 1px solid var(--rule); padding-top: var(--sp-3); display: grid; gap: var(--sp-3); align-content: start; }
+@media (max-width: 900px) { .recos { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-<header class="mast">
-  <div class="sub">Inteligencia artificial y avances tecnológicos, explicados en sencillo</div>
-  <h1>El Diario de la IA</h1>
+<!-- ============ Franja de servicio ============ -->
+<div class="utility">
+  <div class="shell utility__inner">
+    <p class="utility__date">
+      <span class="od-nowrap" id="hoy"></span>
+      <span class="utility__sep" aria-hidden="true">·</span>
+      <span class="od-nowrap" id="tipo-edicion">Edición digital</span>
+    </p>
+
+    <div class="utility__tools">
+      <div class="searchbox">
+        <label class="searchbox__label" for="buscador">Buscar</label>
+        <div class="searchbox__control">
+          <svg class="od-icon searchbox__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="buscador" placeholder="titulares, firmas, temas…" autocomplete="off" spellcheck="false">
+          <button type="button" class="searchbox__clear" id="limpiar-busqueda" hidden>
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            <span class="sr-only">Borrar la búsqueda</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="utility__btn" id="abrir-recortes" aria-haspopup="dialog">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"></path></svg>
+        <span>Recortes</span>
+        <span class="utility__count" id="contador-recortes">0</span>
+      </button>
+
+      <button type="button" class="utility__btn" id="modo-noche" aria-pressed="false">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"></path></svg>
+        <span id="modo-noche-texto">Edición de noche</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Cabecera ============ -->
+<header class="masthead">
+  <div class="shell masthead__inner">
+    <p class="masthead__flank masthead__flank--left">
+      <span class="od-nowrap">Desarrollo · Agentes · IA</span>
+      <span class="od-nowrap" id="numero"></span>
+    </p>
+    <div class="masthead__center">
+      <h1 class="logo">El Compilado</h1>
+      <p class="tagline">Diario de software, agentes e IA</p>
+    </div>
+    <p class="masthead__flank masthead__flank--right">
+      <span class="od-nowrap">Edición para Andrés</span>
+      <span class="od-nowrap"><a href="index.html" style="color:inherit">Archivo</a></span>
+    </p>
+  </div>
 </header>
-<div class="edition">
-  <span>Domingo, 13 de diciembre de 2026</span>
-  <span>Edición diaria · Periodo: 12 dic 14:03 → 13 dic 14:03 (CET)</span>
-  <span>Fuentes: Hacker News · InfoQ · DZone · Thoughtworks · YouTube</span>
-</div>
-<div class="test">🧪 <strong>Edición de prueba.</strong> Es la primera edición: no había ediciones anteriores, así que cubre las últimas 24 horas. A partir de ahora cada número recogerá todo lo publicado desde el anterior.</div>
 
-<!-- ===================== PORTADA ===================== -->
-<h2 class="section">Portada · IA y matemáticas</h2>
-<article class="lead">
-  <div class="kicker">Investigación · OpenAI · Matemáticas</div>
-  <h3>Una IA de OpenAI publica de golpe pruebas de famosos problemas matemáticos, y un matemático del MIT comprueba una de ellas con ayuda de otra IA</h3>
-  <p>OpenAI ha subido a un repositorio público (<a href="https://github.com/openai/math">openai/math</a>) <strong>748 manuscritos</strong> matemáticos escritos por un modelo interno sin nombre. Entre ellos hay propuestas de prueba para problemas que llevan décadas abiertos: la <strong>conjetura abc</strong>, la <strong>conjetura de Schanuel</strong>, la independencia algebraica de los valores de la función zeta en números impares y la <strong>hipótesis de Riemann extendida</strong> (ERH). Los tres primeros enlaces llegaron a la portada de Hacker News el sábado; el de la conjetura abc fue de lo más comentado del día (más de 500 comentarios).</p>
-  <p>La propia OpenAI advierte que esto es “datos de investigación en bruto”, no artículos pulidos: <strong>no todos tienen verificación formal</strong> y algunos “podrían tener errores”. Lo realmente interesante es cómo se comprueban. Muchos vienen acompañados de una prueba escrita en <a href="https://es.wikipedia.org/wiki/Lean_(asistente_de_pruebas)">Lean</a>, un lenguaje en el que un programa revisa paso a paso que la demostración es correcta, sin tener que fiarse de nadie.</p>
-  <p>El matemático <strong>Andrew Sutherland (MIT)</strong> publicó el estado de su comprobación independiente de la ERH: unas <strong>200 000 líneas de Lean</strong>, compiladas en una máquina aislada de internet, con <strong>todas las comprobaciones superadas</strong>. Él mismo usó Claude Code (la IA de Anthropic para programar) para dirigir las comprobaciones. Sutherland añade una advertencia importante: que el código sea correcto no prueba que los enunciados que escribió OpenAI digan exactamente lo que dicen los artículos; eso sigue habiendo que revisarlo a mano.</p>
-  <p>En los comentarios de HN se recuerda que el matemático Levent Alpöge (vinculado a Anthropic) ya había anunciado una prueba de la conjetura abc sin publicarla, y OpenAI se le ha adelantado. Es decir, la carrera de las IA por las “grandes medallas” de las matemáticas ya está en marcha.</p>
-
-  <figure>
-    <svg viewBox="0 0 900 190" width="100%" role="img" aria-label="Cómo se verifica una prueba generada por IA">
-      <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
-      <g font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle">
-        <rect x="10" y="40" width="150" height="70" rx="8" fill="#e8f0fe" stroke="#1a5fb4"/>
-        <text x="85" y="70">Modelo de IA</text><text x="85" y="90" font-size="12" fill="#555">propone la prueba</text>
-        <rect x="200" y="40" width="160" height="70" rx="8" fill="#fff" stroke="#555"/>
-        <text x="280" y="70">Manuscrito (PDF)</text><text x="280" y="90" font-size="12" fill="#555">para personas</text>
-        <rect x="400" y="40" width="160" height="70" rx="8" fill="#fff" stroke="#555"/>
-        <text x="480" y="70">Prueba en Lean</text><text x="480" y="90" font-size="12" fill="#555">para la máquina</text>
-        <rect x="600" y="40" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#188038"/>
-        <text x="665" y="70">Verificador</text><text x="665" y="90" font-size="12" fill="#555">acepta / rechaza</text>
-        <rect x="760" y="40" width="130" height="70" rx="8" fill="#fef7e0" stroke="#b06000"/>
-        <text x="825" y="65">Matemáticos</text><text x="825" y="83" font-size="12" fill="#555">¿el enunciado</text><text x="825" y="98" font-size="12" fill="#555">es el correcto?</text>
-        <line x1="160" y1="75" x2="198" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-        <line x1="360" y1="75" x2="398" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-        <line x1="560" y1="75" x2="598" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-        <line x1="730" y1="75" x2="758" y2="75" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-        <text x="450" y="150" font-size="13" fill="#333">El verificador comprueba cada paso lógico; las personas comprueban que se demostró lo que de verdad importaba.</text>
-      </g>
-    </svg>
-    <figcaption>Por qué una prueba en Lean genera más confianza que un PDF: la máquina revisa la lógica, pero los humanos siguen siendo necesarios para revisar la pregunta.</figcaption>
-  </figure>
-
-  <div class="terms"><strong>Para entenderlo:</strong>
-    <a href="https://es.wikipedia.org/wiki/Conjetura_abc">Conjetura abc</a> ·
-    <a href="https://es.wikipedia.org/wiki/Conjetura_de_Schanuel">Conjetura de Schanuel</a> ·
-    <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_Riemann_generalizada">Hipótesis de Riemann generalizada/extendida</a> ·
-    <a href="https://es.wikipedia.org/wiki/Verificaci%C3%B3n_formal">¿Qué es la verificación formal?</a> ·
-    <a href="https://lean-lang.org/">Web oficial de Lean</a>
+<!-- ============ Secciones ============ -->
+<nav class="sections" aria-label="Secciones del diario">
+  <div class="shell">
+    <ul class="sections__list" id="secciones"></ul>
   </div>
-  <div class="sources">Fuentes:
-    <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">Prueba abc (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50867875">HN</a> ·
-    <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50869920">HN</a> ·
-    <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Valores zeta impares (PDF)</a> — <a href="https://news.ycombinator.com/item?id=50870425">HN</a> ·
-    <a href="https://math.mit.edu/~drew/erh/">Verificación de la ERH (MIT)</a> — <a href="https://news.ycombinator.com/item?id=50870672">HN</a>
+</nav>
+
+<!-- ============ Última hora ============ -->
+<div class="breaking">
+  <div class="shell breaking__inner">
+    <p class="breaking__label od-nowrap">Última hora</p>
+    <p class="breaking__text" id="ultima-hora"></p>
   </div>
-</article>
-
-<!-- ===================== NEGOCIO IA ===================== -->
-<h2 class="section">El negocio de la IA</h2>
-<div class="cols">
-<article>
-  <div class="kicker">OpenAI · Finanzas</div>
-  <h3>The Wall Street Journal: los ingresos de OpenAI crecen más despacio de lo esperado</h3>
-  <p>Según el WSJ (artículo de pago), las cuentas de OpenAI muestran que la empresa depende mucho de que sus próximos modelos sean un éxito. En Hacker News se recordó una idea útil: cuanto más alta es la <strong>valoración</strong> (lo que los inversores dicen que vale la empresa), más difícil es estar a la altura en la siguiente ronda de financiación. Otros apuntan a la competencia de precios: los modelos son cada vez más baratos y parecidos entre sí.</p>
-  <p class="why">Por qué importa: si el gran referente del sector frena, puede cambiar cuánto dinero llega a toda la industria de la IA.</p>
-  <div class="sources">Fuentes: <a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98">WSJ</a> · <a href="https://news.ycombinator.com/item?id=50869544">HN (154 comentarios)</a></div>
-</article>
-<article>
-  <div class="kicker">Anthropic · Precios</div>
-  <h3>Anthropic cambia cómo describe su plan “Ultra” de Claude: ahora “10 veces Pro”</h3>
-  <p>Un hilo popular en HN señala que la página de precios de Claude presenta el plan más caro (Ultra) como “10 veces el uso del plan Pro”. Los usuarios discuten si Anthropic ha recortado el plan alto o subido el básico, y varios comentan que las suscripciones a chatbots se están volviendo una <strong>mercancía</strong>: se parecen tanto que muchos eligen solo por precio y límite de uso. <em>(Detalle sin confirmar oficialmente más allá de la página de precios.)</em></p>
-  <div class="sources">Fuentes: <a href="https://claude.com/pricing">claude.com/pricing</a> · <a href="https://news.ycombinator.com/item?id=50869666">HN</a></div>
-</article>
 </div>
 
-<!-- ===================== IA COMO HERRAMIENTA ===================== -->
-<h2 class="section">La IA como herramienta de investigación</h2>
-<div class="cols">
-<article>
-  <div class="kicker">Ciencia · Integridad</div>
-  <h3>Con menos de 100 $ de IA encuentra imágenes reutilizadas en estudios de alzhéimer</h3>
-  <p>El físico Casey Handmer apuntó su “motor de detección de errores científicos” (un sistema basado en modelos de lenguaje) a la investigación sobre alzhéimer. Gastando menos de 100 dólares en <strong>tokens</strong> (la unidad con la que se paga el uso de una IA), encontró <strong>imágenes recicladas en 17 de los 200 grupos de investigación más citados</strong>. Reutilizar la misma foto de un experimento como si fueran resultados distintos puede ser un descuido… o un fraude. Handmer estima que en torno al 90 % de los errores científicos nunca se descubren.</p>
-  <p class="why">Por qué importa: la IA puede revisar miles de artículos de forma barata, algo imposible para personas. Es un “control de calidad” nuevo para la ciencia.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Crisis_de_replicaci%C3%B3n">Crisis de replicación</a> · <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_amiloide">Hipótesis amiloide del alzhéimer</a></div>
-  <div class="sources">Fuentes: <a href="https://science.caseyhandmer.com/alzheimers/">Casey Handmer</a> · <a href="https://news.ycombinator.com/item?id=50870018">HN (579 puntos)</a></div>
-</article>
-<article>
-  <div class="kicker">Curiosidades · Radio</div>
-  <h3>Una IA ayuda a descifrar la estructura de los mensajes de “UVB‑76”, la misteriosa radio rusa</h3>
-  <p>UVB‑76, conocida como “The Buzzer”, es una emisora militar rusa que lleva desde los años 70 emitiendo un zumbido en onda corta y, de vez en cuando, mensajes en clave. Un artículo explica cómo, con ayuda de IA, se relacionaron esos mensajes con las reglas de un manual soviético de radio de 1986: indicativo, número de cinco cifras, palabra clave y par de números. No revela “el secreto” de la emisora, pero sí <strong>cómo está construido cada mensaje</strong>.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/UVB-76">UVB‑76 en Wikipedia</a> · <a href="https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_n%C3%BAmeros">¿Qué es una estación de números?</a></div>
-  <div class="sources">Fuentes: <a href="https://100toolkit.com/blog/uvb-76/">100toolkit</a> · <a href="https://news.ycombinator.com/item?id=50869673">HN</a></div>
-</article>
-</div>
+<!-- ============ Portada ============ -->
+<main id="contenido" class="shell">
 
-<!-- ===================== IA LOCAL Y AGENTES ===================== -->
-<h2 class="section">IA en tu propio equipo y agentes</h2>
-<div class="cols">
-<article>
-  <div class="kicker">IA local · Hardware</div>
-  <h3>Un modelo gigante de 1,1 billones de parámetros funcionando sin internet en un portátil de 499 $</h3>
-  <p>Un experimento muestra un modelo “de frontera” (de la máxima categoría) ejecutándose en un portátil barato de 16 GB de memoria, <strong>totalmente desconectado</strong>. El truco: el modelo ocupa 622 GB, así que no cabe en memoria, y se va leyendo a trozos desde tres discos SSD a la vez mientras el procesador calcula. ¿El precio? Lentitud extrema: <strong>unos 90 minutos para una respuesta de una página</strong> (≈0,1 palabras por segundo). El autor lo plantea para preguntas muy privadas (abogados, empresas) o para emergencias sin internet.</p>
-  <p class="why">La lección, como resumía un comentario en HN: en IA local el límite casi nunca es la potencia de cálculo, sino <strong>cuánta memoria tienes y lo rápido que puedes leerla</strong>.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Modelo_de_lenguaje_grande">¿Qué es un modelo de lenguaje y qué son los “parámetros”?</a> · <a href="https://huggingface.co/blog/moe">Mixture of Experts (inglés)</a></div>
-  <div class="sources">Fuentes: <a href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/">Burritt Center</a> · <a href="https://news.ycombinator.com/item?id=50868221">HN</a></div>
-</article>
-<article>
-  <div class="kicker">Agentes de IA · Seguridad</div>
-  <h3>Cloudsmith lanza un “almacén vigilado” para las habilidades de los agentes de IA</h3>
-  <p>Los <strong>agentes de IA</strong> (programas que no solo responden, sino que ejecutan tareas) usan “skills”: paquetes de instrucciones y scripts que les enseñan a hacer algo concreto. Hoy esos paquetes circulan por Slack, correo o Git sin control. Cloudsmith propone tratarlos como cualquier otra pieza de software: con <strong>versiones, huellas digitales (checksums), listas de bloqueo y registro de quién descarga qué</strong>. El argumento: una skill sin revisar es tan peligrosa como una librería desconocida, porque el agente la ejecuta con todos los permisos que tenga.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Agente_inteligente_(inteligencia_artificial)">¿Qué es un agente inteligente?</a> · <a href="https://es.wikipedia.org/wiki/Ataque_a_la_cadena_de_suministro">Ataques a la cadena de suministro</a></div>
-  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/">InfoQ</a></div>
-</article>
-</div>
+  <p class="results-line" id="linea-resultados" hidden></p>
 
-<!-- ===================== SEGURIDAD ===================== -->
-<h2 class="section">Seguridad: lo que conviene revisar en casa</h2>
-<div class="cols">
-<article>
-  <div class="kicker">Wi‑Fi · Routers</div>
-  <h3>Graves fallos en el driver Wi‑Fi de MediaTek: se puede entrar en redes WPA2/WPA3 sin la contraseña</h3>
-  <p>Un investigador ha publicado, sin aviso previo al fabricante, varios fallos en <em>mt_wifi</em>, el software que controla el Wi‑Fi en muchos routers con chip MediaTek (GL.iNet, ASUS, Xiaomi, TP‑Link, Cudy…). Lo más grave: un atacante cercano <strong>puede conectarse a la red sin conocer la contraseña</strong>, tanto con WPA2 como con WPA3, aunque WPS esté desactivado. También describe cómo recuperar claves y tumbar el router. Como no hay parche coordinado, la recomendación del autor para muchos modelos es cambiar al firmware libre <a href="https://openwrt.org/">OpenWrt</a>, que usa otro driver (mt76).</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Wi-Fi_Protected_Access">WPA2 y WPA3</a> · <a href="https://es.wikipedia.org/wiki/Wi-Fi_Protected_Setup">WPS</a></div>
-  <div class="sources">Fuentes: <a href="https://www.openwall.com/lists/oss-security/2026/12/12/5">oss-security</a> · <a href="https://news.ycombinator.com/item?id=50867581">HN</a></div>
-</article>
-<article>
-  <div class="kicker">Hogar conectado</div>
-  <h3>Home Assistant pide actualizar ya a la versión 2026.12.2</h3>
-  <p>Trail of Bits descubrió fallos críticos en <strong>orjson</strong>, una librería de Python muy usada para leer y escribir <a href="https://es.wikipedia.org/wiki/JSON">JSON</a> (el formato de texto con el que se intercambian datos entre programas). Un atacante podría llegar a ejecutar código. Home Assistant, Music Assistant y ESPHome ya han sustituido orjson por una versión corregida. Por precaución, Nabu Casa ha <strong>desactivado el acceso remoto</strong> a las instalaciones sin actualizar. No hay pruebas de que se haya explotado.</p>
-  <div class="sources">Fuentes: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">Home Assistant</a> · <a href="https://news.ycombinator.com/item?id=50867211">HN</a></div>
-</article>
-<article>
-  <div class="kicker">Programación · Seguridad de memoria</div>
-  <h3>“Safe C/C++”: un comprobador que impide errores de memoria sin cambiar de lenguaje</h3>
-  <p>Gran parte de los fallos de seguridad graves vienen de errores de <strong>memoria</strong> en C y C++ (leer o escribir donde no se debe). Este proyecto acepta solo una parte “segura” del lenguaje y rechaza al compilar todo lo que no pueda demostrar seguro, sugiriendo siempre cómo arreglarlo. Sus autores dicen que las reglas están <strong>demostradas en Lean</strong> y que bloquea 21 de 21 vulnerabilidades reales probadas. Se puede adoptar fichero a fichero, mezclando con código antiguo.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Seguridad_de_memoria">¿Qué es la seguridad de memoria?</a></div>
-  <div class="sources">Fuentes: <a href="https://safe-c-project.github.io/">safe-c-project</a> · <a href="https://news.ycombinator.com/item?id=50873078">HN</a></div>
-</article>
-</div>
+  <div id="portada">
+    <div class="front">
+      <div class="front__main">
+        <article class="lead" id="apertura"></article>
+        <div class="rule-strong" aria-hidden="true"></div>
+        <div class="grid-secondary" id="secundarias"></div>
+      </div>
 
-<!-- ===================== NUBE ===================== -->
-<h2 class="section">Nube, web e infraestructura</h2>
-<div class="cols">
-<article>
-  <div class="kicker">Nube · Videojuegos</div>
-  <h3>El lanzamiento de GTA VI multiplicó por 4 el tráfico de Amazon CloudFront</h3>
-  <p>AWS cuenta cómo sirvió las descargas de más de 200 GB de GTA VI: un pico de <strong>122 terabits por segundo</strong>, 4,1 veces su máximo diario normal. La clave fue la <a href="https://es.wikipedia.org/wiki/Red_de_entrega_de_contenidos">CDN</a> (una red de “almacenes” repartidos por el mundo): el 98,4 % de las peticiones se resolvía en el almacén más cercano, sin molestar al servidor original. Ayudó que el juego se desbloqueaba a medianoche de cada país, repartiendo la carga a lo largo de 18 horas.</p>
-  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/cloudfront-gta-vi-launch/">InfoQ</a></div>
-</article>
-<article>
-  <div class="kicker">Nube · Redes</div>
-  <h3>AWS ofrece Envoy como servicio gestionado de balanceo de carga</h3>
-  <p><a href="https://www.envoyproxy.io/">Envoy</a> es un “recepcionista” de tráfico muy popular que reparte peticiones entre servidores. Hasta ahora, quien quería sus funciones avanzadas tenía que instalarlo y parchearlo por su cuenta. AWS ya lo ofrece gestionado: el cliente aporta su configuración y Amazon se encarga de escalarlo, actualizarlo y aislarlo en máquinas dedicadas, en 14 regiones.</p>
-  <div class="terms"><a href="https://es.wikipedia.org/wiki/Balance_de_carga">¿Qué es el balanceo de carga?</a></div>
-  <div class="sources">Fuente: <a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/">InfoQ</a></div>
-</article>
-<article>
-  <div class="kicker">Web · Navegadores</div>
-  <h3>Instalar aplicaciones web será tan fácil como pulsar un botón</h3>
-  <p>Microsoft Edge y otros navegadores basados en Chromium estrenan la <strong>Web Install API</strong>: las webs pueden mostrar su propio botón “Instalar” para que la app quede en tu equipo como cualquier otro programa. Son las llamadas <a href="https://es.wikipedia.org/wiki/Aplicaci%C3%B3n_web_progresiva">PWA (aplicaciones web progresivas)</a>, que hasta ahora mucha gente no sabía que podía instalar.</p>
-  <div class="sources">Fuentes: <a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/">Microsoft Edge Blog</a> · <a href="https://news.ycombinator.com/item?id=50871407">HN</a></div>
-</article>
-<article>
-  <div class="kicker">Hardware · Cuántica</div>
-  <h3>Transistores de grafeno para ordenadores cuánticos: 99,86 % de piezas válidas en una oblea</h3>
-  <p>La empresa S‑Transistors fabricó 2.178 transistores superconductores de grafeno en una oblea de 150 mm con procesos de fábrica de chips convencionales, y 2.175 superaron la prueba. Estos componentes servirían para controlar los <a href="https://es.wikipedia.org/wiki/C%C3%BAbit">cúbits</a> desde dentro del frigorífico ultrafrío, reduciendo el enjambre de cables que hoy limita el tamaño de los ordenadores cuánticos. Ojo: la prueba se hizo a temperatura ambiente, no en las condiciones reales de uso.</p>
-  <div class="sources">Fuentes: <a href="https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/">Quantum Computing Report</a> · <a href="https://news.ycombinator.com/item?id=50871717">HN</a></div>
-</article>
-</div>
+      <aside class="rail-col" aria-label="Información complementaria">
+        <section class="module" aria-labelledby="t-ultimo">
+          <h2 class="module__title" id="t-ultimo">Lo último</h2>
+          <ol class="latest" id="ultimas"></ol>
+        </section>
 
-<!-- ===================== RECOMENDACIONES ===================== -->
-<h2 class="section">Recomendaciones (para profundizar)</h2>
+        <section class="module dato" aria-labelledby="t-dato">
+          <h2 class="module__title" id="t-dato">El dato</h2>
+          <div class="od-stat dato__stat">
+            <strong class="dato__figure od-nowrap" id="dato-cifra"></strong>
+            <span class="dato__caption" id="dato-texto"></span>
+          </div>
+          <p class="dato__source" id="dato-fuente"></p>
+        </section>
 
-<div class="reco">
-  <h3>1. ¿Cómo saber si te puedes fiar de una prueba matemática hecha por una IA?</h3>
-  <p>Una IA puede escribir un texto que <em>parece</em> una demostración brillante y contener un error sutil. Por eso lo importante de la noticia de portada no es “la IA resolvió X”, sino <strong>que viene acompañada de una prueba formal</strong>. En Lean, cada paso se escribe con tanto detalle que un programa pequeño y muy revisado (el “núcleo”) puede comprobarlo de forma mecánica. Si el núcleo acepta la prueba, la lógica es correcta.</p>
-  <p>Pero queda una trampa, que Sutherland señala: hay que comprobar que el <strong>enunciado formal</strong> dice exactamente lo mismo que el problema famoso. Si alguien formaliza mal la pregunta, se puede “demostrar” algo correcto pero irrelevante. Por eso los matemáticos siguen siendo imprescindibles: ya no tanto para revisar cada línea, sino para revisar qué se ha preguntado. Fíjate también en los “axiomas” que aparecen en su informe: comprobar que la prueba solo usa los tres axiomas estándar de Lean descarta atajos tramposos.</p>
-  <p>Para empezar: <a href="https://lean-lang.org/">lean-lang.org</a> · <a href="https://adam.math.hhu.de/">Natural Number Game (juego para aprender Lean)</a> · <a href="https://math.mit.edu/~drew/erh/">informe de verificación del MIT</a>.</p>
-</div>
+        <section class="module pruebalo" aria-labelledby="t-pruebalo">
+          <h2 class="module__title" id="t-pruebalo">Pruébalo</h2>
+          <div id="pruebalo" class="pruebalo__body"></div>
+        </section>
+      </aside>
+    </div>
 
-<div class="reco">
-  <h3>2. Si tienes un router con chip MediaTek, revisa qué puedes hacer</h3>
-  <p>Mira la marca y el modelo de tu router (pegatina inferior) y busca si usa chip MediaTek. Los fallos solo los puede aprovechar alguien <strong>dentro del alcance de tu Wi‑Fi</strong>, así que el riesgo es mayor en pisos y oficinas. Mientras el fabricante saca una actualización: (1) instala cualquier firmware nuevo que aparezca, (2) si tu modelo está soportado y te ves con soltura, considera <a href="https://openwrt.org/toh/start">OpenWrt</a>, y (3) separa en una red de invitados los aparatos del hogar conectado. Y si usas Home Assistant, actualiza a 2026.12.2 hoy mismo.</p>
-</div>
+    <section class="opinion" id="tribuna" aria-labelledby="t-tribuna" hidden>
+      <h2 class="module__title module__title--wide" id="t-tribuna">Recomendaciones</h2>
+      <div id="tribuna-cuerpo"></div>
+    </section>
 
-<div class="reco">
-  <h3>3. Las “skills” de agentes son el nuevo software que nadie revisa</h3>
-  <p>Cada vez más empresas dan a sus agentes de IA paquetes de instrucciones descargados de internet. Un agente que ejecuta una skill hace lo que la skill dice, con tus permisos. Las buenas prácticas son las mismas que con cualquier dependencia: <strong>fijar versiones, revisar el contenido antes de usarlo, usar solo fuentes de confianza y registrar qué se instala</strong>. Si estás empezando con agentes, conviene leer qué es la <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">lista OWASP de riesgos en aplicaciones con LLM</a> (en inglés), especialmente la “inyección de instrucciones”.</p>
-</div>
+    <section class="briefs-wrap" id="breves-wrap" aria-labelledby="t-breves" hidden>
+      <h2 class="module__title module__title--wide" id="t-breves">En breve</h2>
+      <div class="briefs" id="breves"></div>
+    </section>
+  </div>
 
-<div class="reco">
-  <h3>4. IA en local: qué esperar de verdad</h3>
-  <p>El experimento del portátil de 499 $ demuestra que es <em>posible</em>, pero no práctico, mover un modelo gigante en un equipo modesto. Para uso diario, lo razonable es un <strong>modelo pequeño o mediano</strong> (de 7.000 a 30.000 millones de parámetros) que quepa en la memoria de tu ordenador; herramientas como <a href="https://ollama.com/">Ollama</a> o <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> lo hacen fácil. Regla rápida: cuanta más memoria (RAM o de la tarjeta gráfica), mayor modelo podrás usar a una velocidad aceptable.</p>
-</div>
+  <div class="empty" id="vacio" hidden>
+    <p class="empty__title">No hay piezas que coincidan</p>
+    <p class="empty__text" id="vacio-detalle">Prueba con otro término o vuelve a la portada completa.</p>
+    <button type="button" class="btn btn--primary" id="volver-portada">Volver a la portada</button>
+  </div>
+</main>
 
-<footer>
-  <strong>Estado de las fuentes en esta edición</strong>
-  <ul>
-    <li>Hacker News: ✅ revisado (portada y búsqueda de historias de IA de las últimas 24 h).</li>
-    <li>InfoQ: ✅ 3 noticias en el periodo.</li>
-    <li class="warn">DZone (RSS): ✅ accesible, pero sin artículos nuevos en el periodo (lo último es del viernes 11 de diciembre).</li>
-    <li class="warn">Thoughtworks (en‑es y Radar): ✅ accesible, sin novedades en el periodo. El Radar vigente es el <a href="https://www.thoughtworks.com/en-es/radar">Vol. 35 (noviembre de 2026)</a>, con el tema “harness engineering at scale”.</li>
-    <li class="warn">YouTube @mreflow y @la_inteligencia_artificial: ✅ accesibles, sin vídeos nuevos en el periodo (último de Matt Wolfe: 12 dic, 03:06 CET; último de La Inteligencia Artificial: 11 dic).</li>
-    <li>X (Twitter): excluido por decisión del usuario.</li>
-  </ul>
-  <p>Edición generada automáticamente el 13/12/2026 a las 14:03 CET. Los resúmenes simplifican; consulta siempre las fuentes enlazadas.</p>
+<!-- ============ Pie ============ -->
+<footer class="colophon">
+  <div class="shell colophon__inner">
+    <section class="newsletter" aria-labelledby="t-boletin">
+      <h2 class="newsletter__title" id="t-boletin">Fuentes de esta edición</h2>
+      <p class="newsletter__text" id="fuentes"></p>
+      <p class="newsletter__text" id="fuentes-fallidas"></p>
+    </section>
+
+    <div class="colophon__meta">
+      <p class="colophon__logo">El Compilado</p>
+      <p>Resumen automático elaborado por el agente <strong>News</strong> de Hermes a partir de las fuentes citadas. Cada noticia enlaza a su origen.</p>
+      <p class="colophon__note"><a href="index.html" style="color:inherit">← Todas las ediciones</a></p>
+    </div>
+  </div>
 </footer>
-</div>
+
+<!-- ============ Diálogos ============ -->
+<dialog class="sheet" id="dialogo-articulo" aria-labelledby="dlg-titulo">
+  <form method="dialog" class="sheet__close-form">
+    <button class="sheet__close" value="cerrar">
+      <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      <span class="sr-only">Cerrar el artículo</span>
+    </button>
+  </form>
+  <div class="sheet__body" id="dlg-cuerpo"></div>
+</dialog>
+
+<dialog class="sheet sheet--narrow" id="dialogo-recortes" aria-labelledby="dlg-recortes-titulo">
+  <form method="dialog" class="sheet__close-form">
+    <button class="sheet__close" value="cerrar">
+      <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      <span class="sr-only">Cerrar los recortes</span>
+    </button>
+  </form>
+  <div class="sheet__body">
+    <h2 class="sheet__title" id="dlg-recortes-titulo">Mis recortes</h2>
+    <p class="sheet__kicker" id="recortes-resumen">Ninguna pieza guardada</p>
+    <ul class="clips" id="lista-recortes"></ul>
+    <div class="empty empty--inline" id="recortes-vacio" hidden>
+      <p class="empty__title">Todavía no has recortado nada</p>
+      <p class="empty__text">Usa el marcador de cada noticia para guardarla aquí y leerla después.</p>
+    </div>
+  </div>
+</dialog>
+
+<p class="toast" id="aviso" role="status" hidden></p>
+
+<script id="datos" type="application/json">{"fecha": "2026-12-13", "tipo": "Edición de prueba", "numero": 1, "ultimaHora": "<strong>Graves fallos en el Wi-Fi de MediaTek<\/strong>: actualiza el firmware de tus routers y portátiles.", "dato": {"cifra": "200 000", "texto": "líneas de Lean compiladas para verificar una de las pruebas matemáticas publicadas por la IA de OpenAI.", "fuente": "Andrew Sutherland (MIT)"}, "pruebalo": {"anillo": "Thoughtworks Radar · Trial", "nombre": "Pendiente de la primera edición real", "html": "<p>A partir de mañana aquí aparecerá una técnica o herramienta del <a href='https://www.thoughtworks.com/en-es/radar'>Technology Radar<\/a> para probar.<\/p>"}, "secciones": [{"id": "portada", "label": "Portada"}, {"id": "ia-y-matemticas", "label": "Matemáticas"}, {"id": "la-ia-como-herramien", "label": "Investigación"}, {"id": "ia-en-tu-propio-equi", "label": "IA local"}, {"id": "seguridad-lo-que-con", "label": "Seguridad"}, {"id": "nube-web-e-infraestr", "label": "Infraestructura"}], "articulos": [{"id": "a1", "seccion": "ia-y-matemticas", "kicker": "Investigación · OpenAI · Matemáticas", "titulo": "Una IA de OpenAI publica de golpe pruebas de famosos problemas matemáticos, y un matemático del MIT comprueba una de ellas con ayuda de otra IA", "entradilla": "OpenAI ha subido a un repositorio público (openai/math) 748 manuscritos matemáticos escritos por un modelo interno sin nombre. Entre ellos hay propuestas de prueba para problemas que llevan décadas abiertos: la conjetura abc, la conjetura d…", "cuerpo": ["<p>OpenAI ha subido a un repositorio público (<a href=\"https://github.com/openai/math\">openai/math<\/a>) <strong>748 manuscritos<\/strong> matemáticos escritos por un modelo interno sin nombre. Entre ellos hay propuestas de prueba para problemas que llevan décadas abiertos: la <strong>conjetura abc<\/strong>, la <strong>conjetura de Schanuel<\/strong>, la independencia algebraica de los valores de la función zeta en números impares y la <strong>hipótesis de Riemann extendida<\/strong> (ERH). Los tres primeros enlaces llegaron a la portada de Hacker News el sábado; el de la conjetura abc fue de lo más comentado del día (más de 500 comentarios).<\/p>", "<p>La propia OpenAI advierte que esto es “datos de investigación en bruto”, no artículos pulidos: <strong>no todos tienen verificación formal<\/strong> y algunos “podrían tener errores”. Lo realmente interesante es cómo se comprueban. Muchos vienen acompañados de una prueba escrita en <a href=\"https://es.wikipedia.org/wiki/Lean_(asistente_de_pruebas)\">Lean<\/a>, un lenguaje en el que un programa revisa paso a paso que la demostración es correcta, sin tener que fiarse de nadie.<\/p>", "<p>El matemático <strong>Andrew Sutherland (MIT)<\/strong> publicó el estado de su comprobación independiente de la ERH: unas <strong>200 000 líneas de Lean<\/strong>, compiladas en una máquina aislada de internet, con <strong>todas las comprobaciones superadas<\/strong>. Él mismo usó Claude Code (la IA de Anthropic para programar) para dirigir las comprobaciones. Sutherland añade una advertencia importante: que el código sea correcto no prueba que los enunciados que escribió OpenAI digan exactamente lo que dicen los artículos; eso sigue habiendo que revisarlo a mano.<\/p>", "<p>En los comentarios de HN se recuerda que el matemático Levent Alpöge (vinculado a Anthropic) ya había anunciado una prueba de la conjetura abc sin publicarla, y OpenAI se le ha adelantado. Es decir, la carrera de las IA por las “grandes medallas” de las matemáticas ya está en marcha.<\/p>", "<figure>\n    <svg viewBox=\"0 0 900 190\" width=\"100%\" role=\"img\" aria-label=\"Cómo se verifica una prueba generada por IA\">\n      <defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/><\/marker><\/defs>\n      <g font-family=\"Helvetica,Arial,sans-serif\" font-size=\"14\" text-anchor=\"middle\">\n        <rect x=\"10\" y=\"40\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#e8f0fe\" stroke=\"#1a5fb4\"/>\n        <text x=\"85\" y=\"70\">Modelo de IA<\/text><text x=\"85\" y=\"90\" font-size=\"12\" fill=\"#555\">propone la prueba<\/text>\n        <rect x=\"200\" y=\"40\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#555\"/>\n        <text x=\"280\" y=\"70\">Manuscrito (PDF)<\/text><text x=\"280\" y=\"90\" font-size=\"12\" fill=\"#555\">para personas<\/text>\n        <rect x=\"400\" y=\"40\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#555\"/>\n        <text x=\"480\" y=\"70\">Prueba en Lean<\/text><text x=\"480\" y=\"90\" font-size=\"12\" fill=\"#555\">para la máquina<\/text>\n        <rect x=\"600\" y=\"40\" width=\"130\" height=\"70\" rx=\"8\" fill=\"#e6f4ea\" stroke=\"#188038\"/>\n        <text x=\"665\" y=\"70\">Verificador<\/text><text x=\"665\" y=\"90\" font-size=\"12\" fill=\"#555\">acepta / rechaza<\/text>\n        <rect x=\"760\" y=\"40\" width=\"130\" height=\"70\" rx=\"8\" fill=\"#fef7e0\" stroke=\"#b06000\"/>\n        <text x=\"825\" y=\"65\">Matemáticos<\/text><text x=\"825\" y=\"83\" font-size=\"12\" fill=\"#555\">¿el enunciado<\/text><text x=\"825\" y=\"98\" font-size=\"12\" fill=\"#555\">es el correcto?<\/text>\n        <line x1=\"160\" y1=\"75\" x2=\"198\" y2=\"75\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n        <line x1=\"360\" y1=\"75\" x2=\"398\" y2=\"75\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n        <line x1=\"560\" y1=\"75\" x2=\"598\" y2=\"75\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n        <line x1=\"730\" y1=\"75\" x2=\"758\" y2=\"75\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n        <text x=\"450\" y=\"150\" font-size=\"13\" fill=\"#333\">El verificador comprueba cada paso lógico; las personas comprueban que se demostró lo que de verdad importaba.<\/text>\n      <\/g>\n    <\/svg>\n    <figcaption>Por qué una prueba en Lean genera más confianza que un PDF: la máquina revisa la lógica, pero los humanos siguen siendo necesarios para revisar la pregunta.<\/figcaption>\n  <\/figure>"], "enlaces": [{"texto": "Conjetura abc", "url": "https://es.wikipedia.org/wiki/Conjetura_abc"}, {"texto": "Conjetura de Schanuel", "url": "https://es.wikipedia.org/wiki/Conjetura_de_Schanuel"}, {"texto": "Hipótesis de Riemann generalizada/extendida", "url": "https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_Riemann_generalizada"}, {"texto": "¿Qué es la verificación formal?", "url": "https://es.wikipedia.org/wiki/Verificaci%C3%B3n_formal"}, {"texto": "Web oficial de Lean", "url": "https://lean-lang.org/"}, {"texto": "Prueba abc (PDF)", "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50867875"}, {"texto": "Schanuel (PDF)", "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50869920"}, {"texto": "Valores zeta impares (PDF)", "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50870425"}, {"texto": "Verificación de la ERH (MIT)", "url": "https://math.mit.edu/~drew/erh/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50870672"}], "destacada": true, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a2", "seccion": "breves", "kicker": "OpenAI · Finanzas", "titulo": "The Wall Street Journal: los ingresos de OpenAI crecen más despacio de lo esperado", "entradilla": "Según el WSJ (artículo de pago), las cuentas de OpenAI muestran que la empresa depende mucho de que sus próximos modelos sean un éxito. En Hacker News se recordó una idea útil: cuanto más alta es la valoración (lo que los inversores dicen q…", "cuerpo": ["<p>Según el WSJ (artículo de pago), las cuentas de OpenAI muestran que la empresa depende mucho de que sus próximos modelos sean un éxito. En Hacker News se recordó una idea útil: cuanto más alta es la <strong>valoración<\/strong> (lo que los inversores dicen que vale la empresa), más difícil es estar a la altura en la siguiente ronda de financiación. Otros apuntan a la competencia de precios: los modelos son cada vez más baratos y parecidos entre sí.<\/p>"], "enlaces": [{"texto": "WSJ", "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"}, {"texto": "HN (154 comentarios)", "url": "https://news.ycombinator.com/item?id=50869544"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a3", "seccion": "breves", "kicker": "Anthropic · Precios", "titulo": "Anthropic cambia cómo describe su plan “Ultra” de Claude: ahora “10 veces Pro”", "entradilla": "Un hilo popular en HN señala que la página de precios de Claude presenta el plan más caro (Ultra) como “10 veces el uso del plan Pro”. Los usuarios discuten si Anthropic ha recortado el plan alto o subido el básico, y varios comentan que la…", "cuerpo": ["<p>Un hilo popular en HN señala que la página de precios de Claude presenta el plan más caro (Ultra) como “10 veces el uso del plan Pro”. Los usuarios discuten si Anthropic ha recortado el plan alto o subido el básico, y varios comentan que las suscripciones a chatbots se están volviendo una <strong>mercancía<\/strong>: se parecen tanto que muchos eligen solo por precio y límite de uso. <em>(Detalle sin confirmar oficialmente más allá de la página de precios.)<\/em><\/p>"], "enlaces": [{"texto": "claude.com/pricing", "url": "https://claude.com/pricing"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50869666"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a4", "seccion": "la-ia-como-herramien", "kicker": "Ciencia · Integridad", "titulo": "Con menos de 100 $ de IA encuentra imágenes reutilizadas en estudios de alzhéimer", "entradilla": "El físico Casey Handmer apuntó su “motor de detección de errores científicos” (un sistema basado en modelos de lenguaje) a la investigación sobre alzhéimer. Gastando menos de 100 dólares en tokens (la unidad con la que se paga el uso de una…", "cuerpo": ["<p>El físico Casey Handmer apuntó su “motor de detección de errores científicos” (un sistema basado en modelos de lenguaje) a la investigación sobre alzhéimer. Gastando menos de 100 dólares en <strong>tokens<\/strong> (la unidad con la que se paga el uso de una IA), encontró <strong>imágenes recicladas en 17 de los 200 grupos de investigación más citados<\/strong>. Reutilizar la misma foto de un experimento como si fueran resultados distintos puede ser un descuido… o un fraude. Handmer estima que en torno al 90 % de los errores científicos nunca se descubren.<\/p>"], "enlaces": [{"texto": "Crisis de replicación", "url": "https://es.wikipedia.org/wiki/Crisis_de_replicaci%C3%B3n"}, {"texto": "Hipótesis amiloide del alzhéimer", "url": "https://es.wikipedia.org/wiki/Hip%C3%B3tesis_amiloide"}, {"texto": "Casey Handmer", "url": "https://science.caseyhandmer.com/alzheimers/"}, {"texto": "HN (579 puntos)", "url": "https://news.ycombinator.com/item?id=50870018"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a5", "seccion": "la-ia-como-herramien", "kicker": "Curiosidades · Radio", "titulo": "Una IA ayuda a descifrar la estructura de los mensajes de “UVB‑76”, la misteriosa radio rusa", "entradilla": "UVB‑76, conocida como “The Buzzer”, es una emisora militar rusa que lleva desde los años 70 emitiendo un zumbido en onda corta y, de vez en cuando, mensajes en clave. Un artículo explica cómo, con ayuda de IA, se relacionaron esos mensajes …", "cuerpo": ["<p>UVB‑76, conocida como “The Buzzer”, es una emisora militar rusa que lleva desde los años 70 emitiendo un zumbido en onda corta y, de vez en cuando, mensajes en clave. Un artículo explica cómo, con ayuda de IA, se relacionaron esos mensajes con las reglas de un manual soviético de radio de 1986: indicativo, número de cinco cifras, palabra clave y par de números. No revela “el secreto” de la emisora, pero sí <strong>cómo está construido cada mensaje<\/strong>.<\/p>"], "enlaces": [{"texto": "UVB‑76 en Wikipedia", "url": "https://es.wikipedia.org/wiki/UVB-76"}, {"texto": "¿Qué es una estación de números?", "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_n%C3%BAmeros"}, {"texto": "100toolkit", "url": "https://100toolkit.com/blog/uvb-76/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50869673"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a6", "seccion": "ia-en-tu-propio-equi", "kicker": "IA local · Hardware", "titulo": "Un modelo gigante de 1,1 billones de parámetros funcionando sin internet en un portátil de 499 $", "entradilla": "Un experimento muestra un modelo “de frontera” (de la máxima categoría) ejecutándose en un portátil barato de 16 GB de memoria, totalmente desconectado. El truco: el modelo ocupa 622 GB, así que no cabe en memoria, y se va leyendo a trozos …", "cuerpo": ["<p>Un experimento muestra un modelo “de frontera” (de la máxima categoría) ejecutándose en un portátil barato de 16 GB de memoria, <strong>totalmente desconectado<\/strong>. El truco: el modelo ocupa 622 GB, así que no cabe en memoria, y se va leyendo a trozos desde tres discos SSD a la vez mientras el procesador calcula. ¿El precio? Lentitud extrema: <strong>unos 90 minutos para una respuesta de una página<\/strong> (≈0,1 palabras por segundo). El autor lo plantea para preguntas muy privadas (abogados, empresas) o para emergencias sin internet.<\/p>"], "enlaces": [{"texto": "¿Qué es un modelo de lenguaje y qué son los “parámetros”?", "url": "https://es.wikipedia.org/wiki/Modelo_de_lenguaje_grande"}, {"texto": "Mixture of Experts (inglés)", "url": "https://huggingface.co/blog/moe"}, {"texto": "Burritt Center", "url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50868221"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a7", "seccion": "ia-en-tu-propio-equi", "kicker": "Agentes de IA · Seguridad", "titulo": "Cloudsmith lanza un “almacén vigilado” para las habilidades de los agentes de IA", "entradilla": "Los agentes de IA (programas que no solo responden, sino que ejecutan tareas) usan “skills”: paquetes de instrucciones y scripts que les enseñan a hacer algo concreto. Hoy esos paquetes circulan por Slack, correo o Git sin control. Cloudsmi…", "cuerpo": ["<p>Los <strong>agentes de IA<\/strong> (programas que no solo responden, sino que ejecutan tareas) usan “skills”: paquetes de instrucciones y scripts que les enseñan a hacer algo concreto. Hoy esos paquetes circulan por Slack, correo o Git sin control. Cloudsmith propone tratarlos como cualquier otra pieza de software: con <strong>versiones, huellas digitales (checksums), listas de bloqueo y registro de quién descarga qué<\/strong>. El argumento: una skill sin revisar es tan peligrosa como una librería desconocida, porque el agente la ejecuta con todos los permisos que tenga.<\/p>"], "enlaces": [{"texto": "¿Qué es un agente inteligente?", "url": "https://es.wikipedia.org/wiki/Agente_inteligente_(inteligencia_artificial)"}, {"texto": "Ataques a la cadena de suministro", "url": "https://es.wikipedia.org/wiki/Ataque_a_la_cadena_de_suministro"}, {"texto": "InfoQ", "url": "https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a8", "seccion": "seguridad-lo-que-con", "kicker": "Wi‑Fi · Routers", "titulo": "Graves fallos en el driver Wi‑Fi de MediaTek: se puede entrar en redes WPA2/WPA3 sin la contraseña", "entradilla": "Un investigador ha publicado, sin aviso previo al fabricante, varios fallos en mt_wifi, el software que controla el Wi‑Fi en muchos routers con chip MediaTek (GL.iNet, ASUS, Xiaomi, TP‑Link, Cudy…). Lo más grave: un atacante cercano puede c…", "cuerpo": ["<p>Un investigador ha publicado, sin aviso previo al fabricante, varios fallos en <em>mt_wifi<\/em>, el software que controla el Wi‑Fi en muchos routers con chip MediaTek (GL.iNet, ASUS, Xiaomi, TP‑Link, Cudy…). Lo más grave: un atacante cercano <strong>puede conectarse a la red sin conocer la contraseña<\/strong>, tanto con WPA2 como con WPA3, aunque WPS esté desactivado. También describe cómo recuperar claves y tumbar el router. Como no hay parche coordinado, la recomendación del autor para muchos modelos es cambiar al firmware libre <a href=\"https://openwrt.org/\">OpenWrt<\/a>, que usa otro driver (mt76).<\/p>"], "enlaces": [{"texto": "WPA2 y WPA3", "url": "https://es.wikipedia.org/wiki/Wi-Fi_Protected_Access"}, {"texto": "WPS", "url": "https://es.wikipedia.org/wiki/Wi-Fi_Protected_Setup"}, {"texto": "oss-security", "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50867581"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a9", "seccion": "seguridad-lo-que-con", "kicker": "Hogar conectado", "titulo": "Home Assistant pide actualizar ya a la versión 2026.12.2", "entradilla": "Trail of Bits descubrió fallos críticos en orjson, una librería de Python muy usada para leer y escribir JSON (el formato de texto con el que se intercambian datos entre programas). Un atacante podría llegar a ejecutar código. Home Assistan…", "cuerpo": ["<p>Trail of Bits descubrió fallos críticos en <strong>orjson<\/strong>, una librería de Python muy usada para leer y escribir <a href=\"https://es.wikipedia.org/wiki/JSON\">JSON<\/a> (el formato de texto con el que se intercambian datos entre programas). Un atacante podría llegar a ejecutar código. Home Assistant, Music Assistant y ESPHome ya han sustituido orjson por una versión corregida. Por precaución, Nabu Casa ha <strong>desactivado el acceso remoto<\/strong> a las instalaciones sin actualizar. No hay pruebas de que se haya explotado.<\/p>"], "enlaces": [{"texto": "Home Assistant", "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50867211"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a10", "seccion": "seguridad-lo-que-con", "kicker": "Programación · Seguridad de memoria", "titulo": "“Safe C/C++”: un comprobador que impide errores de memoria sin cambiar de lenguaje", "entradilla": "Gran parte de los fallos de seguridad graves vienen de errores de memoria en C y C++ (leer o escribir donde no se debe). Este proyecto acepta solo una parte “segura” del lenguaje y rechaza al compilar todo lo que no pueda demostrar seguro, …", "cuerpo": ["<p>Gran parte de los fallos de seguridad graves vienen de errores de <strong>memoria<\/strong> en C y C++ (leer o escribir donde no se debe). Este proyecto acepta solo una parte “segura” del lenguaje y rechaza al compilar todo lo que no pueda demostrar seguro, sugiriendo siempre cómo arreglarlo. Sus autores dicen que las reglas están <strong>demostradas en Lean<\/strong> y que bloquea 21 de 21 vulnerabilidades reales probadas. Se puede adoptar fichero a fichero, mezclando con código antiguo.<\/p>"], "enlaces": [{"texto": "¿Qué es la seguridad de memoria?", "url": "https://es.wikipedia.org/wiki/Seguridad_de_memoria"}, {"texto": "safe-c-project", "url": "https://safe-c-project.github.io/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50873078"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a11", "seccion": "nube-web-e-infraestr", "kicker": "Nube · Videojuegos", "titulo": "El lanzamiento de GTA VI multiplicó por 4 el tráfico de Amazon CloudFront", "entradilla": "AWS cuenta cómo sirvió las descargas de más de 200 GB de GTA VI: un pico de 122 terabits por segundo, 4,1 veces su máximo diario normal. La clave fue la CDN (una red de “almacenes” repartidos por el mundo): el 98,4 % de las peticiones se re…", "cuerpo": ["<p>AWS cuenta cómo sirvió las descargas de más de 200 GB de GTA VI: un pico de <strong>122 terabits por segundo<\/strong>, 4,1 veces su máximo diario normal. La clave fue la <a href=\"https://es.wikipedia.org/wiki/Red_de_entrega_de_contenidos\">CDN<\/a> (una red de “almacenes” repartidos por el mundo): el 98,4 % de las peticiones se resolvía en el almacén más cercano, sin molestar al servidor original. Ayudó que el juego se desbloqueaba a medianoche de cada país, repartiendo la carga a lo largo de 18 horas.<\/p>"], "enlaces": [{"texto": "InfoQ", "url": "https://www.infoq.com/news/2026/12/cloudfront-gta-vi-launch/"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a12", "seccion": "nube-web-e-infraestr", "kicker": "Nube · Redes", "titulo": "AWS ofrece Envoy como servicio gestionado de balanceo de carga", "entradilla": "Envoy es un “recepcionista” de tráfico muy popular que reparte peticiones entre servidores. Hasta ahora, quien quería sus funciones avanzadas tenía que instalarlo y parchearlo por su cuenta. AWS ya lo ofrece gestionado: el cliente aporta su…", "cuerpo": ["<p><a href=\"https://www.envoyproxy.io/\">Envoy<\/a> es un “recepcionista” de tráfico muy popular que reparte peticiones entre servidores. Hasta ahora, quien quería sus funciones avanzadas tenía que instalarlo y parchearlo por su cuenta. AWS ya lo ofrece gestionado: el cliente aporta su configuración y Amazon se encarga de escalarlo, actualizarlo y aislarlo en máquinas dedicadas, en 14 regiones.<\/p>"], "enlaces": [{"texto": "¿Qué es el balanceo de carga?", "url": "https://es.wikipedia.org/wiki/Balance_de_carga"}, {"texto": "InfoQ", "url": "https://www.infoq.com/news/2026/12/elb-envoy-generally-available/"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a13", "seccion": "nube-web-e-infraestr", "kicker": "Web · Navegadores", "titulo": "Instalar aplicaciones web será tan fácil como pulsar un botón", "entradilla": "Microsoft Edge y otros navegadores basados en Chromium estrenan la Web Install API: las webs pueden mostrar su propio botón “Instalar” para que la app quede en tu equipo como cualquier otro programa. Son las llamadas PWA (aplicaciones web p…", "cuerpo": ["<p>Microsoft Edge y otros navegadores basados en Chromium estrenan la <strong>Web Install API<\/strong>: las webs pueden mostrar su propio botón “Instalar” para que la app quede en tu equipo como cualquier otro programa. Son las llamadas <a href=\"https://es.wikipedia.org/wiki/Aplicaci%C3%B3n_web_progresiva\">PWA (aplicaciones web progresivas)<\/a>, que hasta ahora mucha gente no sabía que podía instalar.<\/p>"], "enlaces": [{"texto": "Microsoft Edge Blog", "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50871407"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "a14", "seccion": "nube-web-e-infraestr", "kicker": "Hardware · Cuántica", "titulo": "Transistores de grafeno para ordenadores cuánticos: 99,86 % de piezas válidas en una oblea", "entradilla": "La empresa S‑Transistors fabricó 2.178 transistores superconductores de grafeno en una oblea de 150 mm con procesos de fábrica de chips convencionales, y 2.175 superaron la prueba. Estos componentes servirían para controlar los cúbits desde…", "cuerpo": ["<p>La empresa S‑Transistors fabricó 2.178 transistores superconductores de grafeno en una oblea de 150 mm con procesos de fábrica de chips convencionales, y 2.175 superaron la prueba. Estos componentes servirían para controlar los <a href=\"https://es.wikipedia.org/wiki/C%C3%BAbit\">cúbits<\/a> desde dentro del frigorífico ultrafrío, reduciendo el enjambre de cables que hoy limita el tamaño de los ordenadores cuánticos. Ojo: la prueba se hizo a temperatura ambiente, no en las condiciones reales de uso.<\/p>"], "enlaces": [{"texto": "Quantum Computing Report", "url": "https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50871717"}], "destacada": false, "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r15", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "1. ¿Cómo saber si te puedes fiar de una prueba matemática hecha por una IA?", "entradilla": "Una IA puede escribir un texto que parece una demostración brillante y contener un error sutil. Por eso lo importante de la noticia de portada no es “la IA resolvió X”, sino que viene acompañada de una prueba formal. En ", "cuerpo": ["<p>Una IA puede escribir un texto que <em>parece<\/em> una demostración brillante y contener un error sutil. Por eso lo importante de la noticia de portada no es “la IA resolvió X”, sino <strong>que viene acompañada de una prueba formal<\/strong>. En Lean, cada paso se escribe con tanto detalle que un programa pequeño y muy revisado (el “núcleo”) puede comprobarlo de forma mecánica. Si el núcleo acepta la prueba, la lógica es correcta.<\/p>", "<p>Pero queda una trampa, que Sutherland señala: hay que comprobar que el <strong>enunciado formal<\/strong> dice exactamente lo mismo que el problema famoso. Si alguien formaliza mal la pregunta, se puede “demostrar” algo correcto pero irrelevante. Por eso los matemáticos siguen siendo imprescindibles: ya no tanto para revisar cada línea, sino para revisar qué se ha preguntado. Fíjate también en los “axiomas” que aparecen en su informe: comprobar que la prueba solo usa los tres axiomas estándar de Lean descarta atajos tramposos.<\/p>", "<p>Para empezar: <a href=\"https://lean-lang.org/\">lean-lang.org<\/a> · <a href=\"https://adam.math.hhu.de/\">Natural Number Game (juego para aprender Lean)<\/a> · <a href=\"https://math.mit.edu/~drew/erh/\">informe de verificación del MIT<\/a>.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r16", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "2. Si tienes un router con chip MediaTek, revisa qué puedes hacer", "entradilla": "Mira la marca y el modelo de tu router (pegatina inferior) y busca si usa chip MediaTek. Los fallos solo los puede aprovechar alguien dentro del alcance de tu Wi‑Fi, así que el riesgo es mayor en pisos y oficinas. Mientr", "cuerpo": ["<p>Mira la marca y el modelo de tu router (pegatina inferior) y busca si usa chip MediaTek. Los fallos solo los puede aprovechar alguien <strong>dentro del alcance de tu Wi‑Fi<\/strong>, así que el riesgo es mayor en pisos y oficinas. Mientras el fabricante saca una actualización: (1) instala cualquier firmware nuevo que aparezca, (2) si tu modelo está soportado y te ves con soltura, considera <a href=\"https://openwrt.org/toh/start\">OpenWrt<\/a>, y (3) separa en una red de invitados los aparatos del hogar conectado. Y si usas Home Assistant, actualiza a 2026.12.2 hoy mismo.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r17", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "3. Las “skills” de agentes son el nuevo software que nadie revisa", "entradilla": "Cada vez más empresas dan a sus agentes de IA paquetes de instrucciones descargados de internet. Un agente que ejecuta una skill hace lo que la skill dice, con tus permisos. Las buenas prácticas son las mismas que con cu", "cuerpo": ["<p>Cada vez más empresas dan a sus agentes de IA paquetes de instrucciones descargados de internet. Un agente que ejecuta una skill hace lo que la skill dice, con tus permisos. Las buenas prácticas son las mismas que con cualquier dependencia: <strong>fijar versiones, revisar el contenido antes de usarlo, usar solo fuentes de confianza y registrar qué se instala<\/strong>. Si estás empezando con agentes, conviene leer qué es la <a href=\"https://owasp.org/www-project-top-10-for-large-language-model-applications/\">lista OWASP de riesgos en aplicaciones con LLM<\/a> (en inglés), especialmente la “inyección de instrucciones”.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r18", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "4. IA en local: qué esperar de verdad", "entradilla": "El experimento del portátil de 499 $ demuestra que es posible, pero no práctico, mover un modelo gigante en un equipo modesto. Para uso diario, lo razonable es un modelo pequeño o mediano (de 7.000 a 30.000 millones de p", "cuerpo": ["<p>El experimento del portátil de 499 $ demuestra que es <em>posible<\/em>, pero no práctico, mover un modelo gigante en un equipo modesto. Para uso diario, lo razonable es un <strong>modelo pequeño o mediano<\/strong> (de 7.000 a 30.000 millones de parámetros) que quepa en la memoria de tu ordenador; herramientas como <a href=\"https://ollama.com/\">Ollama<\/a> o <a href=\"https://github.com/ggml-org/llama.cpp\">llama.cpp<\/a> lo hacen fácil. Regla rápida: cuanta más memoria (RAM o de la tarjeta gráfica), mayor modelo podrás usar a una velocidad aceptable.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}], "fuentes": [{"nombre": "Hacker News", "url": "https://news.ycombinator.com/"}, {"nombre": "InfoQ", "url": "https://www.infoq.com/"}, {"nombre": "DZone", "url": "https://dzone.com/"}, {"nombre": "Thoughtworks", "url": "https://www.thoughtworks.com/en-es/radar"}], "fuentesFallidas": []}</script>
+<script>/* =========================================================
+   EL COMPILADO — comportamiento de la portada (datos en #datos)
+   Contenido editorial de ejemplo: los hechos, cifras y firmas
+   son ficticios y no describen acontecimientos reales.
+   ========================================================= */
+
+'use strict';
+
+/* ---------------------------------------------------------
+   1. Datos
+   --------------------------------------------------------- */
+
+const DATOS = JSON.parse(document.getElementById('datos').textContent);
+const SECCIONES = DATOS.secciones;
+const ARTICULOS = DATOS.articulos;
+
+/* ---------------------------------------------------------
+   2. Estado
+   --------------------------------------------------------- */
+
+const estado = {
+  seccion: 'portada',
+  busqueda: '',
+  recortes: new Set(),
+  ultimoDisparadorId: null
+};
+
+/* Preferencias: localStorage cuando está permitido, memoria si no.
+   La interfaz no promete persistencia por este motivo. */
+const almacen = (() => {
+  try {
+    const prueba = '__circuito__';
+    window.localStorage.setItem(prueba, '1');
+    window.localStorage.removeItem(prueba);
+    return window.localStorage;
+  } catch (e) {
+    const memoria = new Map();
+    return {
+      getItem: (k) => (memoria.has(k) ? memoria.get(k) : null),
+      setItem: (k, v) => memoria.set(k, String(v)),
+      removeItem: (k) => memoria.delete(k)
+    };
+  }
+})();
+
+/* ---------------------------------------------------------
+   3. Utilidades
+   --------------------------------------------------------- */
+
+const $ = (sel, raiz = document) => raiz.querySelector(sel);
+const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+
+function esc(valor) {
+  return String(valor === null || valor === undefined ? '' : valor)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizar(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function etiquetaSeccion(id) {
+  const encontrada = SECCIONES.find((s) => s.id === id);
+  return encontrada ? encontrada.label : id;
+}
+
+function rico(p) { return /^\s*</.test(p) ? p : '<p>' + p + '</p>'; }
+
+function enlacesHTML(a) {
+  if (!a.enlaces || !a.enlaces.length) return '';
+  return '<div class="links"><h4 class="story__meta">Fuentes y enlaces para saber más</h4>' + a.enlaces.map((l) =>
+    '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.texto) + ' ↗</a>').join('') + '</div>';
+}
+
+function tiempoRelativo(minutos) {
+  if (typeof minutos === 'string') return minutos;
+  if (minutos < 60) return 'Hace ' + minutos + ' min';
+  const horas = Math.round(minutos / 60);
+  if (horas < 24) return 'Hace ' + horas + ' h';
+  const dias = Math.round(horas / 24);
+  return 'Hace ' + dias + (dias === 1 ? ' día' : ' días');
+}
+
+function plural(n, singular, pluralForma) {
+  return n + ' ' + (n === 1 ? singular : pluralForma);
+}
+
+/* Iconos funcionales: todos salen con .od-icon y toman su tamaño
+   de --od-icon-size, nunca de un selector del contenedor. */
+const ICONOS = {
+  flecha: '<path d="M5 12h13M13 6l6 6-6 6"></path>',
+  marcador: '<path d="M6 3h12v18l-6-4.5L6 21z"></path>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"></path>'
+};
+
+function icono(nombre) {
+  return '<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    ICONOS[nombre] + '</svg>';
+}
+
+function figura(img, clase) {
+  if (!img) return '';
+  return '<figure class="' + clase + '">' +
+    '<img class="od-media" src="' + esc(img.src) + '" width="' + img.w + '" height="' + img.h +
+    '" alt="' + esc(img.alt) + '" loading="lazy" decoding="async">' +
+    '<figcaption class="fig-caption">' + esc(img.pie) + '</figcaption>' +
+    '</figure>';
+}
+
+function botonRecorte(id) {
+  const guardado = estado.recortes.has(id);
+  return '<button type="button" class="clip-btn" data-recortar="' + esc(id) + '" ' +
+    'aria-pressed="' + (guardado ? 'true' : 'false') + '">' + icono('marcador') +
+    '<span class="sr-only">' + (guardado ? 'Quitar de mis recortes' : 'Guardar en mis recortes') +
+    '</span></button>';
+}
+
+function firmaHTML(articulo) {
+  const partes = ['<strong>' + esc(articulo.firma) + '</strong>'];
+  if (articulo.cargo) {
+    partes.push('<span class="byline__dot" aria-hidden="true">·</span><span>' + esc(articulo.cargo) + '</span>');
+  }
+  if (articulo.minutos) partes.push('<span class="byline__dot" aria-hidden="true">·</span><span class="od-nowrap">' +
+    esc(tiempoRelativo(articulo.minutos)) + '</span>');
+  return partes.join(' ');
+}
+
+/* ---------------------------------------------------------
+   4. Selección de contenido
+   --------------------------------------------------------- */
+
+function coincide(articulo) {
+  const porSeccion = estado.seccion === 'portada' || articulo.seccion === estado.seccion;
+  if (!porSeccion) return false;
+  if (!estado.busqueda) return true;
+  const aguja = normalizar(estado.busqueda);
+  const pajar = normalizar([
+    articulo.titulo, articulo.entradilla, articulo.kicker,
+    articulo.firma, etiquetaSeccion(articulo.seccion)
+  ].join(' '));
+  return pajar.indexOf(aguja) !== -1;
+}
+
+function visibles() {
+  return ARTICULOS.filter(coincide);
+}
+
+/* ---------------------------------------------------------
+   5. Pintado
+   --------------------------------------------------------- */
+
+function pintarSecciones() {
+  const lista = $('#secciones');
+  lista.innerHTML = SECCIONES.map((s) =>
+    '<li><button type="button" class="sections__btn" data-seccion="' + esc(s.id) + '" ' +
+    'aria-current="' + (s.id === estado.seccion ? 'true' : 'false') + '">' +
+    esc(s.label) + '</button></li>'
+  ).join('');
+}
+
+function pintarApertura(articulo) {
+  const destino = $('#apertura');
+  if (!articulo) { destino.innerHTML = ''; destino.hidden = true; return; }
+  destino.hidden = false;
+
+  const parrafos = articulo.cuerpo.slice(0, 2).map(rico).join('');
+
+  destino.innerHTML =
+    '<p class="kicker lead__kicker">' + esc(articulo.kicker) + '</p>' +
+    '<h2 class="lead__title">' + esc(articulo.titulo) + '</h2>' +
+    '<p class="lead__deck">' + esc(articulo.entradilla) + '</p>' +
+    '<p class="byline">' + firmaHTML(articulo) + '</p>' +
+    figura(articulo.img, 'lead__figure') +
+    '<div class="lead__body">' + parrafos + '</div>' +
+    '<div class="story__foot lead__actions">' +
+      '<button type="button" class="open-link" data-abrir="' + esc(articulo.id) + '">' +
+        'Leer la pieza completa' + icono('flecha') +
+      '</button>' +
+      botonRecorte(articulo.id) +
+    '</div>';
+}
+
+function pintarSecundarias(articulos) {
+  const destino = $('#secundarias');
+  destino.innerHTML = articulos.map((a) =>
+    '<article class="story">' +
+      figura(a.img, 'story__figure') +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="story__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="story__deck od-clamp-3">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">' +
+          'Leer' + icono('flecha') +
+        '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>'
+  ).join('');
+}
+
+function pintarUltimas(articulos) {
+  const destino = $('#ultimas');
+  const orden = articulos.slice().sort((x, y) => x.minutos - y.minutos).slice(0, 7);
+  destino.innerHTML = orden.map((a) =>
+    '<li class="latest__item">' +
+      '<button type="button" class="latest__btn" data-abrir="' + esc(a.id) + '">' +
+        '<span class="latest__time od-nowrap">' + esc(tiempoRelativo(a.minutos)) + ' · ' +
+          esc(etiquetaSeccion(a.seccion)) + '</span>' +
+        '<span class="latest__title">' + esc(a.titulo) + '</span>' +
+      '</button>' +
+    '</li>'
+  ).join('');
+}
+
+function pintarTribuna(lista) {
+  const bloque = $('#tribuna');
+  const cuerpo = $('#tribuna-cuerpo');
+  if (!lista || !lista.length) { bloque.hidden = true; cuerpo.innerHTML = ''; return; }
+  bloque.hidden = false;
+  cuerpo.innerHTML = '<div class="recos">' + lista.map((a) =>
+    '<article class="reco">' +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="tribune__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="tribune__deck">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot lead__actions">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">Leer la explicación' + icono('flecha') + '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>').join('') + '</div>';
+}
+
+function pintarBreves(articulos) {
+  const envoltorio = $('#breves-wrap');
+  const destino = $('#breves');
+  if (!articulos.length) { envoltorio.hidden = true; destino.innerHTML = ''; return; }
+  envoltorio.hidden = false;
+  destino.innerHTML = articulos.map((a) =>
+    '<article class="brief">' +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="brief__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="brief__deck od-clamp-3">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">' +
+          'Leer' + icono('flecha') +
+        '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>'
+  ).join('');
+}
+
+function pintarIndicadores() {
+  const fecha = new Date(DATOS.fecha + 'T07:00:00');
+  const txt = fecha.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#hoy').textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+  $('#tipo-edicion').textContent = DATOS.tipo || 'Edición diaria';
+  $('#numero').textContent = DATOS.numero ? 'Nº ' + DATOS.numero : '';
+  $('#ultima-hora').innerHTML = DATOS.ultimaHora || '';
+  if (!DATOS.ultimaHora) $('.breaking').hidden = true;
+  const d = DATOS.dato || {};
+  $('#dato-cifra').textContent = d.cifra || '';
+  $('#dato-texto').innerHTML = d.texto || '';
+  $('#dato-fuente').innerHTML = d.fuente || '';
+  if (!d.cifra) $('.dato').hidden = true;
+  const p = DATOS.pruebalo;
+  const destino = $('#pruebalo');
+  if (!p) { $('.pruebalo').hidden = true; return; }
+  destino.innerHTML =
+    (p.anillo ? '<p class="pruebalo__ring">' + esc(p.anillo) + '</p>' : '') +
+    '<p class="pruebalo__name">' + esc(p.nombre) + '</p>' +
+    '<div class="rich">' + (p.html || '') + '</div>' +
+    (p.pasos && p.pasos.length ? '<ol>' + p.pasos.map((s) => '<li>' + s + '</li>').join('') + '</ol>' : '') +
+    (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Ver en la fuente ↗</a>' : '');
+}
+
+function pintarLineaResultados(total) {
+  const linea = $('#linea-resultados');
+  const filtrando = estado.seccion !== 'portada' || Boolean(estado.busqueda);
+  if (!filtrando) { linea.hidden = true; linea.textContent = ''; return; }
+  const trozos = [];
+  if (estado.seccion !== 'portada') trozos.push('Sección: ' + etiquetaSeccion(estado.seccion));
+  if (estado.busqueda) trozos.push('Búsqueda: «' + estado.busqueda + '»');
+  trozos.push(plural(total, 'pieza', 'piezas'));
+  linea.hidden = false;
+  linea.textContent = trozos.join('  ·  ');
+}
+
+/* Un solo punto de verdad: todo se deriva del estado ya confirmado. */
+function pintar() {
+  const lista = visibles();
+  const portada = $('#portada');
+  const vacio = $('#vacio');
+
+  pintarSecciones();
+  pintarLineaResultados(lista.length);
+
+  if (!lista.length) {
+    portada.hidden = true;
+    vacio.hidden = false;
+    const detalle = $('#vacio-detalle');
+    if (detalle) {
+      detalle.textContent = estado.busqueda
+        ? 'Ningún titular de ' + (estado.seccion === 'portada' ? 'la portada' : 'la sección ' + etiquetaSeccion(estado.seccion)) +
+          ' contiene «' + estado.busqueda + '». Prueba con otro término o vuelve a la portada completa.'
+        : 'Esta sección no tiene piezas en la edición de hoy.';
+    }
+    return;
+  }
+
+  vacio.hidden = true;
+  portada.hidden = false;
+
+  const tribuna = lista.filter((a) => a.seccion === 'recomendaciones');
+  const breves = lista.filter((a) => a.seccion === 'breves');
+  const resto = lista.filter((a) => a.seccion !== 'recomendaciones' && a.seccion !== 'breves');
+  const conFoto = resto.filter((a) => a.img);
+  const sinFoto = resto.filter((a) => !a.img);
+
+  const apertura = resto.find((a) => a.destacada) || resto[0] || tribuna[0];
+  const secundarias = resto.filter((a) => a !== apertura);
+
+  pintarApertura(apertura);
+  pintarSecundarias(secundarias);
+  pintarUltimas(lista);
+  pintarTribuna(tribuna);
+  pintarBreves(breves);
+
+  const separador = $('.rule-strong');
+  if (separador) separador.hidden = secundarias.length === 0;
+}
+
+/* ---------------------------------------------------------
+   6. Recortes
+   --------------------------------------------------------- */
+
+function guardarRecortes() {
+  almacen.setItem('compilado:recortes', JSON.stringify(Array.from(estado.recortes)));
+}
+
+function actualizarContador() {
+  const contador = $('#contador-recortes');
+  if (contador) contador.textContent = String(estado.recortes.size);
+}
+
+function alternarRecorte(id) {
+  const articulo = ARTICULOS.find((a) => a.id === id);
+  if (!articulo) return;
+  if (estado.recortes.has(id)) {
+    estado.recortes.delete(id);
+    avisar('Pieza retirada de tus recortes');
+  } else {
+    estado.recortes.add(id);
+    avisar('Guardada en tus recortes');
+  }
+  guardarRecortes();
+  actualizarContador();
+  pintar();
+  pintarRecortes();
+  // El renderizador acaba de sustituir el botón: devolvemos el foco al nuevo.
+  const nuevo = $('[data-recortar="' + id + '"]');
+  if (nuevo) {
+    nuevo.focus();
+  } else {
+    const buscador = $('#buscador');
+    if (buscador) buscador.focus();
+  }
+}
+
+function pintarRecortes() {
+  const lista = $('#lista-recortes');
+  const vacio = $('#recortes-vacio');
+  const resumen = $('#recortes-resumen');
+  if (!lista) return;
+
+  const guardados = ARTICULOS.filter((a) => estado.recortes.has(a.id));
+  if (resumen) {
+    resumen.textContent = guardados.length
+      ? plural(guardados.length, 'pieza guardada', 'piezas guardadas')
+      : 'Ninguna pieza guardada';
+  }
+
+  if (!guardados.length) {
+    lista.innerHTML = '';
+    lista.hidden = true;
+    if (vacio) vacio.hidden = false;
+    return;
+  }
+
+  if (vacio) vacio.hidden = true;
+  lista.hidden = false;
+  lista.innerHTML = guardados.map((a) =>
+    '<li class="clip">' +
+      '<button type="button" class="clip__open" data-abrir="' + esc(a.id) + '">' +
+        '<span class="clip__section">' + esc(etiquetaSeccion(a.seccion)) + '</span>' +
+        '<span class="clip__title">' + esc(a.titulo) + '</span>' +
+      '</button>' +
+      '<button type="button" class="clip__remove" data-quitar="' + esc(a.id) + '">' +
+        icono('cerrar') + '<span class="sr-only">Quitar «' + esc(a.titulo) + '» de los recortes</span>' +
+      '</button>' +
+    '</li>'
+  ).join('');
+}
+
+/* ---------------------------------------------------------
+   7. Diálogo de artículo
+   --------------------------------------------------------- */
+
+function abrirArticulo(id) {
+  const articulo = ARTICULOS.find((a) => a.id === id);
+  if (!articulo) return;
+  estado.ultimoDisparadorId = id;
+
+  const cuerpo = $('#dlg-cuerpo');
+  cuerpo.innerHTML =
+    '<p class="sheet__kicker">' + esc(articulo.kicker) + ' · ' + esc(etiquetaSeccion(articulo.seccion)) + '</p>' +
+    '<h2 class="sheet__title" id="dlg-titulo" tabindex="-1">' + esc(articulo.titulo) + '</h2>' +
+    '<p class="byline">' + firmaHTML(articulo) + '</p>' +
+    '<p class="sheet__deck">' + esc(articulo.entradilla) + '</p>' +
+    figura(articulo.img, 'sheet__figure') +
+    '<div class="sheet__text">' + articulo.cuerpo.map(rico).join('') + '</div>' + enlacesHTML(articulo) +
+    '<div class="sheet__foot">' +
+      botonRecorte(articulo.id) +
+      
+    '</div>';
+
+  const dialogo = $('#dialogo-articulo');
+  if (!dialogo.open) dialogo.showModal();
+  // El foco se coloca con el diálogo ya visible.
+  const titulo = $('#dlg-titulo');
+  if (titulo) titulo.focus();
+}
+
+/* El disparador se busca por su id estable. Si el filtro lo ha retirado de
+   la portada, o solo queda dentro de un diálogo cerrado, caemos en la
+   acción principal visible en lugar de enfocar un nodo invisible. */
+function devolverFoco() {
+  const id = estado.ultimoDisparadorId;
+  estado.ultimoDisparadorId = null;
+  if (id) {
+    const disparador = $$('[data-abrir="' + id + '"]').find((nodo) => {
+      const contenedor = nodo.closest('dialog');
+      return !contenedor || contenedor.open;
+    });
+    if (disparador) { disparador.focus(); return; }
+  }
+  const buscador = $('#buscador');
+  if (buscador) buscador.focus();
+}
+
+/* ---------------------------------------------------------
+   8. Avisos
+   --------------------------------------------------------- */
+
+let temporizadorAviso = null;
+function avisar(texto) {
+  const aviso = $('#aviso');
+  if (!aviso) return;
+  aviso.textContent = texto;
+  aviso.hidden = false;
+  window.clearTimeout(temporizadorAviso);
+  temporizadorAviso = window.setTimeout(() => { aviso.hidden = true; }, 2600);
+}
+
+/* ---------------------------------------------------------
+   9. Boletín
+   --------------------------------------------------------- */
+
+function validarCorreo(mostrar) {
+  const campo = $('#correo');
+  const error = $('#correo-error');
+  const valor = campo.value.trim();
+  let mensaje = '';
+
+  if (!valor) {
+    mensaje = 'Escribe tu correo para recibir el repaso de la mañana.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(valor)) {
+    mensaje = 'Falta la arroba o el dominio: revisa la dirección (ejemplo: nombre@correo.es).';
+  }
+
+  if (mostrar) {
+    campo.setAttribute('aria-invalid', mensaje ? 'true' : 'false');
+    if (error) {
+      error.textContent = mensaje;
+      error.hidden = !mensaje;
+    }
+  }
+  return !mensaje;
+}
+
+function limpiarErrorCorreo() {
+  const campo = $('#correo');
+  const error = $('#correo-error');
+  campo.setAttribute('aria-invalid', 'false');
+  if (error) { error.textContent = ''; error.hidden = true; }
+}
+
+function enviarBoletin() {
+  if (!validarCorreo(true)) {
+    $('#correo').focus();
+    return;
+  }
+  const boton = $('#enviar-boletin');
+  const texto = $('#enviar-texto');
+  const ok = $('#boletin-ok');
+  const correo = $('#correo').value.trim();
+
+  boton.disabled = true;
+  if (texto) texto.textContent = 'Enviando…';
+  if (ok) ok.hidden = true;
+
+  window.setTimeout(() => {
+    boton.disabled = false;
+    if (texto) texto.textContent = 'Suscribirme';
+    if (ok) {
+      ok.textContent = 'Listo. Hemos apuntado ' + correo + ' para la edición de mañana a las 7:30.';
+      ok.hidden = false;
+    }
+    $('#correo').value = '';
+    limpiarErrorCorreo();
+  }, 700);
+}
+
+/* ---------------------------------------------------------
+   10. Edición de noche
+   --------------------------------------------------------- */
+
+function aplicarEdicion(modo) {
+  const esNoche = modo === 'noche';
+  document.documentElement.dataset.edicion = esNoche ? 'noche' : 'dia';
+  const boton = $('#modo-noche');
+  const texto = $('#modo-noche-texto');
+  if (boton) boton.setAttribute('aria-pressed', esNoche ? 'true' : 'false');
+  if (texto) texto.textContent = esNoche ? 'Edición de día' : 'Edición de noche';
+  almacen.setItem('compilado:edicion', esNoche ? 'noche' : 'dia');
+}
+
+/* ---------------------------------------------------------
+   11. Arranque y escuchas
+   --------------------------------------------------------- */
+
+function recuperarPreferencias() {
+  aplicarEdicion(almacen.getItem('compilado:edicion') === 'noche' ? 'noche' : 'dia');
+  try {
+    const crudo = almacen.getItem('compilado:recortes');
+    if (crudo) {
+      const ids = JSON.parse(crudo);
+      if (Array.isArray(ids)) {
+        ids.filter((id) => ARTICULOS.some((a) => a.id === id))
+           .forEach((id) => estado.recortes.add(id));
+      }
+    }
+  } catch (e) {
+    estado.recortes.clear();
+  }
+}
+
+function ponerFecha() { return;
+  const destino = $('#hoy');
+  if (!destino) return;
+  const fecha = new Date();
+  const texto = fecha.toLocaleDateString('es-ES', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  destino.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function pintarFuentes() {
+  const f = DATOS.fuentes || [];
+  $('#fuentes').innerHTML = f.map((x) => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nombre) + '</a>').join(' · ');
+  const ko = DATOS.fuentesFallidas || [];
+  $('#fuentes-fallidas').textContent = ko.length ? 'No disponibles hoy: ' + ko.join(', ') + '.' : '';
+}
+
+function iniciar() {
+  pintarFuentes();
+  recuperarPreferencias();
+  ponerFecha();
+  pintarIndicadores();
+  actualizarContador();
+  pintar();
+  pintarRecortes();
+
+  /* Delegación desde ancestros estables: los botones se reconstruyen
+     en cada pintado, así que no se enlazan de uno en uno. */
+  document.addEventListener('click', (ev) => {
+    const seccion = ev.target.closest('[data-seccion]');
+    if (seccion) {
+      estado.seccion = seccion.dataset.seccion;
+      pintar();
+      const activo = $('[data-seccion="' + estado.seccion + '"]');
+      if (activo) activo.focus();
+      return;
+    }
+
+    const abrir = ev.target.closest('[data-abrir]');
+    if (abrir) {
+      const recortes = $('#dialogo-recortes');
+      if (recortes && recortes.open) recortes.close();
+      abrirArticulo(abrir.dataset.abrir);
+      return;
+    }
+
+    const recortar = ev.target.closest('[data-recortar]');
+    if (recortar) { alternarRecorte(recortar.dataset.recortar); return; }
+
+    const quitar = ev.target.closest('[data-quitar]');
+    if (quitar) {
+      const id = quitar.dataset.quitar;
+      const fila = quitar.closest('.clip');
+      const siguiente = fila && fila.nextElementSibling
+        ? fila.nextElementSibling.querySelector('.clip__remove')
+        : null;
+      estado.recortes.delete(id);
+      guardarRecortes();
+      actualizarContador();
+      pintar();
+      pintarRecortes();
+      const restantes = $$('#lista-recortes .clip__remove');
+      if (siguiente && document.contains(siguiente)) {
+        siguiente.focus();
+      } else if (restantes.length) {
+        restantes[0].focus();
+      } else {
+        const cerrar = $('#dialogo-recortes .sheet__close');
+        if (cerrar) cerrar.focus();
+      }
+    }
+  });
+
+  $('#abrir-recortes').addEventListener('click', () => {
+    pintarRecortes();
+    const dialogo = $('#dialogo-recortes');
+    if (!dialogo.open) dialogo.showModal();
+    const cerrar = $('#dialogo-recortes .sheet__close');
+    if (cerrar) cerrar.focus();
+  });
+
+  $('#modo-noche').addEventListener('click', () => {
+    const esNoche = document.documentElement.dataset.edicion === 'noche';
+    aplicarEdicion(esNoche ? 'dia' : 'noche');
+  });
+
+  const buscador = $('#buscador');
+  const limpiar = $('#limpiar-busqueda');
+  buscador.addEventListener('input', () => {
+    estado.busqueda = buscador.value.trim();
+    limpiar.hidden = !buscador.value;
+    pintar();
+  });
+  buscador.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && buscador.value) {
+      ev.preventDefault();
+      buscador.value = '';
+      estado.busqueda = '';
+      limpiar.hidden = true;
+      pintar();
+    }
+  });
+  limpiar.addEventListener('click', () => {
+    buscador.value = '';
+    estado.busqueda = '';
+    limpiar.hidden = true;
+    pintar();
+    buscador.focus();
+  });
+
+  $('#volver-portada').addEventListener('click', () => {
+    estado.seccion = 'portada';
+    estado.busqueda = '';
+    buscador.value = '';
+    limpiar.hidden = true;
+    pintar();
+    const inicio = $('[data-seccion="portada"]');
+    if (inicio) inicio.focus();
+  });
+
+  $('#dialogo-articulo').addEventListener('close', devolverFoco);
+  $('#dialogo-recortes').addEventListener('close', () => {
+    // Si se cerró para abrir una pieza, el foco ya pertenece al artículo.
+    if ($('#dialogo-articulo').open) return;
+    const boton = $('#abrir-recortes');
+    if (boton) boton.focus();
+  });
+
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciar);
+} else {
+  iniciar();
+}
+</script>
 </body>
 </html>
