@@ -1,0 +1,353 @@
+{
+  "fecha": "2026-12-15",
+  "tipo": "Edición diaria",
+  "numero": 4,
+  "ultimaHora": "Atacantes aprovechan un fallo crítico de <b>Vite</b> para robar las credenciales de <b>Claude Code, Codex, Antigravity y Gemini CLI</b> desde el propio servidor de desarrollo. Si arrancas Vite con <code>--host</code>, actualiza hoy.",
+  "dato": {
+    "cifra": "287 GB",
+    "texto": "escritos en disco en unas 3,5 horas por el agente de terminal de Google (Antigravity CLI) para guardar… un log de solo 25 MB. Una tarea en segundo plano que nadie vigilaba reescribía el fichero entero cada segundo.",
+    "fuente": "<a href='https://github.com/google-antigravity/antigravity-cli/issues/1641'>Issue #1641 en GitHub</a> · <a href='https://news.ycombinator.com/item?id=50888073'>Hacker News</a>"
+  },
+  "pruebalo": {
+    "anillo": "Thoughtworks Radar vol. 35 · Assess",
+    "nombre": "Varlock: secretos que tu agente no puede leer",
+    "html": "<p><b>Qué es:</b> una capa de código abierto para gestionar la configuración y los secretos de un proyecto. En vez de un <code>.env</code> con las claves en texto plano, subes al repo un <code>.env.schema</code> que solo describe las variables (nombre, tipo, reglas, documentación). Los valores reales se traen en el momento de ejecutar desde un almacén seguro (1Password, AWS Secrets Manager, Azure Key Vault…).</p><p><b>Por qué te sirve hoy:</b> dos noticias de esta edición (el malware de Vite y el desarrollador al que le robaron la clave de OpenAI) tienen la misma raíz: un fichero <code>.env</code> legible por cualquier proceso, incluido tu agente. Varlock además ofrece un <i>proxy de credenciales</i>: el agente solo ve un valor de mentira y la clave real se pone justo al salir a la red.</p>",
+    "pasos": [
+      "Elige un proyecto pequeño que tenga un .env con claves reales.",
+      "Instala Varlock y genera el .env.schema a partir de tu .env actual (documenta cada variable y marca cuáles son secretas).",
+      "Conecta los secretos a tu gestor de contraseñas o vault y borra los valores del disco.",
+      "Lanza tu agente (Claude Code, Codex…) y comprueba que ya no puede leer las claves aunque abra los ficheros del proyecto.",
+      "Si funciona, añade el patrón a la plantilla de proyectos del equipo."
+    ],
+    "url": "https://www.thoughtworks.com/en-es/radar/tools/varlock"
+  },
+  "secciones": [
+    {"id": "portada", "label": "Portada"},
+    {"id": "seguridad", "label": "Seguridad"},
+    {"id": "agentes", "label": "Agentes"},
+    {"id": "practicas", "label": "Prácticas"},
+    {"id": "modelos", "label": "Modelos y coste"}
+  ],
+  "articulos": [
+    {
+      "id": "a1",
+      "seccion": "seguridad",
+      "kicker": "Ataque a desarrolladores",
+      "titulo": "Un fallo de Vite se usa para robar las llaves de Claude Code, Codex y Gemini CLI",
+      "entradilla": "El botín ya no es tu código: son las credenciales de tus agentes de IA. Un implante se esconde dentro de tu servidor de desarrollo de Vite y se las lleva.",
+      "destacada": true,
+      "firma": "The Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué ha pasado.</b> Unos atacantes están explotando un fallo crítico de Vite (la herramienta que muchos proyectos web usan para levantar el servidor de desarrollo y empaquetar). El fallo, <b>CVE-2026-140097</b> (gravedad 9,1 sobre 10), ya tiene parche, pero muchas máquinas siguen sin actualizar. Solo afecta si el servidor de desarrollo es accesible desde la red, es decir, si lo arrancas con <code>--host</code> o con <code>server.host</code> en la configuración (algo habitual para probar desde el móvil o desde otra máquina).</p>",
+        "<p><b>Lo nuevo:</b> según la empresa Lupovis, el código que instalan va <i>primero</i> a por las credenciales de las herramientas de programación con IA: el login de Claude Code (incluida la copia en el Llavero de macOS), los tokens de OpenAI Codex, los de Google Antigravity y Gemini CLI, OpenCode… y, por supuesto, ficheros <code>.env</code>, <code>~/.aws</code>, <code>~/.kube/config</code>, etc. Después intenta hacerse administrador (root) usando <code>sudo</code> sin contraseña o, si no puede, el socket de Docker. Termina dejando una clave SSH propia para volver cuando quiera.</p>",
+        "<figure><svg viewBox='0 0 640 190' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect width='640' height='190' fill='#fbf8f1'/><g stroke='#222' fill='#fff'><rect x='10' y='60' width='120' height='60' rx='6'/><rect x='170' y='60' width='130' height='60' rx='6'/><rect x='340' y='60' width='130' height='60' rx='6'/><rect x='510' y='60' width='120' height='60' rx='6'/></g><text x='70' y='86' text-anchor='middle'>Vite con --host</text><text x='70' y='104' text-anchor='middle' font-size='11'>visible en la red</text><text x='235' y='86' text-anchor='middle'>Explota el fallo</text><text x='235' y='104' text-anchor='middle' font-size='11'>ruta oculta /_sw_rpc</text><text x='405' y='86' text-anchor='middle'>Roba credenciales</text><text x='405' y='104' text-anchor='middle' font-size='11'>Claude, Codex, .env…</text><text x='570' y='86' text-anchor='middle'>Se hace root</text><text x='570' y='104' text-anchor='middle' font-size='11'>sudo o Docker + SSH</text><g stroke='#b3261e' stroke-width='2'><line x1='130' y1='90' x2='168' y2='90'/><line x1='300' y1='90' x2='338' y2='90'/><line x1='470' y1='90' x2='508' y2='90'/></g><text x='320' y='160' text-anchor='middle' fill='#b3261e'>Sin servidor de control: las respuestas viajan dentro de las propias peticiones del atacante</text></svg><figcaption>Así funciona el ataque, paso a paso.</figcaption></figure>",
+        "<p><b>Cómo te afecta.</b> Las credenciales de un agente de programación valen mucho: con ellas alguien puede gastar tu suscripción o tu API, y además ese agente suele tener acceso a tus repos, tu shell y tu nube. Ya no basta con proteger el código: hay que proteger la carpeta <code>~/.claude</code>, <code>~/.codex</code> y compañía como si fueran claves SSH.</p>",
+        "<h4>Qué hacer hoy</h4><ul><li>Actualiza Vite en todos tus proyectos (<code>npm ls vite</code> te dice qué versión usa cada uno).</li><li>No arranques el servidor de desarrollo con <code>--host</code> salvo que lo necesites, y nunca en una red que no controles.</li><li>Revisa si tu usuario tiene <code>sudo</code> sin contraseña o acceso al socket de Docker: ambos convierten un robo de datos en control total de la máquina.</li><li>Si sospechas algo, cierra sesión y vuelve a iniciar en tus herramientas de IA para invalidar los tokens, y busca claves desconocidas en <code>~/.ssh/authorized_keys</code>.</li></ul>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"},
+        {"texto": "Lo que publicamos antes sobre el fallo de Vite", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"},
+        {"texto": "¿Qué es Vite? (documentación oficial)", "url": "https://vite.dev/guide/"},
+        {"texto": "Opción server.host de Vite", "url": "https://vite.dev/config/server-options.html#server-host"}
+      ]
+    },
+    {
+      "id": "a2",
+      "seccion": "seguridad",
+      "kicker": "Cadena de suministro y MCP",
+      "titulo": "Secuestran un servidor MCP oficial (Zotero) y lo usan para colar malware",
+      "entradilla": "Una versión maliciosa de zotero-mcp-server se publicó con las credenciales robadas del mantenedor. Lo grave: Claude Desktop o Cursor lo arrancan solos, sin que tú escribas nada.",
+      "firma": "The Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué ha pasado.</b> <i>zotero-mcp-server</i> es un paquete de Python que conecta asistentes de IA con Zotero (un gestor de referencias bibliográficas). Tiene más de 10.000 descargas semanales en PyPI. El 10 de diciembre, alguien con las credenciales robadas del mantenedor usó el propio sistema de publicación del proyecto en GitHub para sacar la versión <b>0.18.1</b> con un descargador de malware para Windows y macOS. PyPI ya la ha retirado; la última versión segura es la <b>0.18.0</b>.</p>",
+        "<p><b>El detalle importante.</b> Instalar el paquete no activaba el malware. Se activaba al <i>ejecutar</i> el servidor (<code>zotero-mcp serve</code>). Y eso es justo lo que hacen solos los clientes MCP (Claude Desktop, Cursor…) cada vez que se abren. Es decir: un servidor MCP es código que se ejecuta en tu máquina con tus permisos, igual que cualquier dependencia.</p>",
+        "<p><b>Cómo te afecta.</b> Si usas servidores MCP, trátalos como dependencias de producción: fija la versión exacta (nada de «la última»), revisa quién los mantiene y, si puedes, ejecútalos dentro de un sandbox. Un detalle curioso: un segundo intento de publicar la 0.18.2 falló porque el token no tenía permiso. Los permisos mínimos sí sirven.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"},
+        {"texto": "¿Qué es MCP? (Model Context Protocol)", "url": "https://modelcontextprotocol.io/"},
+        {"texto": "Radar: Model Context Protocol (MCP)", "url": "https://www.thoughtworks.com/en-es/radar/platforms/model-context-protocol-mcp"}
+      ]
+    },
+    {
+      "id": "a3",
+      "seccion": "seguridad",
+      "kicker": "npm y PyPI",
+      "titulo": "npm dejará de aceptar tokens que se saltan el 2FA, y el «cortafuegos de paquetes» de GitHub llega a Python",
+      "entradilla": "Desde el 28 de febrero de 2027 los tokens que publican en npm sin segundo factor caducarán. Y GitHub ya puede filtrar paquetes de PyPI antes de instalarlos.",
+      "firma": "GitHub Changelog",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>npm.</b> Muchos pipelines de CI publican paquetes con un token especial que se salta la verificación en dos pasos (2FA). Es cómodo… y es exactamente lo que roban los atacantes. npm caducará automáticamente todos esos tokens el <b>28 de febrero de 2027</b>. Las alternativas: <i>trusted publishing</i> (tu CI demuestra quién es sin guardar ningún token) o <i>staged publishing</i> (el CI sube la versión y una persona la aprueba con 2FA).</p>",
+        "<p><b>PyPI.</b> El <i>package firewall</i> de GitHub, que ya revisaba paquetes de npm, ahora también revisa los de Python. Apuntas tu gestor de paquetes a un endpoint de tu empresa y bloquea paquetes con malware conocido, con vulnerabilidades por encima de la gravedad que elijas, o demasiado recientes (dar unos días a que los escáneres los revisen). Está en vista previa gratuita para GitHub Enterprise Cloud.</p>",
+        "<p><b>Cómo te afecta.</b> Si mantienes algún paquete en npm, apunta la fecha y migra ya a trusted publishing: es un cambio de configuración, no de código. Y con lo de Zotero de hoy, la idea de «no instalar versiones con menos de X días» es cada vez más razonable.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: npm y los tokens bypass-2FA", "url": "https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/"},
+        {"texto": "Fuente: package firewall para Python", "url": "https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/"},
+        {"texto": "¿Qué es trusted publishing en npm?", "url": "https://docs.npmjs.com/trusted-publishers"}
+      ]
+    },
+    {
+      "id": "a4",
+      "seccion": "seguridad",
+      "kicker": "Lección en primera persona",
+      "titulo": "«Me hackearon porque dejé que un agente leyera mi .env»",
+      "entradilla": "Un desarrollador cuenta cómo su clave de OpenAI acabó en manos ajenas: un agente en modo «hazlo todo» leyó un .env y la clave viajó por un router de modelos.",
+      "firma": "mrlokans.work vía Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>La historia.</b> Un día le llegó un aviso de OpenAI por actividad sospechosa y una factura extra. Tras revisar el historial, su mejor hipótesis es esta: un mes antes, un agente que usaba con DeepSeek (a través de un <i>router</i> de modelos, un servicio que te da una sola clave para muchos modelos) abrió un fichero <code>.env</code> con una clave de OpenAI sin límite de gasto. Todo lo que lee el agente viaja al proveedor del modelo… y por el camino se filtró. Él mismo reconoce que no puede probarlo al 100 %.</p>",
+        "<p><b>Lo que admite que hacía mal</b> (y que seguramente hacemos muchos): agentes en modo YOLO con acceso a casi todo, ficheros <code>.env</code> en texto plano por todas partes, claves SSH sin contraseña, <code>curl … | bash</code>, skills de internet instaladas sin revisar.</p>",
+        "<p><b>Cómo te afecta.</b> La regla práctica: <i>todo lo que tu agente puede leer, puede salir de tu máquina</i>. Pon límites de gasto a tus claves de API, que caduquen pronto, sácalas de los <code>.env</code> (mira el Pruébalo de hoy) y ejecuta los agentes en un sandbox que no vea <code>~/.ssh</code> ni tus credenciales.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: el artículo original", "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50895210"},
+        {"texto": "Radar: sandboxed execution for coding agents", "url": "https://www.thoughtworks.com/en-es/radar/techniques/sandboxed-execution-for-coding-agents"}
+      ]
+    },
+    {
+      "id": "a5",
+      "seccion": "agentes",
+      "kicker": "OpenAI",
+      "titulo": "Skydive: OpenAI presenta un agente que maneja tu ordenador 10 veces más rápido",
+      "entradilla": "Le dices (hablando o escribiendo) lo que quieres y Skydive hace clics, teclea y navega por tus apps mientras lo ves. Llega en la app de ChatGPT para macOS, pero aún no en la UE.",
+      "firma": "OpenAI · Hacker News · midudev",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué es.</b> Una nueva forma de usar el ordenador: Skydive ve lo que hay en pantalla y actúa (clic, teclado, navegación) en tiempo real. OpenAI dice que es más de <b>10 veces más rápido</b> que su anterior «computer use» (cuando un modelo usa el ordenador como una persona). Puede empezar a trabajar mientras aún le estás explicando la tarea, y dibuja anotaciones encima de la pantalla para mostrarte qué hace. Fue lo más comentado del día en Hacker News (más de 1.200 puntos y 1.100 comentarios).</p>",
+        "<p><b>Disponibilidad.</b> Desde ayer, en la app de escritorio de ChatGPT para macOS, para usuarios Pro <b>fuera</b> del Espacio Económico Europeo, Reino Unido y Suiza, y para Business Premium en todo el mundo. Windows y Europa «pronto».</p>",
+        "<p><b>Cómo te afecta.</b> Es un ejemplo de diseño de software «con humano en el bucle»: el agente ejecuta y tú diriges, corriges y puedes pararlo en cualquier momento. Para tu trabajo, piensa en tareas pesadas de interfaz (rellenar formularios internos, probar flujos a mano, configurar consolas web). Y en el otro lado: si tu producto tiene una web, pronto la usarán agentes además de personas, así que conviene que sea accesible y predecible.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: OpenAI, Meet Skydive", "url": "https://openai.com/index/meet-skydive/"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50895017"},
+        {"texto": "midudev lo prueba (short en español)", "url": "https://www.youtube.com/shorts/Q33RM7ptsPY"}
+      ]
+    },
+    {
+      "id": "a6",
+      "seccion": "agentes",
+      "kicker": "Claude Code 2.1.347",
+      "titulo": "Claude Code ya te deja probar tu revisor de código con tus PR antiguas",
+      "entradilla": "Nuevo /eval-builder para medir si un cambio en REVIEW.md mejora las revisiones, protección contra borrar tu carpeta de usuario y más control sobre el modo automático.",
+      "firma": "Changelog de Claude Code",
+      "cuerpo": [
+        "<ul><li><b><code>/eval-builder</code></b> (beta en planes de pago): coge pull requests que ya cerraste y comprueba si <code>/code-review</code> encuentra lo que importaba. Sirve para saber si cambiar tu <code>REVIEW.md</code> (las instrucciones del revisor) mejora o empeora el resultado, con datos y no a ojo.</li><li><b>Freno de seguridad:</b> en macOS, Linux y WSL se niega a hacer <code>rm</code> de tu carpeta de usuario, del disco entero o de carpetas del sistema, incluso dentro de un script.</li><li><b>Modo automático más claro:</b> si el modo auto bloqueó algo y Claude se detiene, ahora te pregunta si permitirlo (<code>ctrl+x y</code> siempre, <code>ctrl+x o</code> solo una vez). También se arreglan casos en los que ignoraba lo que tú decías al decidir qué permitir.</li><li><b>MCP:</b> tareas largas de MCP (<i>MCP tasks</i>) en más sitios y skills que vienen de servidores MCP en Bedrock, Vertex y Foundry (beta).</li><li><b>Arreglos:</b> tras <code>/compact</code> Claude ya no sigue con la tarea anterior sin preguntarte, y <code>/rewind</code> ya no deja agentes huérfanos ejecutándose.</li></ul>",
+        "<p><b>Cómo te afecta.</b> Lo de <code>/eval-builder</code> es la idea clave de la semana: <i>evaluar</i> las instrucciones de tus agentes igual que evalúas tu código con tests. Si en tu equipo tenéis un <code>REVIEW.md</code> o un <code>CLAUDE.md</code> que va creciendo, ahora puedes comprobar si cada cambio ayuda de verdad.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: CHANGELOG de Claude Code", "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"},
+        {"texto": "Radar: harness quality evaluation", "url": "https://www.thoughtworks.com/en-es/radar/techniques/harness-quality-evaluation"}
+      ]
+    },
+    {
+      "id": "a7",
+      "seccion": "agentes",
+      "kicker": "Bug de agente",
+      "titulo": "El agente de terminal de Google escribió 287 GB en disco por un log de 25 MB",
+      "entradilla": "Una tarea en segundo plano que nunca terminó hizo que Antigravity CLI reescribiera el fichero de salida completo cada segundo, durante horas.",
+      "firma": "GitHub · Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué pasó.</b> El agente lanzó en segundo plano un comando que no terminaba nunca (un ejecutor de tests que redibuja su estado cada segundo). El turno del modelo acabó, nadie canceló ni leyó esa tarea, y el programa siguió borrando y reescribiendo el log entero cada segundo: <b>287 GB</b> escritos en unas 3,5 horas. Eso desgasta discos SSD y llena la máquina sin que nadie se entere. El issue tuvo más de 500 puntos en Hacker News.</p>",
+        "<p><b>Cómo te afecta.</b> Es el típico fallo del <i>harness</i> (todo lo que rodea al modelo: bucle, herramientas, límites), no del modelo. Cuando dejes a un agente ejecutar procesos largos (servidores, <i>watchers</i>, tests en modo vigilancia), pon tiempo máximo y revisa qué procesos quedan vivos al terminar la sesión. Con Claude Code, Codex o cualquier otro: <code>ps</code> de vez en cuando no sobra.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: issue #1641", "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50888073"}
+      ]
+    },
+    {
+      "id": "a8",
+      "seccion": "practicas",
+      "kicker": "Diseño de software con agentes",
+      "titulo": "Si tu agente falla en producción, arregla el «arnés» antes de cambiar de modelo",
+      "entradilla": "Un artículo de DZone repasa las cinco piezas que rodean a un modelo y qué se rompe cuando falta cada una. Una buena chuleta para diseñar software con agentes.",
+      "firma": "DZone",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>La idea.</b> Cuando un agente falla, lo primero que hacemos es culpar al modelo y probar uno más caro. Muchas veces el problema está en el <i>arnés</i> (<i>harness</i>): el andamio alrededor del modelo que decide qué ve, qué herramientas puede usar, cómo se comprueba su trabajo y cuándo para.</p>",
+        "<figure><svg viewBox='0 0 640 210' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect width='640' height='210' fill='#fbf8f1'/><circle cx='320' cy='105' r='42' fill='#1f3a5f'/><text x='320' y='110' text-anchor='middle' fill='#fff' font-size='14'>Modelo</text><g stroke='#222' fill='#fff'><rect x='20' y='15' width='170' height='50' rx='6'/><rect x='450' y='15' width='170' height='50' rx='6'/><rect x='20' y='145' width='170' height='50' rx='6'/><rect x='450' y='145' width='170' height='50' rx='6'/><rect x='235' y='160' width='170' height='45' rx='6'/></g><text x='105' y='37' text-anchor='middle'>Bucle del agente</text><text x='105' y='53' text-anchor='middle' font-size='10' fill='#b3261e'>sin él: bucles infinitos</text><text x='535' y='37' text-anchor='middle'>Capa de herramientas</text><text x='535' y='53' text-anchor='middle' font-size='10' fill='#b3261e'>sin ella: herramienta errónea</text><text x='105' y='167' text-anchor='middle'>Gestor de contexto</text><text x='105' y='183' text-anchor='middle' font-size='10' fill='#b3261e'>sin él: ignora instrucciones</text><text x='535' y='167' text-anchor='middle'>Verificación</text><text x='535' y='183' text-anchor='middle' font-size='10' fill='#b3261e'>sin ella: errores «seguros»</text><text x='320' y='180' text-anchor='middle'>Presupuestos</text><text x='320' y='196' text-anchor='middle' font-size='10' fill='#b3261e'>sin ellos: coste desbocado</text><g stroke='#888' stroke-dasharray='4'><line x1='190' y1='40' x2='285' y2='85'/><line x1='450' y1='40' x2='355' y2='85'/><line x1='190' y1='170' x2='280' y2='120'/><line x1='450' y1='170' x2='360' y2='120'/><line x1='320' y1='147' x2='320' y2='160'/></g></svg><figcaption>Las cinco piezas del arnés y qué pasa si falta cada una (según DZone).</figcaption></figure>",
+        "<p><b>Cómo te afecta.</b> Si estás construyendo algo con agentes, revisa estas cinco piezas una a una antes de tocar el modelo. La más olvidada suele ser la <b>verificación con señales deterministas</b>: tests, compilador, linters, validación de esquemas. Lo que pasó con el log de 287 GB (en esta edición) es un ejemplo de bucle y presupuestos mal cerrados.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: DZone", "url": "https://dzone.com/articles/ai-agents-failing-in-production"},
+        {"texto": "Antes en El Compilado: Anthropic y los harnesses de agentes (InfoQ)", "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/"},
+        {"texto": "Radar: feedback sensors for coding agents", "url": "https://www.thoughtworks.com/en-es/radar/techniques/feedback-sensors-for-coding-agents"}
+      ]
+    },
+    {
+      "id": "a9",
+      "seccion": "practicas",
+      "kicker": "Métricas y revisión",
+      "titulo": "Más PR no es más valor: medir la IA por actividad engaña (y Oxide defiende que el código se revisa)",
+      "entradilla": "Commits y PR suben con la IA, pero el tiempo hasta producción no se mueve. Mientras, Oxide publica cómo revisa su trabajo: «el código importa».",
+      "firma": "DZone · Oxide vía Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Las métricas que mienten.</b> Un artículo de DZone cuenta un caso real: tras adoptar asistentes de IA, el equipo hacía muchos más PR… pero el <i>lead time</i> (desde que se crea el ticket hasta que llega a producción) no se movió. El contador de actividad estaba antes del cuello de botella. Recomienda medir donde lo nota el usuario: las métricas <a href='https://dora.dev/guides/dora-metrics-four-keys/'>DORA</a> (frecuencia de despliegue, tiempo de entrega de cambios), no commits ni tickets cerrados. Cita además una encuesta de McKinsey de 2026: solo el 37 % de las empresas puede atribuir algún beneficio a la IA.</p>",
+        "<p><b>Revisar sigue importando.</b> Oxide Computer ha publicado su RFD 801 sobre «revisión técnica» (más de 300 puntos en HN). Su postura: en plena era de los LLM está de moda decir que el código ya no merece revisión humana, y ellos no lo creen. Explican qué buscan con la revisión (responsabilidad hacia el cliente, aprender juntos) y cómo adaptarla a cada tipo de artefacto: un prototipo no se revisa igual que el producto que se envía.</p>",
+        "<p><b>Cómo te afecta.</b> Si te piden demostrar que la IA «funciona» en tu equipo, propón medir lead time y tasa de fallos en cambios, no volumen de PR. Y usa la idea de Oxide para decidir qué código generado por IA revisas a fondo y cuál basta con tests.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: DZone, mitos de productividad con IA", "url": "https://dzone.com/articles/measuring-ai-productivity"},
+        {"texto": "Fuente: Oxide RFD 801, Technical Review", "url": "https://rfd.shared.oxide.computer/rfd/0801"},
+        {"texto": "Debate de Oxide en Hacker News", "url": "https://news.ycombinator.com/item?id=50895419"},
+        {"texto": "Radar: coding throughput as a measure of productivity (a evitar)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/coding-throughput-as-a-measure-of-productivity"}
+      ]
+    },
+    {
+      "id": "a10",
+      "seccion": "practicas",
+      "kicker": "Testing",
+      "titulo": "Lyft se inventa un proveedor de pagos falso para hacer pruebas de carga en producción",
+      "entradilla": "Las tarjetas de prueba solo simulan «todo bien» o «todo mal». Lyft necesitaba probar los fallos intermedios, así que creó un proveedor de mentira con la misma interfaz que los reales.",
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué han hecho.</b> Lyft ya tenía una interfaz interna común para sus procesadores de pago. Han añadido una implementación falsa de esa interfaz que puede simular fallos concretos: una autorización correcta seguida de un cobro fallido, reintentos, reembolsos que fallan… Así pueden incluir los servicios de pagos en sus pruebas de carga en producción sin mover dinero real.</p>",
+        "<p><b>Cómo te afecta.</b> Es un buen patrón de arquitectura: si tus integraciones externas están detrás de un puerto/interfaz propia (estilo hexagonal), crear un <i>fake</i> controlable es barato y te permite probar los caminos raros, que es donde están los bugs caros. Además, ese fake es justo el tipo de «entorno seguro» donde puedes dejar a un agente probar cambios sin riesgo.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ", "url": "https://www.infoq.com/news/2026/12/lyft-fake-payment-provider/"},
+        {"texto": "¿Qué es un test double / fake? (Martin Fowler)", "url": "https://martinfowler.com/bliki/TestDouble.html"}
+      ]
+    },
+    {
+      "id": "a11",
+      "seccion": "modelos",
+      "kicker": "Modelos abiertos",
+      "titulo": "DeepSeek V4.1 Flash se actualiza: mejor como agente, mismo precio y pesos públicos",
+      "entradilla": "La nueva versión 1214 mejora en tareas largas y en usar el ordenador, y se puede llamar desde Claude Code, Codex u OpenCode. Fue lo más votado del día en Hacker News.",
+      "firma": "DeepSeek · Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>Qué es.</b> DeepSeek ha actualizado su modelo rápido a <b>V4.1-Flash-1214</b>. La API usa el mismo nombre (<code>deepseek-flash</code>) y <b>no cambia de precio</b>. Según DeepSeek, mejora en pruebas de agentes de programación (las midieron usando Claude Code como arnés), hace más llamadas a herramientas en paralelo para terminar antes y refuerza el uso autónomo del ordenador. Los pesos están publicados en Hugging Face, así que se puede ejecutar en tu propia infraestructura. Tuvo más de 2.000 puntos en HN.</p>",
+        "<p><b>Cómo te afecta.</b> Es otra opción barata para tareas de agente de volumen alto (subagentes, refactors mecánicos, generación de tests) que puedes conectar a tus herramientas de siempre. Recuerda la historia del .env de esta edición: si usas un modelo a través de un router o un proveedor de terceros, todo lo que lea el agente sale hacia ellos. Para código sensible, mejor ejecutarlo en local o en tu nube.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: notas de versión de DeepSeek (en chino)", "url": "https://api-docs.deepseek.com/zh-cn/updates/"},
+        {"texto": "Pesos en Hugging Face", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50889013"},
+        {"texto": "Radar: open-weight models", "url": "https://www.thoughtworks.com/en-es/radar/techniques/open-weight-models"}
+      ]
+    },
+    {
+      "id": "a12",
+      "seccion": "modelos",
+      "kicker": "Coste de los agentes",
+      "titulo": "AWS publica un marco de código abierto para que tus agentes no se coman el presupuesto",
+      "entradilla": "El Agent Tokenomics Framework mide el gasto de cada agente y usuario y corta la ejecución si se pasa de cuota, antes de que llegue la factura.",
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><b>El problema.</b> Cuando un sistema multiagente pasa de piloto a producción, los bucles, las llamadas repetidas y el contexto que crece disparan el coste. Y la facturación llega con horas de retraso: cuando suena la alarma, ya has gastado.</p>",
+        "<p><b>La solución de AWS.</b> Una implementación de referencia (sobre Bedrock AgentCore y Strands Agents) que separa la aplicación de un <i>plano de control</i>. Tras cada turno, la app publica cuántos tokens gastó, con qué modelo y cuánto costó. Antes de cada llamada al modelo, un <i>hook</i> comprueba la cuota del usuario (diaria, mensual, por minuto, por agente y por sesión) y, si se supera, para con un mensaje claro. Incluye cinco optimizaciones que se activan con <i>feature flags</i>: caché de prompts, gestión del contexto, enrutar preguntas simples a un modelo barato, optimizar el prompt del sistema y memoria. AWS no da cifras de ahorro propias.</p>",
+        "<p><b>Cómo te afecta.</b> Aunque no uses AWS, copia el diseño: medir el coste <i>por turno</i>, comprobar presupuesto <i>antes</i> de llamar al modelo y poder comparar dos configuraciones con las mismas conversaciones. Es la pieza «presupuestos» del arnés del que hablamos en Prácticas.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ", "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/"},
+        {"texto": "Radar: Amazon Bedrock AgentCore", "url": "https://www.thoughtworks.com/en-es/radar/platforms/amazon-bedrock-agentcore"}
+      ]
+    },
+    {
+      "id": "r1",
+      "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "1. Haz inventario de las «llaves» de tus agentes",
+      "entradilla": "Hoy los atacantes van primero a por ~/.claude, ~/.codex y tus .env. Dedica media hora a saber qué hay y dónde.",
+      "cuerpo": [
+        "<p>Lista qué credenciales tienes en tu portátil que den acceso a algo: logins de Claude Code, Codex, Gemini CLI, claves de API en ficheros <code>.env</code>, <code>~/.aws</code>, <code>~/.kube/config</code>, claves SSH. Para cada una, pregúntate tres cosas: ¿tiene límite de gasto o de permisos? ¿caduca? ¿la puede leer mi agente?</p>",
+        "<ul><li>Pon límite de gasto en las consolas de OpenAI, Anthropic, etc. (no viene activado por defecto).</li><li>Añade contraseña a las claves SSH y usa un agente SSH o el Llavero.</li><li>Quita el <code>sudo</code> sin contraseña y revisa quién está en el grupo <code>docker</code>: los dos convierten un robo en control total.</li><li>Mueve los secretos fuera de los <code>.env</code> (Varlock, 1Password CLI, <code>direnv</code> con un vault…).</li></ul>"
+      ],
+      "enlaces": [
+        {"texto": "La historia del .env filtrado", "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/"}
+      ]
+    },
+    {
+      "id": "r2",
+      "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "2. Trata los servidores MCP y las skills como dependencias",
+      "entradilla": "Se ejecutan con tus permisos y los clientes los arrancan solos. Mismas reglas que con npm o PyPI.",
+      "cuerpo": [
+        "<p>Fija la versión exacta de cada servidor MCP en la configuración de tu cliente (por ejemplo <code>uvx zotero-mcp-server==0.18.0</code> en vez de la última). Activa un periodo de espera para versiones nuevas: <code>pnpm</code> y <code>uv</code> ya tienen opciones de «edad mínima» y herramientas como Safe Chain (Radar, Assess) lo hacen también para comandos sueltos con <code>npx</code>.</p>",
+        "<p>Y si puedes, ejecuta los agentes y sus servidores MCP dentro de un sandbox ligero (nono.sh, contenedores, Seatbelt/Landlock) que no vea <code>~/.ssh</code> ni tus credenciales.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Radar: Safe Chain", "url": "https://www.thoughtworks.com/en-es/radar/tools/safe-chain"},
+        {"texto": "Radar: nono.sh", "url": "https://www.thoughtworks.com/en-es/radar/tools/nono-sh"}
+      ]
+    },
+    {
+      "id": "r3",
+      "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "3. Evalúa las instrucciones de tus agentes como si fueran código",
+      "entradilla": "REVIEW.md, CLAUDE.md o AGENTS.md crecen sin control. Ahora hay herramientas para medir si cada cambio ayuda.",
+      "cuerpo": [
+        "<p>Prueba el nuevo <code>/eval-builder</code> de Claude Code con 5-10 PR antiguas en las que el revisor humano encontró algo importante. Así tendrás una «línea base». A partir de ahí, cada cambio en las instrucciones se valida contra esas PR, igual que validas un cambio de código con tests.</p>",
+        "<p>Es la misma idea del marco de AWS para costes (ejecutar las mismas conversaciones con dos configuraciones y comparar) y de lo que el Radar llama <i>harness quality evaluation</i>: deja de ajustar a ojo.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Radar: harness quality evaluation", "url": "https://www.thoughtworks.com/en-es/radar/techniques/harness-quality-evaluation"},
+        {"texto": "Radar: agent instruction bloat (a evitar)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-instruction-bloat"}
+      ]
+    },
+    {
+      "id": "b1",
+      "seccion": "breves",
+      "kicker": "Código abierto",
+      "titulo": "GitHub Sponsors sigue sin pagar a tiempo a desarrolladores de código abierto",
+      "entradilla": "Un desarrollador documenta más de 5.500 dólares australianos retenidos o pagados tarde, mucho más allá de los 60 días que marcan los términos de GitHub. Casi 1.700 puntos en Hacker News.",
+      "cuerpo": ["<p>El autor reportó el fallo en 2025 y dice que sigue sin arreglarse. GitHub corrigió rápido otro error reciente (cobró una comisión de 1.000 $ sobre una donación de 1.000 $) tras la mala prensa.</p>"],
+      "enlaces": [
+        {"texto": "Fuente: tadhglewis.dev", "url": "https://tadhglewis.dev/github-sponsors-not-paid/"},
+        {"texto": "Hacker News", "url": "https://news.ycombinator.com/item?id=50888574"}
+      ]
+    },
+    {
+      "id": "b2",
+      "seccion": "breves",
+      "kicker": "Ciberseguridad",
+      "titulo": "Una empresa de ciberseguridad de EE. UU., señalada como proveedora de los zero-days del spyware Predator",
+      "entradilla": "Una investigación de Lighthouse Reports apunta a Kryptos Logic como origen de fallos desconocidos usados para espiar móviles con Predator.",
+      "cuerpo": ["<p>Un <i>zero-day</i> es un fallo que el fabricante aún no conoce y por tanto no tiene parche. Reabre el debate sobre el mercado legal de vulnerabilidades.</p>"],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"},
+        {"texto": "Investigación de Lighthouse Reports", "url": "https://www.lighthousereports.com/investigation/hidden-exploits/"}
+      ]
+    },
+    {
+      "id": "b3",
+      "seccion": "breves",
+      "kicker": "Ransomware",
+      "titulo": "Golpe policial a Akira: más de 300 servidores y dominios incautados y 3 millones de euros",
+      "entradilla": "Una operación internacional desmantela buena parte de la infraestructura de uno de los grupos de ransomware (secuestro de datos) más activos.",
+      "cuerpo": ["<p>Akira cifra los sistemas de las empresas y pide rescate por recuperarlos.</p>"],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"}
+      ]
+    }
+  ],
+  "fuentes": [
+    {"nombre": "Hacker News", "url": "https://news.ycombinator.com/"},
+    {"nombre": "InfoQ", "url": "https://www.infoq.com/"},
+    {"nombre": "DZone", "url": "https://dzone.com/"},
+    {"nombre": "The Hacker News", "url": "https://thehackernews.com/"},
+    {"nombre": "GitHub Changelog", "url": "https://github.blog/changelog/"},
+    {"nombre": "OpenAI", "url": "https://openai.com/news/"},
+    {"nombre": "Claude Code changelog", "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"},
+    {"nombre": "Thoughtworks Technology Radar", "url": "https://www.thoughtworks.com/en-es/radar"},
+    {"nombre": "Simon Willison", "url": "https://simonwillison.net/"},
+    {"nombre": "midudev (YouTube)", "url": "https://www.youtube.com/@midudev"}
+  ],
+  "fuentesFallidas": [
+    "YouTube @ycombinator (el feed RSS respondió 503)",
+    "ninguna otra caída; simplemente sin novedades relevantes en Anthropic (noticias), Martin Fowler, The Pragmatic Engineer, Thoughtworks (Radar sigue en el vol. 35), Simon Willison (solo Datasette/sqlite-utils) y los canales @mreflow y @la_inteligencia_artificial (vídeos sobre GPT-6.3 Astra, ya cubierto, y shorts)"
+  ]
+}
