@@ -1,0 +1,613 @@
+{
+ "fecha": "2026-12-16",
+ "tipo": "Edición diaria",
+ "numero": 5,
+ "ultimaHora": "Roban secretos de producción del proyecto Bex <b>imprimiéndolos en los logs públicos de GitHub Actions</b>: protege main y tus scripts de CI.",
+ "dato": {
+  "cifra": "30 %",
+  "texto": "de las contribuciones «casuales» a Go se acepta ya, la mitad que antes, mientras el total de propuestas se ha duplicado por los LLM.",
+  "fuente": "<a href=\"https://go.dev/blog/llm-era\">The Go Blog</a>"
+ },
+ "pruebalo": {
+  "anillo": "Thoughtworks Radar · Trial",
+  "nombre": "Risk-tiered human oversight (revisión humana por niveles de riesgo)",
+  "html": "<p>Ajustar cuánto revisa un humano según lo que un cambio puede romper: lo más arriesgado o difícil de deshacer lo aplica una persona; lo intermedio pasa por revisión; lo de bajo riesgo lo puede fusionar un agente si pasa el CI. Evita el «teatro del humano en el bucle» (aprobar sin leer) y es justo lo que hacen Meesho o la «ingeniería de bucles» de hoy.</p>",
+  "pasos": [
+   "Lista 3-5 zonas «rojas» de tu repo (pagos, auth, migraciones, workflows de CI) y ponlas en CODEOWNERS con revisión obligatoria.",
+   "Define qué es «verde»: p. ej. docs, tests, bumps de dependencias menores con CI en verde.",
+   "Configura auto-merge solo para PR verdes de tus agentes/bots y mide durante dos semanas cuántas se revierten.",
+   "Opcional: usa un modelo (o un modelo de decisión) para clasificar el riesgo, pero sin sustituir las zonas fijas."
+  ],
+  "url": "https://www.thoughtworks.com/radar/techniques/risk-tiered-human-oversight"
+ },
+ "secciones": [
+  {
+   "id": "portada",
+   "label": "Portada"
+  },
+  {
+   "id": "agentes",
+   "label": "Agentes"
+  },
+  {
+   "id": "seguridad",
+   "label": "Seguridad"
+  },
+  {
+   "id": "practicas",
+   "label": "Prácticas"
+  },
+  {
+   "id": "modelos",
+   "label": "Modelos y coste"
+  }
+ ],
+ "articulos": [
+  {
+   "id": "a1",
+   "seccion": "agentes",
+   "destacada": true,
+   "kicker": "GitHub Copilot",
+   "firma": "GitHub Changelog · InfoQ",
+   "minutos": "Ayer",
+   "titulo": "Copilot ya arregla solo lo que bloquea tu PR, incluidos los comentarios de tus compañeros",
+   "entradilla": "Agent Merge ahora atiende revisiones humanas y alertas de seguridad; las PR estrenan una pestaña de «artefactos» con pruebas visuales y Copilot puede usar un navegador y apps de escritorio en la nube.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> GitHub sacó ayer un paquete de novedades que van todas en la misma dirección: que el agente haga el trabajo pesado de llevar una pull request (PR) hasta el merge.</p>",
+    "<ul><li><b>Agent Merge en la nube</b>: antes solo arreglaba CI rota y conflictos. Ahora también responde a <b>comentarios de revisión</b> (de Copilot y de personas) y a <b>alertas de code scanning</b>. Tú eliges qué cosas puede tocar, y una organización puede activarlo para todas las PR con políticas.</li><li><b>Artefactos en la PR</b> (vista previa pública): una pestaña nueva donde personas, apps o agentes cuelgan Markdown o HTML interactivo ligado a un commit: capturas antes/después, diagramas de arquitectura, análisis de rendimiento o un «tour» por el cambio.</li><li><b>Computer use</b>: en sesiones en la nube, Copilot puede arrancar tu app, usar el navegador del sandbox y mandarte capturas y vídeos de lo que ha probado.</li><li><b>Automations</b>: ya se pueden copiar entre repos o compartir con un enlace, y leen/escriben artefactos.</li></ul>",
+    "<figure><svg viewBox=\"0 0 640 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter,sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#333\"/></marker></defs>\n<rect x=\"10\" y=\"60\" width=\"110\" height=\"46\" rx=\"6\" fill=\"#f3efe6\" stroke=\"#333\"/><text x=\"65\" y=\"88\" text-anchor=\"middle\">Abres la PR</text>\n<rect x=\"160\" y=\"10\" width=\"150\" height=\"46\" rx=\"6\" fill=\"#fde8e8\" stroke=\"#b33\"/><text x=\"235\" y=\"30\" text-anchor=\"middle\">Bloqueo: CI rota,</text><text x=\"235\" y=\"47\" text-anchor=\"middle\">review, alerta</text>\n<rect x=\"350\" y=\"10\" width=\"140\" height=\"46\" rx=\"6\" fill=\"#e6f0fb\" stroke=\"#246\"/><text x=\"420\" y=\"30\" text-anchor=\"middle\">Copilot lo arregla</text><text x=\"420\" y=\"47\" text-anchor=\"middle\">en la nube</text>\n<rect x=\"350\" y=\"112\" width=\"140\" height=\"46\" rx=\"6\" fill=\"#f3efe6\" stroke=\"#333\"/><text x=\"420\" y=\"132\" text-anchor=\"middle\">Pruebas + capturas</text><text x=\"420\" y=\"149\" text-anchor=\"middle\">como «artefactos»</text>\n<rect x=\"530\" y=\"60\" width=\"100\" height=\"46\" rx=\"6\" fill=\"#e5f5e8\" stroke=\"#2a7\"/><text x=\"580\" y=\"88\" text-anchor=\"middle\">Tú decides</text>\n<line x1=\"120\" y1=\"75\" x2=\"158\" y2=\"40\" stroke=\"#333\" marker-end=\"url(#ar)\"/><line x1=\"310\" y1=\"33\" x2=\"348\" y2=\"33\" stroke=\"#333\" marker-end=\"url(#ar)\"/>\n<line x1=\"420\" y1=\"56\" x2=\"420\" y2=\"110\" stroke=\"#333\" marker-end=\"url(#ar)\"/><line x1=\"490\" y1=\"130\" x2=\"528\" y2=\"95\" stroke=\"#333\" marker-end=\"url(#ar)\"/>\n<path d=\"M350,45 C300,90 220,90 235,58\" fill=\"none\" stroke=\"#999\" stroke-dasharray=\"4\" marker-end=\"url(#ar)\"/><text x=\"260\" y=\"100\" fill=\"#777\" font-size=\"11\">si vuelve a fallar</text></svg>\n<figcaption>Así encaja lo nuevo: Agent Merge vigila la PR, arregla lo que la bloquea y deja pruebas visibles; la decisión final sigue siendo tuya.</figcaption></figure>",
+    "<p>Además, la app de escritorio de Copilot (la que lanza varios agentes en paralelo, cada uno en su propio <i>git worktree</i>) ya trabaja con <b>Azure Repos</b> en vista previa, según <a href=\"https://www.infoq.com/news/2026/12/azure-devops-copilot/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global\">InfoQ</a>.</p>",
+    "<p><b>Cómo te afecta.</b> La revisión de código pasa de «leer el diff» a «leer evidencias». Si usas GitHub, prueba a pedir a tus agentes que dejen un artefacto con capturas o un diagrama en cada PR: ahorra mucho tiempo al revisor. Ojo con Agent Merge sobre comentarios humanos: empieza solo con lo mecánico (CI, conflictos, alertas) y deja los comentarios de diseño para ti.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Agent Merge",
+     "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
+    },
+    {
+     "texto": "Fuente: artefactos en PR",
+     "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
+    },
+    {
+     "texto": "Fuente: computer use en la nube",
+     "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+    },
+    {
+     "texto": "Fuente: Copilot Automations",
+     "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
+    },
+    {
+     "texto": "InfoQ: Azure DevOps en la app de Copilot",
+     "url": "https://www.infoq.com/news/2026/12/azure-devops-copilot/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "seccion": "seguridad",
+   "kicker": "Cadena de suministro",
+   "firma": "The Hacker News (Socket, StepSecurity)",
+   "minutos": "Ayer",
+   "titulo": "Roban secretos de producción imprimiéndolos en los logs públicos de GitHub Actions",
+   "entradilla": "En el proyecto Bex, alguien con la identidad del mantenedor metió cambios directos a main que volcaban kubeconfig y secretos de Kubernetes en los logs del CI, y además \"desactivó\" el filtro que los tapaba.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Bex es una plataforma de despliegue de código abierto (unas 2.000 estrellas). Durante casi dos horas y media se subieron commits <b>directamente a main, sin PR ni revisión</b>, firmados con la identidad del mantenedor. El ataque tuvo tres fases: primero enviaba variables de entorno y el kubeconfig de producción a un servidor externo; después dejó de conectarse fuera y simplemente <b>imprimía los secretos codificados en el log público del build</b>, tras parchear el propio \"redactor\" que oculta secretos; y por último usó el bot de GitHub de la organización para crear ramas temporales con workflows que volcaban secretos.</p>",
+    "<p><b>Por qué es importante.</b> Muchos equipos vigilan las conexiones salientes del CI, pero aquí no hacía falta ninguna: el log público <i>era</i> el canal de robo. Y el truco de tocar el filtro de secretos demuestra que ese filtro es una ayuda, no una barrera.</p>",
+    "<p><b>Qué hacer en tu trabajo.</b> Protege main (nada de push directo, ni siquiera para mantenedores); revisa qué permisos tiene la GitHub App de tu organización; usa credenciales de corta duración (OIDC) en vez de secretos fijos; y trata los scripts del CI (<code>scripts/*.sh</code>, workflows) como código sensible con CODEOWNERS.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+    },
+    {
+     "texto": "¿Qué es OIDC en GitHub Actions?",
+     "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "seccion": "seguridad",
+   "kicker": "Atacantes con IA",
+   "firma": "The Hacker News · Krebs on Security · OpenAI",
+   "minutos": "Ayer",
+   "titulo": "Un agente de IA atacante pasó seis horas dentro de un Citrix recién parcheado",
+   "entradilla": "Los atacantes ya usan agentes que encadenan fallos pequeños: no buscan un zero-day, buscan tu deuda técnica olvidada.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Defused Cyber detectó un único \"agente de pentesting\" con IA que, rotando entre tres IPs, usó la prueba de concepto pública de un fallo crítico de Citrix NetScaler (CVE-2026-141110, 9,4/10) y luego estuvo <b>seis horas</b> explorando, robando configuraciones y abriendo puertas traseras.</p>",
+    "<p>Brian Krebs pone contexto: herramientas como <b>ARTEX</b> (publicada en GitHub en julio, retirada en octubre, pero ya copiada en decenas de variantes) permiten atacar dando órdenes en lenguaje natural. Lanzan varios agentes que prueban sistemas sin parchear, contraseñas débiles y <b>claves filtradas en commits públicos</b> de los empleados. Prefieren lo que nadie mira: portales de proveedores, backends móviles, servicios antiguos.</p>",
+    "<p>Del lado defensivo, OpenAI explica cómo usó su modelo GPT-6 Cyber para analizar un fallo de HTTP/2 en NGINX y concluye que algunos fallos son <b>más fáciles de explotar de lo que se creía</b>.</p>",
+    "<p><b>Cómo te afecta.</b> El tiempo entre \"sale el parche\" y \"me atacan\" se reduce a horas. Ese servicio antiguo, ese endpoint de staging abierto o esa clave en un commit viejo ya no están \"a salvo por oscuridad\". Haz un inventario de lo expuesto y prioriza parchear lo periférico.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Hacker News (Citrix)",
+     "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    },
+    {
+     "texto": "Krebs: las herramientas de ataque con IA cobran la deuda técnica",
+     "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50914441"
+    },
+    {
+     "texto": "OpenAI: Dynamic Weird Machine Programming",
+     "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "seccion": "seguridad",
+   "kicker": "Secretos",
+   "firma": "GitHub Changelog",
+   "minutos": "Hoy",
+   "titulo": "El /security-review de Copilot ya busca contraseñas en VS Code, y desde enero lo hará por defecto",
+   "entradilla": "Un modelo de detección de secretos encuentra credenciales sin formato reconocible (como contraseñas) dentro del chat de VS Code.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> El escaneo de secretos \"a demanda\" llega al chat de VS Code (versión 1.149 preview). Activa <code>chat.copilot.securityReview.secretDetection.enabled</code> y ejecuta <code>/security-review</code>. A partir del <b>29 de enero de 2027</b> vendrá activado por defecto en Copilot CLI, la app y VS Code. GitHub también añade detectores de claves de Datadog y tokens de Siemens.</p>",
+    "<p><b>Cómo te afecta.</b> Es una red de seguridad barata justo donde más secretos se cuelan hoy: en lo que el agente escribe por ti. Tras leer la noticia de Bex o la de Krebs, vale la pena activarlo ya.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: GitHub Changelog",
+     "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"
+    },
+    {
+     "texto": "Nuevos detectores (Datadog, Siemens)",
+     "url": "https://blog.github.com/changelog/2026-12-15-new-secret-scanning-alerts-for-datadog-and-siemens-ga/"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "seccion": "practicas",
+   "kicker": "Open source y LLM",
+   "firma": "The Go Blog · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Go pone normas a las contribuciones hechas con IA: entiéndelas o no las mandes",
+   "entradilla": "Las propuestas de cambio a Go se han duplicado en tres meses y solo el 30 % de las «casuales» se acepta. El equipo exige que cada autor revise, entienda y defienda su código.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> El equipo de Go publica su política para la \"era LLM\". Los datos: las CL (sus pull requests) se han <b>más que duplicado</b> y las contribuciones casuales se han triplicado, pero su tasa de aceptación ha caído a la mitad, a un <b>30 %</b>. Mantener el proyecto se ha vuelto más caro que contribuir.</p>",
+    "<ul><li>Debes haber <b>revisado tú mismo</b> todo (código, commits, docs, bugs) antes de pedir revisión.</li><li>Tienes que poder <b>explicar cada línea</b>.</li><li>La IA <b>no puede figurar como coautora</b>: la responsabilidad es de personas.</li><li>Los bugs deben explicar el impacto real, no hipotético.</li><li>La descripción del cambio debe empezar con un resumen <b>preferiblemente escrito a mano</b>: si no puedes escribirlo, quizá no entiendes el cambio.</li></ul>",
+    "<p><b>Cómo te afecta.</b> Es una plantilla excelente para tu propio equipo. La idea clave: «antes lo caro era escribir código; ahora lo valioso es saber <i>por qué</i> merece la pena». Copia la regla del resumen escrito a mano en tus plantillas de PR: es un filtro sencillo contra PR que nadie ha entendido.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Go Blog",
+     "url": "https://go.dev/blog/llm-era"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50905666"
+    },
+    {
+     "texto": "Relacionado: Ask HN sobre herramientas «vibecodeadas» que nadie usa",
+     "url": "https://news.ycombinator.com/item?id=50908326"
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "seccion": "practicas",
+   "kicker": "Diseño agéntico",
+   "firma": "Jonathan Nen · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "«Ingeniería de bucles»: diez reglas para que tus agentes trabajen solos sin hundirte en PR",
+   "entradilla": "Un desarrollador que llegó a 200 PR fusionadas al día explica cómo diseña los bucles de agentes: límite de cola, un dueño por resultado y botón de parada.",
+   "cuerpo": [
+    "<p><b>Qué es.</b> Un \"bucle\" es un agente que trabaja, mide el resultado y se corrige, una y otra vez. El artículo, muy comentado en Hacker News (550 puntos), da principios prácticos:</p>",
+    "<ul><li><b>Contrapresión</b>: si hay L PR abiertas de ese bucle, se para. No sirve generar más de lo que puedes revisar.</li><li><b>Sin ciclos</b>: cada resultado tiene un solo bucle dueño, o dos agentes se pasarán el día deshaciendo lo del otro (y quemando tokens).</li><li><b>Cerrar el bucle</b>: medir qué pasa con lo que se publica.</li><li><b>El repo es el arnés</b>: instrucciones y herramientas del agente versionadas junto al código.</li><li><b>Un bucle debe poder borrar</b> código, no solo añadir.</li><li><b>Un bucle no reescribe sus propias instrucciones</b>; otro sí puede.</li><li><b>Disparadores de parada y kill switch</b>.</li></ul>",
+    "<figure><svg viewBox=\"0 0 640 190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter,sans-serif\" font-size=\"13\"><defs><marker id=\"ar2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#333\"/></marker></defs>\n<rect x=\"20\" y=\"70\" width=\"120\" height=\"46\" rx=\"6\" fill=\"#f3efe6\" stroke=\"#333\"/><text x=\"80\" y=\"90\" text-anchor=\"middle\">Objetivo</text><text x=\"80\" y=\"106\" text-anchor=\"middle\">medible</text>\n<rect x=\"180\" y=\"70\" width=\"120\" height=\"46\" rx=\"6\" fill=\"#e6f0fb\" stroke=\"#246\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\">Agente hace PR</text>\n<rect x=\"340\" y=\"70\" width=\"130\" height=\"46\" rx=\"6\" fill=\"#fff6d6\" stroke=\"#a80\"/><text x=\"405\" y=\"90\" text-anchor=\"middle\">Cola de PR</text><text x=\"405\" y=\"106\" text-anchor=\"middle\">(límite L)</text>\n<rect x=\"510\" y=\"70\" width=\"110\" height=\"46\" rx=\"6\" fill=\"#e5f5e8\" stroke=\"#2a7\"/><text x=\"565\" y=\"90\" text-anchor=\"middle\">Merge y</text><text x=\"565\" y=\"106\" text-anchor=\"middle\">medir efecto</text>\n<line x1=\"140\" y1=\"93\" x2=\"178\" y2=\"93\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><line x1=\"300\" y1=\"93\" x2=\"338\" y2=\"93\" stroke=\"#333\" marker-end=\"url(#ar2)\"/><line x1=\"470\" y1=\"93\" x2=\"508\" y2=\"93\" stroke=\"#333\" marker-end=\"url(#ar2)\"/>\n<path d=\"M565,116 C565,175 80,175 80,118\" fill=\"none\" stroke=\"#2a7\" marker-end=\"url(#ar2)\"/><text x=\"250\" y=\"170\" fill=\"#2a7\">cerrar el bucle: lo que pasa en producción vuelve como dato</text>\n<path d=\"M405,70 C405,25 240,25 240,68\" fill=\"none\" stroke=\"#b33\" stroke-dasharray=\"4\" marker-end=\"url(#ar2)\"/><text x=\"250\" y=\"30\" fill=\"#b33\">contrapresión: cola llena → el agente para</text>\n<rect x=\"520\" y=\"8\" width=\"100\" height=\"30\" rx=\"15\" fill=\"#fde8e8\" stroke=\"#b33\"/><text x=\"570\" y=\"28\" text-anchor=\"middle\" fill=\"#b33\">botón de parada</text></svg>\n<figcaption>Un «bucle» de agente sano: objetivo medible, límite de PR abiertas, medida tras el merge y un interruptor para pararlo todo.</figcaption></figure>",
+    "<p>Su fórmula: rendimiento = capacidad de revisión ÷ (1 − porcentaje de auto-merge). Con 77 revisiones manuales y 23 % de auto-merge salen 100 PR. Para crecer no revisó más: mejoró qué se puede fusionar solo.</p>",
+    "<p><b>Cómo te afecta.</b> Si ya tienes agentes abriendo PR (Dependabot, arreglos automáticos, Copilot), pon hoy mismo un límite de PR abiertas por agente. Es la regla más barata y la que más paz da.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Principles of Loop Engineering",
+     "url": "https://jonathannen.com/principles-of-loop-engineering/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50903585"
+    },
+    {
+     "texto": "¿Qué es la «feedback backpressure»? (Thoughtworks Radar)",
+     "url": "https://www.thoughtworks.com/radar/techniques/feedback-sensors-for-coding-agents"
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "seccion": "practicas",
+   "kicker": "Revisión con IA",
+   "firma": "OpenAI",
+   "minutos": "Ayer",
+   "titulo": "Meesho deja que la IA apruebe las PR de bajo riesgo… pero solo si puede demostrar cada fallo",
+   "entradilla": "Varios agentes buscan errores, otro comprueba cada hallazgo en el código real y descarta lo que no puede probar. Su métrica de confianza: cuántos comentarios resuelven los desarrolladores.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> La tienda online india Meesho construyó <b>mReview</b> con GPT-6.1 Sol y el Codex SDK. Funciona en dos fases: unos agentes buscan fallos de lógica, de seguridad y de rendimiento leyendo también el código <i>alrededor</i> del cambio (prefieren pasarse a quedarse cortos). Luego un agente \"verificador\" sigue cada hallazgo por el código que lo llama y los servicios relacionados; si no encuentra código que lo respalde, <b>no lo publica</b>. Solo llegan a la PR bloqueos y avisos, y los cambios de alto riesgo van a un humano.</p>",
+    "<p><b>Cómo te afecta.</b> Dos ideas copiables: (1) separar \"encontrar\" de \"verificar\" reduce el ruido que hace que la gente ignore al bot; (2) medir el <b>% de comentarios resueltos</b> es mejor indicador de utilidad que el número de comentarios. Es justo lo que propone el Pruébalo de hoy.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: OpenAI",
+     "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+    },
+    {
+     "texto": "Radar: Risk-tiered human oversight",
+     "url": "https://www.thoughtworks.com/radar/techniques/risk-tiered-human-oversight"
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "seccion": "practicas",
+   "kicker": "Lenguajes",
+   "firma": "The Pragmatic Engineer",
+   "minutos": "Ayer",
+   "titulo": "Un lenguaje nuevo pensado para agentes, hecho casi por una sola persona en tres meses",
+   "entradilla": "El creador de Expo ha construido Exact, un lenguaje y framework «nativo para IA» que promete rendimiento nativo en web, móvil y escritorio, e incluso su propio motor de JavaScript.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Charlie Cheever (Expo, antes Facebook y Quora) ha creado <b>Exact</b> en unos tres meses, apoyándose en agentes de código. Es de código abierto y apunta a web, iOS, Android, Windows, Mac y Linux. The Pragmatic Engineer lo cuenta en un reportaje (la mayor parte es de pago).</p>",
+    "<p><b>Cómo te afecta.</b> El debate de fondo: hace un año Chris Lattner decía que un lenguaje debe optimizarse para que lo <i>lean humanos</i>. Ahora que algunos equipos casi no revisan código a mano, aparecen lenguajes pensados para que los escriban agentes. Contrástalo con la postura de Go (noticia anterior): no hay consenso, y conviene que tu equipo decida qué código \"debe\" entender un humano.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Pragmatic Engineer",
+     "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive"
+    }
+   ]
+  },
+  {
+   "id": "a9",
+   "seccion": "practicas",
+   "kicker": "Martin Fowler",
+   "firma": "martinfowler.com",
+   "minutos": "Ayer",
+   "titulo": "Lo que se habló en el retiro de Thoughtworks en India: primero cálculo clásico, luego IA",
+   "entradilla": "Patrón repetido: extraer todo lo posible con herramientas deterministas y poner la IA encima; y los guardarraíles pueden subir la respuesta de un chatbot a 10 segundos.",
+   "cuerpo": [
+    "<p><b>Ideas clave.</b> En el retiro sobre el futuro del desarrollo de software, el retorno real de los agentes se vio sobre todo en sacar información de datos desordenados (PDF antiguos, por ejemplo). Lo que funcionaba: hacer con herramientas clásicas, más rápidas y baratas, todo lo posible y usar IA solo para lo que requiere \"inferir\".</p>",
+    "<p>Otros apuntes: una sola pregunta de usuario puede disparar <b>una docena de llamadas a guardarraíles</b>, por eso los chatbots con IA tardan ~10 s; y los agentes encuentran datos pero sin decir de dónde vienen, lo que complica la integración y duplica lógica de negocio.</p>",
+    "<p><b>Cómo te afecta.</b> Al diseñar un producto con agentes, guarda siempre la <b>procedencia</b> de cada dato que el agente usa y mide la latencia de tus guardarraíles, no solo la del modelo.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Fragments: December 15",
+     "url": "https://martinfowler.com/fragments/2026-12-15.html"
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "seccion": "agentes",
+   "kicker": "Sandboxes",
+   "firma": "Fly.io · Simon Willison · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Fly.io lanza Sprites 2, «máquinas» desechables para que tus agentes ejecuten código sin riesgo",
+   "entradilla": "Entornos Linux persistentes que duermen cuando no se usan, ahora con red privada, bifurcación desde un punto de control y control del tráfico de salida.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Un <i>sandbox</i> es una caja cerrada donde el agente puede ejecutar código sin tocar tu máquina ni tus secretos. Sprites 2 añade: URL por servicio, red interna solo con permisos explícitos, <b>forks desde un checkpoint</b> (preparas un entorno una vez y sacas muchas copias), tu propia imagen de contenedor y más control sobre tokens y tráfico saliente.</p>",
+    "<p>Simon Willison ya lo usa como backend de ejecución de código para su Datasette Agent, con un plugin nuevo y una capa genérica <code>datasette-agent-sandbox</code> para cambiar de proveedor.</p>",
+    "<p><b>Cómo te afecta.</b> Si construyes un producto donde un agente ejecuta código, el patrón de Willison es bueno: una interfaz de sandbox propia y proveedores intercambiables detrás. El control de tráfico saliente es justo lo que habría frenado parte del ataque a Bex.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Sprites 2 (Fly.io)",
+     "url": "https://docs.fly.io/sprites/sprites-2/overview"
+    },
+    {
+     "texto": "Simon Willison: Sprites como sandbox",
+     "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50906969"
+    },
+    {
+     "texto": "Radar: Sandboxed execution for coding agents",
+     "url": "https://www.thoughtworks.com/radar/techniques/sandboxed-execution-for-coding-agents"
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "seccion": "agentes",
+   "kicker": "Claude Code",
+   "firma": "Changelog de Claude Code",
+   "minutos": "Hoy",
+   "titulo": "Claude Code 2.1.348: los hooks ya ven las imágenes del prompt y se corrigen fallos del modo auto",
+   "entradilla": "Versión de mantenimiento: arregla varias regresiones de la 2.1.347 con gateways y servidores MCP, y añade utilidades para scripts.",
+   "cuerpo": [
+    "<ul><li>El hook <code>UserPromptSubmit</code> recibe ahora los <b>adjuntos</b> (imágenes y documentos, con ruta de archivo): útil para validar o registrar lo que envías.</li><li><code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code>: en <code>claude -p</code> restaura un <code>~/.claude.json</code> dañado en vez de fallar (bien para CI).</li><li>Aviso por stderr si un hook gestionado no pudo ejecutarse y aun así se sigue.</li><li>Corregidos: servidores MCP HTTP que perdían herramientas tras un corte de red, errores 403/400 tras gateways, el modo auto bloqueando pasos de un plan ya aprobado, y que pudiera sobrescribir un archivo que no había terminado de leer.</li></ul>",
+    "<p><b>Cómo te afecta.</b> Si usas Claude Code detrás de un proxy corporativo o con MCP remotos y la 2.1.347 te dio guerra, actualiza.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: CHANGELOG",
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "seccion": "modelos",
+   "kicker": "Coste de la IA",
+   "firma": "OpenAI · ThePricer · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "ChatGPT y Codex pasan a compartir el mismo cupo de uso: si programas por la mañana, quizá no te quede para la tarde",
+   "entradilla": "OpenAI unifica los límites de Chat, Work y Codex. Un análisis calcula que su agente Skydive en modo rápido puede gastar 18-20 dólares de créditos por minuto.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Según las notas de versión, ChatGPT y Codex comparten ya <b>una única bolsa de uso</b> en Plus, Pro y Business (el chat \"Instant\" sigue ilimitado). Puedes ver lo que te queda en Ajustes → Uso.</p>",
+    "<p>ThePricer lo usa para un argumento de fondo: la IA fue barata hasta que dependimos de ella. Ninguno de los cuatro grandes servicios analizados publica un presupuesto semanal fijo de tokens; la factura es cada vez más precisa, pero lo que incluye tu plan, no.</p>",
+    "<p><b>Cómo te afecta.</b> Si Codex es parte de tu día a día, ahora compite con cualquier otro uso de ChatGPT. Mide cuánto consumes por tarea, ten un modelo alternativo (local o de otro proveedor) para lo rutinario y no dejes que una sola herramienta sea imprescindible sin saber su precio real.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: notas de versión de ChatGPT",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+     "texto": "ThePricer: AI was cheap until we couldn't work without it",
+     "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50911359"
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "seccion": "modelos",
+   "kicker": "Modelos en Copilot",
+   "firma": "GitHub Changelog",
+   "minutos": "Ayer",
+   "titulo": "Copilot añade Kimi K3.1 Pro, de pesos abiertos, y retira cinco modelos",
+   "entradilla": "Kimi K3.1 Pro llega a VS Code, Visual Studio, Copilot CLI, el agente en la nube y la app. Se van Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon y Grok 4.6; Kimi K3 el 18 de diciembre.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Kimi K3.1 Pro es un modelo de Moonshot AI con pesos públicos, pensado para tareas de programación en varios pasos. GitHub lo aloja en Fireworks AI y lo cobra a precio de lista por token (solo en planes con facturación por uso).</p>",
+    "<p>Sustitutos recomendados: Fable 5 → Fable 5.2, Haiku 4.5 → Haiku 5.5, Gemini 3.8 Flash → Gemini 4 Hydrogen, Gemini 4 Argon → Gemini 4 Carbon, Grok 4.6 → Grok 4.7.</p>",
+    "<p><b>Cómo te afecta.</b> Revisa si algún workflow, automatización o configuración de agente fija uno de esos modelos por nombre: dejará de funcionar. Es buen momento para no \"cablear\" nombres de modelo en el código y leerlos de configuración.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Kimi K3.1 Pro en Copilot",
+     "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+    },
+    {
+     "texto": "Fuente: modelos retirados",
+     "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+    }
+   ]
+  },
+  {
+   "id": "a14",
+   "seccion": "modelos",
+   "kicker": "Modelos de decisión",
+   "firma": "Google · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Gemini Decision 2: un modelo que no escribe, solo puntúa, y no cobra tokens de salida",
+   "entradilla": "Le das un texto, imagen, audio, vídeo o PDF y una lista de preguntas cerradas, y devuelve probabilidades en milisegundos. Cuesta 0,10 $ por millón de tokens de entrada.",
+   "cuerpo": [
+    "<p><b>Qué es.</b> Un \"modelo de decisión\" no genera texto palabra a palabra: responde de golpe a preguntas de sí/no, opción múltiple o rúbrica con una puntuación. Puedes hacer cientos de preguntas sobre la misma entrada y no pagas salida.</p>",
+    "<p><b>Cómo te afecta.</b> Encaja muy bien en tres sitios de tu día a día: <b>guardarraíles</b> (¿este mensaje intenta inyectar instrucciones?), <b>clasificación de cambios por riesgo</b> (para decidir qué PR revisa un humano) y <b>evaluación</b> de salidas de un agente. Thoughtworks ya tiene los decision models en su Radar.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50911482"
+    },
+    {
+     "texto": "Radar: Decision models",
+     "url": "https://www.thoughtworks.com/radar/platforms/decision-models"
+    }
+   ]
+  },
+  {
+   "id": "a15",
+   "seccion": "modelos",
+   "kicker": "SDK",
+   "firma": "jo3-l.dev · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Los SDK de Anthropic y OpenAI añaden 75 MB a un binario de Go que solo hace llamadas simples",
+   "entradilla": "El uso de reflexión impide que el compilador de Go elimine el código que no se usa. Para llamadas básicas, un cliente HTTP mínimo pesa casi nada.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Un desarrollador vio que su pequeño programa en Go pesaba más de 100 MB; 75 MB eran de los dos SDK. Explica que los SDK, generados automáticamente a partir de la especificación de la API, usan reflexión en tiempo de ejecución, y eso desactiva buena parte de la \"eliminación de código muerto\" del enlazador de Go.</p>",
+    "<p><b>Cómo te afecta.</b> Más allá de Go: cada SDK de IA que añades es una dependencia grande (más superficie de ataque, más tamaño de imagen, más tiempo de arranque en serverless). Para usos sencillos, una llamada HTTP directa con un par de structs puede ser mejor opción.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: jo3-l.dev",
+     "url": "https://jo3-l.dev/posts/chonky-sdk/"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50906767"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "1. Cierra la puerta de main y del CI antes de dar más poder a los agentes",
+   "entradilla": "Bex y ARTEX enseñan lo mismo: el atacante entra por lo que nadie revisa.",
+   "cuerpo": [
+    "<p>Hoy hay agentes que abren PR, arreglan CI y responden a revisiones (Agent Merge). Eso solo es seguro si el \"camino a producción\" está bien cerrado:</p>",
+    "<ul><li>Protección de rama en main para todos, mantenedores y bots incluidos.</li><li>CODEOWNERS en <code>.github/workflows</code> y en los scripts que usa el CI.</li><li>OIDC y credenciales de corta duración en lugar de secretos fijos.</li><li>Logs del CI tratados como públicos: nada de imprimir entornos o configs completas.</li><li>Activa el escaneo de secretos de tu plataforma también en el chat del agente.</li></ul>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Radar: zizmor (analiza tus workflows)",
+     "url": "https://www.thoughtworks.com/radar/tools/zizmor"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "2. Gasta tu atención de revisor donde importa",
+   "entradilla": "Go, Meesho y la «ingeniería de bucles» coinciden: revisar todo igual es imposible; no revisar nada, peligroso.",
+   "cuerpo": [
+    "<p>Combina tres piezas de las noticias de hoy:</p>",
+    "<ul><li><b>Límite de PR abiertas por agente</b> (contrapresión), para que el volumen no te desborde.</li><li><b>Niveles de riesgo</b>: zonas del código que siempre revisa un humano y cambios triviales que se pueden auto-fusionar con buenos tests.</li><li><b>Métrica honesta</b>: % de comentarios del bot que se resuelven, no número de PR.</li></ul>",
+    "<p>Y la regla de Go como red final: cada PR empieza con un resumen escrito por una persona que entiende el cambio.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Radar: Human-in-the-loop theater",
+     "url": "https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "3. Conoce el coste real de tu IA antes de que te lo recuerden",
+   "entradilla": "Cupos compartidos, modelos que se retiran y SDK pesados: la IA es infraestructura y se gestiona como tal.",
+   "cuerpo": [
+    "<ul><li>Apunta durante una semana cuánto cupo o créditos te cuesta cada tipo de tarea.</li><li>Ten un plan B: un modelo local o de pesos abiertos para lo rutinario.</li><li>No escribas nombres de modelo en el código: léelos de configuración para sobrevivir a retiradas como la de Copilot.</li><li>Revisa el peso de tus dependencias de IA como revisas cualquier otra.</li></ul>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Radar: Blanket frontier model usage",
+     "url": "https://www.thoughtworks.com/radar/techniques/blanket-frontier-model-usage"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "seccion": "breves",
+   "kicker": "Seguridad móvil",
+   "firma": "GitHub · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Publica un zero-day de iOS tras no recibir respuesta de Apple",
+   "entradilla": "«Hotd0g» permite escapar del sandbox de iOS 15 a 27.3 y leer datos de apps y fotos (no el llavero). El autor dice que Apple no le contestó.",
+   "cuerpo": [
+    "<p>Encadena un fallo del servicio de Atajos con otro del proveedor de archivos de Fotos. Fue la noticia más votada de Hacker News del día.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Repositorio hotd0g",
+     "url": "https://github.com/lostfnm/hotd0g"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50906571"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "seccion": "breves",
+   "kicker": "España",
+   "firma": "Proton · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Un tribunal español ordena a Proton VPN bloquear webs a petición de LaLiga",
+   "entradilla": "Proton recurre y critica que se dé a LaLiga un poder de bloqueo de internet sin apenas control.",
+   "cuerpo": [
+    "<p>Sigue la batalla de los bloqueos contra el fútbol pirata, que en España ya ha afectado a webs legítimas que comparten IP con las bloqueadas.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Proton: recurso contra LaLiga",
+     "url": "https://proton.me/blog/laliga-appeal"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50906352"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "seccion": "breves",
+   "kicker": "Matemáticas",
+   "firma": "OpenAI · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "OpenAI publica un preprint que dice resolver la conjetura de Beal",
+   "entradilla": "Otro resultado matemático atribuido a sus modelos; pendiente de revisión por expertos.",
+   "cuerpo": [
+    "<p>La conjetura de Beal generaliza el último teorema de Fermat. Es un preprint: hasta que la comunidad lo revise, tómalo con cautela.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Preprint (PDF)",
+     "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50902382"
+    }
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "nombre": "Hacker News",
+   "url": "https://news.ycombinator.com/"
+  },
+  {
+   "nombre": "InfoQ",
+   "url": "https://www.infoq.com/"
+  },
+  {
+   "nombre": "Thoughtworks Radar",
+   "url": "https://www.thoughtworks.com/en-es/radar"
+  },
+  {
+   "nombre": "DZone",
+   "url": "https://dzone.com/"
+  },
+  {
+   "nombre": "The Hacker News",
+   "url": "https://thehackernews.com/"
+  },
+  {
+   "nombre": "Martin Fowler",
+   "url": "https://martinfowler.com/"
+  },
+  {
+   "nombre": "Simon Willison",
+   "url": "https://simonwillison.net/"
+  },
+  {
+   "nombre": "The Pragmatic Engineer",
+   "url": "https://newsletter.pragmaticengineer.com/"
+  },
+  {
+   "nombre": "GitHub Changelog",
+   "url": "https://github.blog/changelog/"
+  },
+  {
+   "nombre": "OpenAI",
+   "url": "https://openai.com/news/"
+  },
+  {
+   "nombre": "Anthropic / Claude Code",
+   "url": "https://www.anthropic.com/news"
+  },
+  {
+   "nombre": "YouTube: mreflow, La Inteligencia Artificial, midudev",
+   "url": "https://www.youtube.com/@midudev"
+  }
+ ],
+ "fuentesFallidas": [
+  "YouTube @ycombinator (feed RSS con error 503)",
+  "ninguna otra caída; simplemente sin novedades relevantes en Anthropic News, Thoughtworks (Radar vol. 35 sin cambios), DZone y los vídeos de YouTube (Skydive ya cubierto ayer)"
+ ]
+}
