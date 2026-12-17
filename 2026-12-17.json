@@ -1,0 +1,382 @@
+{
+ "fecha": "2026-12-17",
+ "tipo": "Edición diaria",
+ "numero": 6,
+ "ultimaHora": "Un atacante usó cuentas de GitHub de dos ingenieros de Redis para meter <b>26 workflows que volcaban secretos</b>, uno con acceso a la clave que firma sus paquetes Linux. Revisa quién puede usar tus «environments» de CI.",
+ "dato": {
+  "cifra": "40 millones",
+  "texto": "de repositorios Git aloja ya Cloudflare Artifacts, cinco veces más que hace 90 días. La mayoría los crean agentes: medio millón nuevos al día, con un tamaño típico de 120 KB.",
+  "fuente": "<a href='https://www.infoq.com/news/2026/12/cloudflare-git/'>InfoQ</a>"
+ },
+ "pruebalo": {
+  "anillo": "Thoughtworks Radar · Assess",
+  "nombre": "Safe Chain (de Aikido)",
+  "html": "<p>Un envoltorio gratuito para <code>npm</code>, <code>pnpm</code>, <code>bun</code>, <code>pip</code> y <code>uv</code>. Hace pasar las descargas de paquetes por un proxy local que <b>bloquea las versiones publicadas hace menos de 48 horas</b> y las que aparecen en una lista abierta de paquetes maliciosos. Con robos de tokens de publicación como el de Julia de hoy, esas 48 horas de margen suelen bastar para que alguien detecte la versión envenenada antes de que llegue a tu portátil o a tu agente.</p><p>Ojo: solo cubre Node.js y Python, depende del listado de un único proveedor y su licencia es AGPL (revísala si lo vas a distribuir).</p>",
+  "pasos": [
+   "Instálalo en tu máquina de desarrollo siguiendo el README de <code>AikidoSec/safe-chain</code> y abre una terminal nueva.",
+   "Prueba un <code>npx</code> o <code>uvx</code> suelto: es justo el caso que no cubren los ajustes del proyecto.",
+   "En tus proyectos, configura además la «edad mínima de publicación» del gestor de paquetes (pnpm, uv y npm ya la tienen).",
+   "Si te convence, úsalo también en la imagen donde trabajan tus agentes de código."
+  ],
+  "url": "https://www.thoughtworks.com/radar/tools/safe-chain"
+ },
+ "secciones": [
+  {"id": "portada", "label": "Portada"},
+  {"id": "agentes", "label": "Agentes"},
+  {"id": "seguridad", "label": "Seguridad"},
+  {"id": "practicas", "label": "Prácticas"},
+  {"id": "modelos", "label": "Modelos y coste"}
+ ],
+ "articulos": [
+  {
+   "id": "a1",
+   "seccion": "agentes",
+   "destacada": true,
+   "kicker": "Protocolos de agentes",
+   "firma": "InfoQ · GitHub",
+   "minutos": "Ayer",
+   "titulo": "GitHub separa al agente del editor: empiezas en el portátil, apruebas en el móvil y termina en la nube",
+   "entradilla": "El nuevo Agent Host Protocol (AHP) es un protocolo abierto para que una misma sesión de agente siga viva aunque cierres VS Code y puedas atenderla desde cualquier dispositivo.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Hasta ahora el agente de Copilot vivía <i>dentro</i> de la extensión de VS Code: si cerrabas o reiniciabas el editor, el trabajo se cortaba. GitHub ha publicado el <b>Agent Host Protocol (AHP)</b>, que saca la sesión del agente a un «anfitrión» (host) independiente. Los clientes —VS Code, la app de Copilot, el móvil— solo se conectan a él.</p>",
+    "<p><b>Cómo funciona, en simple.</b> El anfitrión es la única fuente de verdad. Cada cliente envía «acciones» ordenadas (por ejemplo, «aprobar esta llamada a una herramienta») y el anfitrión aplica el cambio y avisa a todos. Es el mismo patrón que Redux en el frontend: un estado central que solo cambia con acciones. Si se corta la red, el cliente guarda sus acciones y las reenvía al volver. Hay canales obligatorios (sesión, chat) y opcionales (terminal, MCP, telemetría con OpenTelemetry).</p>",
+    "<figure><svg viewBox='0 0 560 200' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect x='200' y='70' width='160' height='60' rx='8' fill='#1f3a5f'/><text x='280' y='96' fill='#fff' text-anchor='middle' font-weight='bold'>Agent Host</text><text x='280' y='114' fill='#fff' text-anchor='middle' font-size='11'>sesión + estado único</text><rect x='10' y='10' width='130' height='40' rx='6' fill='#e8eef6' stroke='#1f3a5f'/><text x='75' y='35' text-anchor='middle'>App de Copilot</text><rect x='10' y='150' width='130' height='40' rx='6' fill='#e8eef6' stroke='#1f3a5f'/><text x='75' y='175' text-anchor='middle'>VS Code</text><rect x='420' y='10' width='130' height='40' rx='6' fill='#e8eef6' stroke='#1f3a5f'/><text x='485' y='35' text-anchor='middle'>Móvil</text><rect x='420' y='150' width='130' height='40' rx='6' fill='#e8eef6' stroke='#1f3a5f'/><text x='485' y='175' text-anchor='middle'>Agente en la nube</text><g stroke='#c0392b' stroke-width='2'><line x1='140' y1='30' x2='200' y2='80'/><line x1='140' y1='170' x2='200' y2='120'/><line x1='420' y1='30' x2='360' y2='80'/><line x1='420' y1='170' x2='360' y2='120'/></g><text x='280' y='160' text-anchor='middle' font-size='11' fill='#555'>acciones → host · cambios → todos</text></svg><figcaption>Una sola sesión, muchos clientes: el anfitrión decide y todos ven lo mismo.</figcaption></figure>",
+    "<p>El ejemplo de GitHub: pides «arregla el test de login que falla a veces» en la app, apruebas un comando desde el móvil, revisas el diff en VS Code y un agente en la nube abre la PR. Dato curioso: la antigua extensión de Copilot Chat tenía más de 400 000 líneas de TypeScript atadas al ciclo de vida de la ventana; para AHP hicieron dos anfitriones distintos (TypeScript y Rust) y compararlos sirvió para encontrar huecos en el protocolo.</p>",
+    "<p><b>Por qué te importa.</b> Es una lección de <b>diseño de software agéntico</b>: si tu producto lanza agentes, no ates su vida a la interfaz. Separa «dónde corre el agente» de «dónde lo mira el humano», con un estado central y acciones ordenadas; así el humano puede aprobar pasos (human-in-the-loop) desde donde esté. Con ACP (Agent Client Protocol) y MCP, AHP se suma a la sopa de protocolos: vigila cuál gana tracción antes de casarte con uno.</p>"
+   ],
+   "enlaces": [
+    {"texto": "Fuente: InfoQ — Agent Host Protocol", "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/"},
+    {"texto": "Radar: Agent Client Protocol (ACP)", "url": "https://www.thoughtworks.com/radar/platforms/agent-client-protocol-acp"},
+    {"texto": "¿Qué es MCP?", "url": "https://modelcontextprotocol.io/"}
+   ]
+  },
+  {
+   "id": "a2",
+   "seccion": "agentes",
+   "kicker": "Claude Code 2.1.349–2.1.351",
+   "firma": "Anthropic (CHANGELOG)",
+   "minutos": "Ayer",
+   "titulo": "Claude Code ya puede «escuchar» eventos de tus servidores MCP",
+   "entradilla": "Nueva beta para suscribirse a eventos MCP, un plugin que busca en la documentación de la API de Claude mientras programas y un montón de arreglos del modo auto.",
+   "cuerpo": [
+    "<p><b>Qué hay de nuevo.</b></p>",
+    "<ul><li><b>Suscripción a eventos de servidores MCP</b> (beta opcional en Pro, Max y Ultra). Hasta ahora el agente solo <i>preguntaba</i> a las herramientas; ahora una herramienta puede <i>avisarle</i> cuando pasa algo (un despliegue que termina, una alerta). Es el paso de «sondear» a «reaccionar».</li><li><b>Claude Platform</b>: plugin incluido que busca en la documentación de la API de Claude mientras construyes. Se desactiva en <code>/plugin</code>.</li><li>Si un servidor MCP pide iniciar sesión a mitad de una llamada, ahora sale un aviso para hacerlo.</li><li><code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> para elegir qué modelo hace las búsquedas web (útil para ahorrar).</li><li>Arreglos importantes: comandos Bash largos bloqueados por error porque un heredoc (p. ej. un mensaje de commit) mencionaba un comando prohibido; una sesión reanudada tras un cuelgue podía repetir un comando o una edición (ahora Claude sabe que quizá ya lo hizo); y Claude podía pisar una edición tuya guardada en un archivo pequeño.</li></ul>",
+    "<p><b>Por qué te importa.</b> Los eventos MCP abren la puerta a agentes que trabajan «en segundo plano» reaccionando a tu sistema. Pruébalo con algo inofensivo (notificaciones de CI) antes de dejar que dispare acciones. Y si usas reglas <code>deny</code>/<code>ask</code>, actualiza: el fallo de los heredocs era molesto.</p>"
+   ],
+   "enlaces": [
+    {"texto": "CHANGELOG de Claude Code", "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"},
+    {"texto": "Documentación MCP en Claude Code", "url": "https://code.claude.com/docs/en/mcp"}
+   ]
+  },
+  {
+   "id": "a3",
+   "seccion": "agentes",
+   "kicker": "GitHub Copilot",
+   "firma": "GitHub Changelog",
+   "minutos": "Ayer",
+   "titulo": "Las «MCP Apps» llegan a la app de Copilot: gráficos y formularios interactivos dentro del chat",
+   "entradilla": "Una herramienta MCP ya no devuelve solo texto: puede devolver una mini-aplicación con la que interactúas sin salir de la conversación. Además, Copilot es oficial (GA) en Xcode.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> En vista previa pública, cuando un servidor MCP conectado devuelve una «MCP App», la app de Copilot la muestra como algo con lo que puedes interactuar: un gráfico de latencias de Datadog que puedes explorar, un diagrama de arquitectura de Excalidraw editable o un formulario. Se puede fijar en el panel lateral mientras sigues hablando. Las herramientas sin vista interactiva funcionan igual que antes.</p>",
+    "<p>En paralelo, <b>Copilot pasa a disponibilidad general en Xcode</b>, el editor de Apple.</p>",
+    "<p><b>Por qué te importa.</b> Es <b>diseño de producto agent-native</b>: la respuesta del agente deja de ser un muro de texto y se convierte en interfaz. Si mantienes un servidor MCP interno (métricas, catálogo de servicios), plantéate devolver una vista para lo que se entiende mejor visualmente; el texto sigue siendo el plan B.</p>"
+   ],
+   "enlaces": [
+    {"texto": "MCP Apps en la app de Copilot", "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"},
+    {"texto": "Copilot GA en Xcode", "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"}
+   ]
+  },
+  {
+   "id": "a4",
+   "seccion": "seguridad",
+   "kicker": "Cadena de suministro",
+   "firma": "The Hacker News · Redis · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Redis y Julia: dos proyectos clave pierden secretos por su CI la misma semana",
+   "entradilla": "En Redis, 26 workflows maliciosos imprimieron secretos (codificados para esquivar el enmascarado de GitHub). En Julia, una clave reutilizada filtró claves de AWS y tokens de PyPI.",
+   "cuerpo": [
+    "<p><b>Redis.</b> El atacante entró el 13 de diciembre en un servicio de resultados de tests, leyó credenciales y, con tokens de GitHub robados, subió <b>27 commits en 15 minutos</b> a nueve repositorios: workflows que leían todos los secretos visibles y los <b>imprimían en el log público en hexadecimal</b>, para que GitHub no los tapase con asteriscos. Lo más grave: la herramienta de benchmarks <code>memtier_benchmark</code> firmaba paquetes en un <i>environment</i> llamado «Build» que no limitaba ni ramas ni aprobadores, así que una rama de usar y tirar podía pedir la clave que firma el repositorio APT de Redis. Redis confirma además que se llevaron copias de seguridad de 26 bases de datos de clientes (8,4 MB). No se han visto paquetes alterados.</p>",
+    "<p><b>Julia.</b> Segunda vez este año: la clave que «sella» los secretos del CI se había filtrado en mayo y se <b>reutilizó</b> para secretos de todo el ecosistema creyendo que eran distintas. Resultado: 4 claves de AWS (intentaron usarlas sobre todo para ejecutar IA en Bedrock; casi todo falló gracias a permisos mínimos), 2 tokens de PyPI (no usados), una clave SSH y una de almacenamiento R2. Julia comprueba cada artefacto con un hash antes de descomprimirlo, lo que limita el daño.</p>",
+    "<figure><svg viewBox='0 0 560 120' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><g fill='#fdecea' stroke='#c0392b'><rect x='5' y='35' width='120' height='50' rx='6'/><rect x='150' y='35' width='120' height='50' rx='6'/><rect x='295' y='35' width='120' height='50' rx='6'/><rect x='440' y='35' width='115' height='50' rx='6'/></g><text x='65' y='57' text-anchor='middle'>Token robado</text><text x='65' y='73' text-anchor='middle' font-size='10'>(cuenta de GitHub)</text><text x='210' y='57' text-anchor='middle'>Push a rama</text><text x='210' y='73' text-anchor='middle' font-size='10'>workflow nuevo</text><text x='355' y='57' text-anchor='middle'>Environment</text><text x='355' y='73' text-anchor='middle' font-size='10'>sin reglas → secretos</text><text x='497' y='57' text-anchor='middle'>Log público</text><text x='497' y='73' text-anchor='middle' font-size='10'>en hex</text><g stroke='#333' stroke-width='2' marker-end='url(#f)'><line x1='125' y1='60' x2='148' y2='60'/><line x1='270' y1='60' x2='293' y2='60'/><line x1='415' y1='60' x2='438' y2='60'/></g><defs><marker id='f' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 z' fill='#333'/></marker></defs><text x='280' y='110' text-anchor='middle' fill='#555'>Corta en el 3.º paso: environments con ramas permitidas y aprobación obligatoria</text></svg><figcaption>El camino del ataque a Redis, simplificado.</figcaption></figure>",
+    "<p><b>Por qué te importa.</b> Es el mismo patrón que Bex ayer. Revisa hoy tus <i>environments</i> de GitHub Actions: que solo los usen ramas protegidas y con aprobación; no reutilices claves maestras entre proyectos; y da a cada credencial el mínimo permiso (a Julia le salvó eso).</p>"
+   ],
+   "enlaces": [
+    {"texto": "The Hacker News: Redis", "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"},
+    {"texto": "Comunicado de Redis", "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"},
+    {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50923985"},
+    {"texto": "The Hacker News: Julia", "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html"},
+    {"texto": "GitHub: reglas de protección de environments", "url": "https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment"}
+   ]
+  },
+  {
+   "id": "a5",
+   "seccion": "seguridad",
+   "kicker": "GitHub",
+   "firma": "GitHub Changelog",
+   "minutos": "Ayer",
+   "titulo": "Tokens que caducan en gh, escaneos con IA cada semana y alertas que se mandan solas a un agente",
+   "entradilla": "Tres cambios pequeños de GitHub que, juntos, reducen lo que vale un token robado y automatizan el arreglo de vulnerabilidades.",
+   "cuerpo": [
+    "<ul><li><b>GitHub CLI 2.108</b>: al hacer <code>gh auth login</code> ahora pide <b>tokens de corta duración</b> por defecto y los renueva solo. Tus credenciales actuales no cambian: haz <code>gh auth logout</code> y vuelve a entrar. Si un script necesita el token, pídelo en el momento con <code>gh auth token</code> en vez de guardarlo.</li><li><b>AI Scan semanal</b> (vista previa): programa un escaneo con IA de todo el repositorio cada semana sobre la rama principal.</li><li><b>Agentic autofix por API</b>: un <code>POST</code> a <code>/repos/{owner}/{repo}/code-scanning/agentic-autofixes</code> con hasta 25 alertas lanza una sesión de Copilot que intenta arreglarlas (solo Enterprise Cloud con Code Security).</li></ul>",
+    "<p><b>Por qué te importa.</b> Lo primero lo puedes hacer hoy en dos minutos y es justo la lección de Redis: un token que caduca vale poco cuando lo roban. Lo otro te permite montar un flujo «escaneo → agente arregla → humano revisa» sin clics.</p>"
+   ],
+   "enlaces": [
+    {"texto": "gh: tokens que caducan", "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/"},
+    {"texto": "AI Scan semanal", "url": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/"},
+    {"texto": "Autofix agéntico por API", "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"}
+   ]
+  },
+  {
+   "id": "a6",
+   "seccion": "seguridad",
+   "kicker": "Parches urgentes",
+   "firma": "The Hacker News · oss-sec · PgBouncer · PHP",
+   "minutos": "Ayer",
+   "titulo": "Root en Linux desde 2018, PgBouncer que aceptaba «md5» como contraseña y un parche crítico de PHP en camino",
+   "entradilla": "Tres avisos para tu infraestructura: actualiza kernels de runners y nodos, PgBouncer y prepárate para PHP.",
+   "cuerpo": [
+    "<ul><li><b>Dirty Wrap (CVE-2026-145930)</b>: fallo en kTLS (la parte del kernel que cifra TLS) presente desde 2018. Un usuario sin privilegios llega a root en Ubuntu, Debian, RHEL y Fedora, y en ciertos casos <b>escapa de un contenedor Docker</b> al host. Hay exploit público. Importa sobre todo en runners de CI compartidos y nodos de Kubernetes, donde corre código ajeno (incluido el de tus agentes).</li><li><b>PgBouncer 1.26.2</b> corrige 10 CVE. El más llamativo: si la consulta de autenticación devolvía contraseña nula (por ejemplo, un rol con la contraseña caducada), PgBouncer guardaba el texto «md5» como contraseña y lo aceptaba. Afecta desde la 1.6.0.</li><li><b>PHP</b> ha anunciado una actualización de seguridad crítica inminente: ten preparado el despliegue.</li></ul>",
+    "<p><b>Por qué te importa.</b> Las sandboxes de agentes y los runners se apoyan en el aislamiento de contenedores; un fallo de kernel así lo rompe. Parchea y, donde corra código no confiable, usa micro-VM en lugar de contenedores simples.</p>"
+   ],
+   "enlaces": [
+    {"texto": "The Hacker News: Dirty Wrap", "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"},
+    {"texto": "Aviso en oss-sec", "url": "https://seclists.org/oss-sec/2026/q4/1214"},
+    {"texto": "Changelog de PgBouncer", "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"},
+    {"texto": "Aviso de PHP", "url": "https://www.php.net/archive/2026.php"}
+   ]
+  },
+  {
+   "id": "a7",
+   "seccion": "agentes",
+   "kicker": "Diseño agéntico",
+   "firma": "InfoQ",
+   "minutos": "Ayer",
+   "titulo": "Cómo hacer un servidor MCP que no le cuente al modelo más datos personales de los necesarios",
+   "entradilla": "Una guía en seis pasos para que tus herramientas para agentes devuelvan solo lo que la tarea pide, con tests en el CI que lo vigilan.",
+   "cuerpo": [
+    "<p><b>El problema.</b> Muchos servidores MCP devuelven el registro completo del cliente (email, teléfono, dirección…) aunque el agente solo necesite saber si un pedido llegó. Todo eso acaba en el contexto del modelo, en logs y quizá en el proveedor de IA.</p>",
+    "<p><b>La receta de InfoQ</b>, en seis etapas: (1) clasificar qué datos son sensibles; (2) herramientas con un propósito concreto («estado del pedido») en vez de «dame el cliente»; (3) esquemas de respuesta con límites; (4) controles en la frontera con el modelo (enmascarar o resumir antes de enviar); (5) registro de auditoría de quién pidió qué; (6) <b>tests «canario» en el CI</b>: datos falsos marcados que, si aparecen en una respuesta, hacen fallar el build.</p>",
+    "<p><b>Por qué te importa.</b> Es diseño de software agéntico puro: la herramienta que expones es tu API pública hacia el modelo. Aplica lo de siempre (mínimo privilegio, contratos estrechos) y súmale el test canario, que es barato y muy eficaz.</p>"
+   ],
+   "enlaces": [
+    {"texto": "InfoQ: runbook de servidores MCP con privacidad", "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/"},
+    {"texto": "Radar: Toxic flow analysis for AI", "url": "https://www.thoughtworks.com/radar/techniques/toxic-flow-analysis-for-ai"}
+   ]
+  },
+  {
+   "id": "a8",
+   "seccion": "practicas",
+   "kicker": "Arquitectura",
+   "firma": "InfoQ (Cloudflare)",
+   "minutos": "Ayer",
+   "titulo": "Git para agentes: así aguanta Cloudflare 40 millones de repositorios diminutos",
+   "entradilla": "Cada repositorio es un «objeto» con su propia base SQLite que no gasta CPU cuando nadie lo usa.",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Las plataformas y agentes de código crean repositorios para cada proyecto, sesión o tarea: Cloudflare Artifacts recibe <b>500 000 repos nuevos y 60 000 forks al día</b>, con un tamaño típico de 120 KB. Tener un servidor por repo sería ruinoso.</p>",
+    "<p><b>La solución.</b> Cada repo vive en un <i>Durable Object</i> (una pequeña unidad con estado que «duerme» si nadie la usa) con su propio SQLite. Guardan dos cosas: los objetos Git comprimidos, para que <code>git clone</code> funcione normal, y tablas SQL de commits y árboles, para que una app lea un archivo concreto sin clonar nada (ya son 30 millones de lecturas al día). Los pushes se validan por lotes y no se ven hasta estar completos; los clones se sirven en streaming.</p>",
+    "<p><b>Por qué te importa.</b> Dos lecciones: (1) cuando los agentes son tus usuarios, el patrón de carga cambia (millones de cosas pequeñas y efímeras) y el diseño «una unidad de estado por entidad» brilla; (2) migraron decenas de millones de repos al motor nuevo <b>sin mover datos</b>, un buen ejemplo de evolución incremental.</p>"
+   ],
+   "enlaces": [
+    {"texto": "InfoQ: Scaling Git for Agents", "url": "https://www.infoq.com/news/2026/12/cloudflare-git/"},
+    {"texto": "¿Qué es un Durable Object?", "url": "https://developers.cloudflare.com/durable-objects/"}
+   ]
+  },
+  {
+   "id": "a9",
+   "seccion": "practicas",
+   "kicker": "Trabajo en equipo",
+   "firma": "Hacker News · Sean Goedecke",
+   "minutos": "Ayer",
+   "titulo": "«No quiero tu salida de Claude»: el hilo más votado del día pide modales con la IA",
+   "entradilla": "Más de 1300 votos para una queja: compañeros que reenvían páginas de texto generado y preguntan «¿tiene sentido?», trasladando al otro el trabajo de verificar.",
+   "cuerpo": [
+    "<p><b>Qué se dice.</b> El autor protesta porque le inundan con textos generados por IA que quien los envía no ha entendido, y encima le piden que los revise. Los comentarios coinciden en la <b>asimetría de esfuerzo</b>: generar cuesta segundos, leer y comprobar cuesta horas. Uno lo resume: «si no te has molestado en explicarlo tú, ¿por qué debería yo molestarme en entenderlo?».</p>",
+    "<p>En la misma línea, Sean Goedecke defiende que para usar bien la IA hay que ser «desagradable»: llevarle la contraria, no aceptar su primera respuesta.</p>",
+    "<p><b>Por qué te importa.</b> Pasa en PR, diseños técnicos y tickets. Propón una norma de equipo sencilla (como la de Go de ayer): lo que mandas a otra persona lo has leído y lo puedes defender; resume tú en 3-5 líneas y adjunta la salida larga solo como anexo.</p>"
+   ],
+   "enlaces": [
+    {"texto": "Hilo en Hacker News", "url": "https://news.ycombinator.com/item?id=50927814"},
+    {"texto": "Sean Goedecke: hay que ser desagradable", "url": "https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/"}
+   ]
+  },
+  {
+   "id": "a10",
+   "seccion": "practicas",
+   "kicker": "Spec-driven development",
+   "firma": "DZone · fast.ai",
+   "minutos": "Ayer",
+   "titulo": "La IA escribe el código en minutos, pero la PR sigue días en revisión: el cuello de botella es la intención",
+   "entradilla": "Un artículo compara tres formas de trabajar con IA en un cambio de contrato de eventos; fast.ai recuerda que lo difícil es elegir bien el problema.",
+   "cuerpo": [
+    "<p><b>DZone.</b> Otavio Santana sigue un mismo cambio (modificar un evento que consumen varios servicios) con tres flujos: <b>copiar-pegar del chat</b>, <b>IA que conoce el repositorio</b> y <b>generación desde una especificación</b>. La IA puede deducir del código cómo implementarlo, pero no decisiones como «cuánto tiempo seguimos soportando el formato viejo»: eso hay que acordarlo entre equipos. Si esas decisiones están dispersas en tickets y chats, el revisor tiene que reconstruirlas y la entrega no se acelera. Con una spec, la intención se escribe antes y el trabajo se desplaza a definir, verificar compatibilidad y coordinar el despliegue.</p>",
+    "<p><b>fast.ai.</b> Rachel Thomas (keynote en NeurIPS) recuerda 50 años de estudios: lo más difícil no es resolver el problema sino <b>encontrar el problema correcto</b>. Los modelos están entrenados para lo contrario: problema bien definido, solución rápida.</p>",
+    "<p><b>Por qué te importa.</b> Las dos piezas encajan: dedica tu tiempo a la spec (qué y por qué, compatibilidad, plan de despliegue) y deja que el agente haga el cómo.</p>"
+   ],
+   "enlaces": [
+    {"texto": "DZone: From Prompts to Specs", "url": "https://dzone.com/articles/ai-changes-software-delivery-workflow"},
+    {"texto": "fast.ai: la IA y la resolución de problemas", "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"},
+    {"texto": "Radar: Spec-driven development", "url": "https://www.thoughtworks.com/radar/techniques/spec-driven-development"}
+   ]
+  },
+  {
+   "id": "a11",
+   "seccion": "practicas",
+   "kicker": "Productividad real",
+   "firma": "The Pragmatic Engineer",
+   "minutos": "Ayer",
+   "titulo": "En Block casi todos usaban IA… y no se publicaba más rápido",
+   "entradilla": "Angie Jones, que dirigió la formación en IA de Block y mantiene el agente abierto Goose, explica por qué las cifras de adopción engañan.",
+   "cuerpo": [
+    "<p>En el pódcast de The Pragmatic Engineer, Angie Jones (hoy en la Agentic AI Foundation) cuenta que en Block casi todos los ingenieros usaban IA, pero el tiempo hasta producción no bajó. Su tesis: medir «cuánta gente usa la herramienta» no dice nada; lo que importa es dónde se atasca el trabajo después de escribir el código (revisión, pruebas, despliegue).</p>",
+    "<p><b>Por qué te importa.</b> Si te piden demostrar el valor de la IA, mide el flujo completo (por ejemplo, las métricas DORA: frecuencia de despliegue, tiempo de entrega, fallos) y no las líneas generadas. (Nota: el episodio completo es para suscriptores; aquí resumimos la parte libre.)</p>"
+   ],
+   "enlaces": [
+    {"texto": "Pragmatic Engineer: Building AI agents with Angie Jones", "url": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones"},
+    {"texto": "Radar: DORA metrics", "url": "https://www.thoughtworks.com/radar/techniques/dora-metrics"}
+   ]
+  },
+  {
+   "id": "a12",
+   "seccion": "modelos",
+   "kicker": "Coste de la IA",
+   "firma": "Requesty · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "El nuevo DeepSeek Flash empata con Sonnet 5.5 y GPT-6 Astra en tareas reales de Go… a 13 céntimos por tarea",
+   "entradilla": "En un banco de pruebas con 129 cambios reales de un backend en Go, resolvió el 87,6 % y costó entre 7,7 y 30 veces menos por tarea que los tres primeros.",
+   "cuerpo": [
+    "<p><b>Qué han medido.</b> Requesty da al modelo su repositorio justo antes de un cambio real y una descripción; se corrige con tests ocultos. DeepSeek V4.1 Flash 1214 (pesos abiertos, que ya mencionamos en una edición anterior) resolvió 113 de 129, empatado en 4.º puesto de 36 con Claude Sonnet 5.5 y GPT-6 Astra, por <b>14,86 $ en total</b>. Respecto a la versión anterior gana 15 puntos, casi todos en las tareas más difíciles, y necesita menos turnos.</p>",
+    "<p>También en tendencia: <b>Opensky</b>, alternativa de código abierto a Skydive de OpenAI (el agente que maneja tu escritorio), que puede funcionar sin conexión con Ollama.</p>",
+    "<p><b>Por qué te importa.</b> Es un benchmark de una empresa que vende enrutado de modelos, así que tómalo con cautela; pero la idea vale: para tareas rutinarias un modelo barato puede rendir casi igual. Prueba a enrutar tareas sencillas de tu agente a un modelo así y compara con tus propios tests.</p>"
+   ],
+   "enlaces": [
+    {"texto": "Requesty: benchmark de DeepSeek Flash 1214", "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"},
+    {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50922254"},
+    {"texto": "Opensky en GitHub", "url": "https://github.com/saadkamal/opensky"},
+    {"texto": "Radar: Open-weight models", "url": "https://www.thoughtworks.com/radar/techniques/open-weight-models"}
+   ]
+  },
+  {
+   "id": "a13",
+   "seccion": "practicas",
+   "kicker": "Observabilidad",
+   "firma": "InfoQ",
+   "minutos": "Ayer",
+   "titulo": "Jaeger estrena un asistente de IA para investigar trazas, con herramientas MCP incluidas",
+   "entradilla": "La versión 2.22 del popular sistema de trazas distribuidas permite preguntar en lenguaje natural y ofrece vistas especiales para aplicaciones con IA generativa.",
+   "cuerpo": [
+    "<p>Jaeger, proyecto graduado de la CNCF, añade de forma experimental un asistente que entiende preguntas como «¿por qué es lenta esta petición?», herramientas MCP nativas (para que tu propio agente consulte las trazas) y «skills» de diagnóstico reutilizables.</p>",
+    "<p><b>Por qué te importa.</b> Si ya usas OpenTelemetry, puedes dar a tu agente de código acceso a las trazas reales: es el camino hacia los «agentes conscientes de producción» que señala el Radar.</p>"
+   ],
+   "enlaces": [
+    {"texto": "InfoQ: Jaeger y la IA", "url": "https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/"},
+    {"texto": "Radar: Production-aware coding agents", "url": "https://www.thoughtworks.com/radar/techniques/production-aware-coding-agents"}
+   ]
+  },
+  {
+   "id": "r1",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "1. Revisa tus environments de CI esta semana",
+   "entradilla": "Bex, Redis y Julia: tres casos en dos días con el mismo final, secretos del CI en manos ajenas.",
+   "cuerpo": [
+    "<ul><li>En cada <i>environment</i> con secretos de firma o despliegue: <b>ramas permitidas</b> (solo main/tags) y <b>revisores obligatorios</b>.</li><li>Cambia secretos fijos por OIDC y credenciales de corta duración; empieza por tu propio <code>gh</code> (logout + login).</li><li>Nunca reutilices una clave maestra entre proyectos.</li><li>Trata los logs como públicos: el enmascarado de GitHub no reconoce un secreto codificado en hex o base64.</li><li>Añade Safe Chain o la «edad mínima» de paquetes para no instalar una versión envenenada recién publicada.</li></ul>"
+   ],
+   "enlaces": [
+    {"texto": "Radar: zizmor (analiza tus workflows)", "url": "https://www.thoughtworks.com/radar/tools/zizmor"},
+    {"texto": "GitHub: seguridad en Actions", "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"}
+   ]
+  },
+  {
+   "id": "r2",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "2. Diseña tus agentes como servicios, no como plugins del editor",
+   "entradilla": "AHP, los eventos MCP y las MCP Apps apuntan a lo mismo: el agente vive aparte y las interfaces se conectan a él.",
+   "cuerpo": [
+    "<p>Si estás construyendo producto con agentes, tres principios de las noticias de hoy:</p>",
+    "<ul><li><b>Estado central + acciones ordenadas</b> (como AHP): el agente sobrevive a que se cierre una ventana y el humano puede aprobar desde cualquier sitio.</li><li><b>Herramientas estrechas</b> (como el runbook de privacidad): cada tool devuelve solo lo que su propósito pide, con test canario en CI.</li><li><b>Eventos en vez de sondeo</b>: deja que el sistema avise al agente, pero empieza con eventos que solo informan, no que disparan cambios.</li></ul>"
+   ],
+   "enlaces": [
+    {"texto": "Radar: Agent sandboxing", "url": "https://www.thoughtworks.com/radar/techniques/agent-sandboxing"},
+    {"texto": "Radar: Stateful guardrails", "url": "https://www.thoughtworks.com/radar/techniques/stateful-guardrails"}
+   ]
+  },
+  {
+   "id": "r3",
+   "seccion": "recomendaciones",
+   "kicker": "Recomendación",
+   "firma": "El Compilado",
+   "titulo": "3. Pon por escrito la intención antes del código (y antes de reenviar nada)",
+   "entradilla": "La IA acelera el «cómo»; el valor humano está en el «qué» y el «por qué».",
+   "cuerpo": [
+    "<p>Para el próximo cambio que toque a otros equipos, escribe una spec de una página: qué cambia, quién se ve afectado, cuánto tiempo convive lo viejo con lo nuevo y cómo se despliega. Dásela al agente como contexto y pásala a los revisores antes que la PR.</p>",
+    "<p>Y aplica la misma regla a la comunicación: nada de reenviar salidas de IA sin leer. Tu resumen de cinco líneas vale más que cinco páginas generadas.</p>"
+   ],
+   "enlaces": [
+    {"texto": "Radar: OpenSpec", "url": "https://www.thoughtworks.com/radar/tools/openspec"},
+    {"texto": "Radar: Lightweight ADRs", "url": "https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records"}
+   ]
+  },
+  {
+   "id": "b1",
+   "seccion": "breves",
+   "kicker": "Google",
+   "firma": "Google · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Google presenta Gemini Titanium, un modelo para la ciberdefensa",
+   "entradilla": "Una variante de Gemini orientada a defender sistemas frente a ataques; fue de lo más comentado del día en Hacker News.",
+   "cuerpo": ["<p>Google también lanzó Gemini Live 1 y Live Duplex 1 para conversación por voz en tiempo real.</p>"],
+   "enlaces": [
+    {"texto": "Anuncio de Google", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"},
+    {"texto": "Hacker News", "url": "https://news.ycombinator.com/item?id=50921547"}
+   ]
+  },
+  {
+   "id": "b2",
+   "seccion": "breves",
+   "kicker": "Regulación",
+   "firma": "Reuters · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Google pagará 1000 millones y dejará que los colegios desactiven su «modo IA»",
+   "entradilla": "Acuerdo con la FTC estadounidense, según Reuters.",
+   "cuerpo": ["<p>Los centros educativos podrán excluirse del modo de búsqueda con IA de Google.</p>"],
+   "enlaces": [
+    {"texto": "Reuters", "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"},
+    {"texto": "Hacker News", "url": "https://news.ycombinator.com/item?id=50921426"}
+   ]
+  },
+  {
+   "id": "b3",
+   "seccion": "breves",
+   "kicker": "IA y medicina",
+   "firma": "RadAIBench · Hacker News",
+   "minutos": "Ayer",
+   "titulo": "Diez años después del «dejad de formar radiólogos», la IA falla en el 81-93 % de los informes completos de TAC",
+   "entradilla": "Los mejores modelos sacan buenas notas en pruebas parciales, pero al redactar el informe entero casi siempre cometen algún error grave.",
+   "cuerpo": ["<p>El mejor, GPT-6.3 Astra, solo entregó 13 de 70 informes sin errores importantes. Un recordatorio de que las puntuaciones de benchmark no son trabajo real.</p>"],
+   "enlaces": [
+    {"texto": "RadAIBench", "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/"},
+    {"texto": "Hacker News", "url": "https://news.ycombinator.com/item?id=50917761"}
+   ]
+  }
+ ],
+ "fuentes": [
+  {"nombre": "Hacker News", "url": "https://news.ycombinator.com/"},
+  {"nombre": "InfoQ", "url": "https://www.infoq.com/"},
+  {"nombre": "Thoughtworks Radar", "url": "https://www.thoughtworks.com/en-es/radar"},
+  {"nombre": "DZone", "url": "https://dzone.com/"},
+  {"nombre": "The Hacker News", "url": "https://thehackernews.com/"},
+  {"nombre": "Martin Fowler", "url": "https://martinfowler.com/"},
+  {"nombre": "Simon Willison", "url": "https://simonwillison.net/"},
+  {"nombre": "The Pragmatic Engineer", "url": "https://newsletter.pragmaticengineer.com/"},
+  {"nombre": "GitHub Changelog", "url": "https://github.blog/changelog/"},
+  {"nombre": "OpenAI", "url": "https://openai.com/news/"},
+  {"nombre": "Anthropic / Claude Code", "url": "https://www.anthropic.com/news"},
+  {"nombre": "YouTube: mreflow, La Inteligencia Artificial, midudev, Y Combinator", "url": "https://www.youtube.com/@midudev"}
+ ],
+ "fuentesFallidas": [
+  "ninguna caída; simplemente sin novedades relevantes en OpenAI, Martin Fowler, Simon Willison (solo Datasette), Thoughtworks (Radar vol. 35 sin cambios) y YouTube (vídeos sobre Skydive, ya cubierto)"
+ ]
+}
