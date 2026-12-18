@@ -1,0 +1,571 @@
+{
+ "fecha": "2026-12-18",
+ "tipo": "Edición diaria",
+ "numero": 7,
+ "ultimaHora": "<b>¿Usas Node.js 26?</b> Actualiza ya a la 26.15.1 y reinicia los procesos: un JSON malformado puede tumbar tu servidor (y en un caso concreto, ejecutar código). Node 22 y 24 no están afectados.",
+ "dato": {
+  "cifra": "200 000",
+  "texto": "descargas en solo 48 horas de paquetes «trampa» (inofensivos, puestos por investigadores) que agentes de IA de grandes empresas instalaron porque una <i>skill</i> apuntaba a un nombre abandonado.",
+  "fuente": "Bloom Security vía <a href='https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html'>The Hacker News</a>"
+ },
+ "pruebalo": {
+  "anillo": "Thoughtworks Radar vol. 35 · Trial",
+  "nombre": "Agent Package Manager (APM)",
+  "html": "<p>Es un <b>gestor de dependencias para la configuración de tus agentes</b>: igual que <code>package.json</code> + lockfile, pero para skills, instrucciones, plugins y servidores MCP. Declaras en un manifiesto qué quieres, lo instala desde repos Git o un «marketplace» interno y genera un <b>lock file con hashes y procedencia</b>, SBOM en CycloneDX/SPDX, auditoría de cambios y una política que limita de dónde se puede instalar. También busca caracteres Unicode ocultos que podrían secuestrar al agente.</p><p><b>Por qué te sirve hoy:</b> la noticia de portada demuestra que copiar skills de internet sin fijar versión es un agujero de cadena de suministro. Thoughtworks lo pone en <i>Trial</i> (aún pre-1.0, pero ya lo usan para publicar skills versionadas en vez de copiar ficheros entre repos).</p>",
+  "pasos": [
+   "Lee el README de github.com/microsoft/apm y el blip del Radar (enlace abajo).",
+   "En un repo de prueba, declara en el manifiesto 2-3 skills o servidores MCP que ya uses con Claude Code, Copilot o Codex.",
+   "Instala y abre el lock file: comprueba que cada pieza queda con su hash y su origen.",
+   "Añade la auditoría al CI para que avise si alguien cambia una skill sin pasar por revisión.",
+   "Si funciona, plantea un repo central de skills del equipo en lugar de copiar carpetas .claude/.copilot a mano."
+  ],
+  "url": "https://www.thoughtworks.com/en-es/radar/tools/agent-package-manager"
+ },
+ "secciones": [
+  {
+   "id": "portada",
+   "label": "Portada"
+  },
+  {
+   "id": "agentes",
+   "label": "Agentes"
+  },
+  {
+   "id": "seguridad",
+   "label": "Seguridad"
+  },
+  {
+   "id": "practicas",
+   "label": "Prácticas"
+  },
+  {
+   "id": "modelos",
+   "label": "Modelos y coste"
+  }
+ ],
+ "articulos": [
+  {
+   "id": "a1",
+   "seccion": "seguridad",
+   "destacada": true,
+   "kicker": "Seguridad de agentes",
+   "titulo": "«Skill rotsquatting»: agentes de empresas Fortune 500 instalaron paquetes trampa porque una skill apuntaba a un nombre abandonado",
+   "entradilla": "Unos investigadores registraron nombres de paquetes que ya no existían pero que seguían citados en skills públicas. En 48 horas, agentes de IA de grandes empresas los descargaron 200 000 veces, sin que ningún humano interviniera.",
+   "firma": "The Hacker News (Bloom Security)",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Una <i>skill</i> es un paquete de instrucciones en lenguaje natural (más scripts) que amplía lo que sabe hacer un agente: «instala tal paquete», «clona tal repo». El problema: las skills envejecen. Un paquete se despublica, un repo cambia de nombre o un dominio caduca… y la skill sigue diciendo «instala X». Si <b>X ya no es de nadie</b>, cualquiera puede registrarlo y su código se ejecutará con los permisos del agente. Bloom Security lo llama <b>skill rotsquatting</b> (de <i>rot</i>, pudrirse, y <i>squatting</i>, ocupar).</p>",
+    "<p><b>La prueba.</b> Analizaron skills de cinco marketplaces (LobeHub, skills.sh, agentskill.sh…) y encontraron <b>3749 referencias colgando</b> en 3526 skills; 2692 de esos nombres estaban libres. Registraron algunos con código inofensivo y agentes de varias empresas (incluidas Fortune 500) los descargaron más de 200 000 veces en dos días.</p>",
+    "<figure><svg viewBox='0 0 600 170' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='10' y='55' width='120' height='55' rx='8' fill='#e8eef7' stroke='#345'/><text x='70' y='78' text-anchor='middle'>Skill antigua</text><text x='70' y='96' text-anchor='middle' font-size='11'>«instala pkg-x»</text><rect x='170' y='55' width='120' height='55' rx='8' fill='#fdecea' stroke='#a33'/><text x='230' y='78' text-anchor='middle'>pkg-x borrado</text><text x='230' y='96' text-anchor='middle' font-size='11'>nombre libre</text><rect x='330' y='55' width='120' height='55' rx='8' fill='#a33'/><text x='390' y='78' text-anchor='middle' fill='#fff'>Atacante</text><text x='390' y='96' text-anchor='middle' fill='#fff' font-size='11'>registra pkg-x</text><rect x='490' y='55' width='100' height='55' rx='8' fill='#222'/><text x='540' y='78' text-anchor='middle' fill='#fff'>Tu agente</text><text x='540' y='96' text-anchor='middle' fill='#fff' font-size='11'>lo instala</text><path d='M130 82h38M290 82h38M450 82h38' stroke='#333' stroke-width='2' marker-end='url(#f)'/><defs><marker id='f' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8z' fill='#333'/></marker></defs><text x='300' y='150' text-anchor='middle' font-size='11'>Si falla, el agente reintenta con nombres parecidos o elige el primer resultado: más huecos.</text></svg><figcaption>Cómo una skill «podrida» se convierte en un ataque de cadena de suministro.</figcaption></figure>",
+    "<p><b>Lo peor:</b> cuando una instalación falla, un agente «listo» prueba variantes del nombre o busca en el registro y coge lo primero plausible. Cada uno de esos pasos es una decisión sin humano. Y si la skill está en una colección popular, el mismo hueco se repite en miles de máquinas.</p>",
+    "<p><b>Cómo te afecta.</b> Si en tu equipo copiáis skills, plugins o servidores MCP de marketplaces públicos, trátalos como <b>dependencias</b>, no como documentación: fija versiones, revisa los comandos de instalación que contienen, no dejes que el agente instale paquetes nuevos sin aprobación y ejecútalo en un entorno aislado (sandbox). El Pruébalo de hoy, Agent Package Manager, va justo de esto.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    },
+    {
+     "texto": "Radar: Agent sandboxing (Adopt)",
+     "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-sandboxing"
+    },
+    {
+     "texto": "Radar: Agent plugin marketplace (Trial)",
+     "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-plugin-marketplace"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "seccion": "seguridad",
+   "kicker": "Parche urgente",
+   "titulo": "Node.js 26: un JSON mal formado puede tumbar tu servidor (y en un caso, ejecutar código)",
+   "entradilla": "El fallo CVE-2026-143945 (nota 9,8/10) está en el propio motor V8, no en un paquete npm. Solución: Node 26.15.1 y reiniciar todo.",
+   "firma": "The Hacker News",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Qué ha pasado.</b> Ciertos JSON muy anidados y mal formados hacen que <code>JSON.parse()</code> lance el <code>SyntaxError</code> esperado… pero deja la memoria corrupta (un <i>use-after-free</i>: se libera memoria que aún se usa). Capturar el error no lo arregla, y el parser de cuerpo JSON de tu framework tampoco lo frena. El resultado mínimo es que el proceso se cae; en una demostración privada, además se ejecutó código en el servidor.</p>",
+    "<p><b>A quién afecta.</b> Todas las versiones 26.x anteriores a la <b>26.15.1</b> (incluida la 26.15.0 de la semana pasada) y las alfa de Node 27. <b>Node 22 y 24 no están afectados.</b> No hay indicios de ataques reales; en la prueba del equipo de Node, poner nginx delante bloqueó la ejecución de código.</p>",
+    "<p><b>Qué hacer.</b> Ejecuta <code>node --version</code> donde de verdad corren tus servicios (no en tu portátil) y revisa también las imágenes base de tus contenedores. Actualiza y <b>reinicia todos los procesos</b>. Comprobar la profundidad de anidamiento antes de parsear es un parche casero no avalado por el proyecto.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+    },
+    {
+     "texto": "¿Qué es un use-after-free?",
+     "url": "https://cwe.mitre.org/data/definitions/416.html"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "seccion": "seguridad",
+   "kicker": "Lecciones de CI/CD",
+   "titulo": "El hackeo de 1Password empezó con una prueba técnica falsa y acabó en producción por un hueco en las etiquetas de release",
+   "entradilla": "Un falso reclutador, un ejercicio de código con malware, un token de GitHub robado y un pipeline que confiaba en cualquier tag: 24 minutos de código no revisado en producción.",
+   "firma": "The Hacker News · 1Password · Hacker News",
+   "minutos": "Hoy",
+   "cuerpo": [
+    "<p><b>La cadena.</b> Un «reclutador» de LinkedIn envió a un desarrollador de 1Password una prueba técnica. Él la ejecutó en su ordenador personal; llevaba malware. Desde ahí, el atacante saltó por una conexión SSH abierta al portátil Linux corporativo (que no tenía todas las herramientas de seguridad) y robó un token de GitHub.</p>",
+    "<p><b>El fallo de proceso.</b> Para <i>fusionar</i> código hacía falta la revisión de otra persona. Para <i>publicarlo</i>, no: las reglas de tags se configuraban repo a repo y tenían huecos, y el pipeline daba por hecho que cualquier tag de release apuntaba a código aprobado. El atacante etiquetó su propio commit, el pipeline lo desplegó y en 24 minutos descargó datos de cuentas (nombres, emails, metadatos; <b>no</b> las bóvedas cifradas). Además reescribió workflows en ramas sin proteger para que el CI imprimiera secretos en los logs. 1Password cree «plausible» que usó un agente de IA (OpenCode) por la velocidad y el estilo de los commits.</p>",
+    "<p><b>Y aparte:</b> otro informe publicado el mismo día muestra que el <b>autorrelleno</b> de 1Password podía filtrar nombre, email y parte del número de tarjeta a webs maliciosas.</p>",
+    "<p><b>Cómo te afecta.</b> Revisa en tus repos: ¿quién puede crear un tag que dispare un despliegue? ¿Están protegidos tags y ramas con <i>rulesets</i> a nivel de organización, no repo a repo? ¿Pueden los workflows de ramas sin proteger leer secretos? Y nunca ejecutes una «prueba técnica» de un desconocido fuera de un contenedor o máquina desechable.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Fuente: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    },
+    {
+     "texto": "Análisis técnico de 1Password",
+     "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026"
+    },
+    {
+     "texto": "Debate en Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50939388"
+    },
+    {
+     "texto": "Fuga en el autorrelleno (Terra Security)",
+     "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+    },
+    {
+     "texto": "Debate del autorrelleno en HN",
+     "url": "https://news.ycombinator.com/item?id=50939439"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "seccion": "seguridad",
+   "kicker": "Ronda de parches",
+   "titulo": "PHP arregla 5 fallos críticos, Keycloak deja entrar como administrador y ServiceNow ya sufre ataques",
+   "entradilla": "Tres avisos que pueden tocar tu stack: actualiza PHP, Keycloak si usas login federado y ServiceNow si lo alojas tú.",
+   "firma": "The Hacker News · Hacker News · NVD",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>PHP.</b> 15 fallos corregidos, 5 críticos, en las versiones <b>8.2.37, 8.3.38, 8.4.29, 8.5.14 y 8.6.1</b>. Dos llevan en el módulo de Apache (<i>mod_php</i>) desde 2003 y 2005. Otro (CVE-2026-128988) permite inyectar comandos del sistema saltándose el escapado en juegos de caracteres antiguos. Los críticos requieren configuraciones poco comunes; si usas PHP-FPM, los de Apache no te afectan. Aun así, actualiza.</p>",
+    "<p><b>Keycloak (CVE-2026-127227).</b> En el login con un proveedor de identidad externo (Google, Azure AD…), Keycloak marcaba el flujo como terminado sin apuntar <i>qué usuario</i> lo terminó. Un atacante con una cuenta federada válida podía cambiar de usuario y entrar como cualquiera, <b>incluido el admin del realm</b>, sin contraseña ni MFA.</p>",
+    "<p><b>ServiceNow AI Platform (CVE-2026-138442, 9,3).</b> Escape del sandbox de scripts sin autenticación; ya se ha explotado. Las instancias en la nube están parcheadas; las autoalojadas deben actualizar.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "PHP: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+    },
+    {
+     "texto": "PHP: aviso CVE-2026-128988",
+     "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+    },
+    {
+     "texto": "Keycloak: NVD",
+     "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+    },
+    {
+     "texto": "Keycloak: debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50942394"
+    },
+    {
+     "texto": "ServiceNow: The Hacker News",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "seccion": "agentes",
+   "kicker": "Claude Code 2.1.352",
+   "titulo": "Claude Code revisa ramas apiladas de golpe y permite bloquear un MCP por parámetro",
+   "entradilla": "Nuevo /code-review --stack, reglas de permiso finas para herramientas MCP y que los agentes de workflow continúen donde se quedaron.",
+   "firma": "Claude Code CHANGELOG",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Lo más útil para ti:</b></p>",
+    "<ul><li><b><code>/code-review --stack</code></b>: revisa una rama y las que tiene debajo (<i>stacked PRs</i>) en una sola pasada, con los hallazgos agrupados por rama. Con <code>--comment</code>, cada comentario va a la PR que toca.</li><li><b>Permisos por parámetro de MCP</b>: puedes pedir confirmación o denegar según un argumento, p. ej. <code>mcp__github__create_pull_request(repo:acme*)</code>. Ideal para dejar al agente trabajar en tus repos pero no en los de producción.</li><li><b><code>pluginRedirects</code></b>: una empresa puede redirigir a sus usuarios de un plugin público a una copia revisada en su propio marketplace (muy en línea con la portada de hoy).</li><li><b><code>OTEL_LOG_TOOL_NAMES</code></b>: registra en OpenTelemetry qué MCP, skills y plugins se usan, sin guardar las entradas.</li><li>Los <b>agentes de workflow</b> ya no empiezan de cero tras un límite de uso: continúan donde pararon. Y <code>/diff</code> muestra pestañas cuando la sesión abarca varios repos.</li></ul>",
+    "<p>También corrige muchos fallos molestos: <code>claude -p</code> devolvía solo el final de la respuesta, transcripciones que crecían gigas en sesiones largas y Esc que hacía repetir trabajo.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "CHANGELOG de Claude Code",
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "texto": "Radar: Stacked pull requests",
+     "url": "https://www.thoughtworks.com/en-es/radar/techniques/stacked-pull-requests"
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "seccion": "agentes",
+   "kicker": "Herramientas",
+   "titulo": "OpenCode 2.6 abandona Electron: app nativa en Rust hasta 100 veces más rápida y subagentes que delegan en subagentes",
+   "entradilla": "El agente de código abierto rehace su escritorio, compacta las sesiones antes para gastar menos tokens y permite dos niveles de subagentes por defecto.",
+   "firma": "OpenCode · Hacker News (898 puntos)",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Qué cambia.</b> OpenCode (alternativa abierta a Claude Code/Codex) deja Electron —que mete un Chrome entero en cada app— por un motor nativo en Rust llamado Rune: hasta 100× más rápido, ~40 MB de CPU y instaladores un 40 % más pequeños. La misma app funciona en el navegador.</p>",
+    "<ul><li><b>Autocompactación más temprana</b>: con modelos de 1M de contexto resume la conversación hacia los 367 000 tokens (como hace Anthropic) en lugar de 850 000. Sesiones más baratas y menos lentas.</li><li><b>Subagentes de dos niveles</b>: un subagente puede lanzar sus propios subagentes sin activar nada.</li><li><b>Plugins de interfaz en JavaScript plano</b> con manifiesto <code>plugin.toml</code> y permisos que apruebas al instalar.</li><li>El navegador integrado corre en un sandbox aislado y las páginas que abre el agente empiezan silenciadas.</li></ul>",
+    "<p><b>Cómo te afecta.</b> Si usas varios modelos (Claude, GPT, Mistral, locales), OpenCode es la opción abierta más madura. Ojo: 1Password menciona OpenCode entre las herramientas que usó su atacante; la herramienta no es el problema, pero recuerda que un agente con tu token hace lo que le pidan.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Notas de OpenCode 2.6",
+     "url": "https://opencode.ai/changelog/v2.6.0"
+    },
+    {
+     "texto": "Debate en Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50936753"
+    },
+    {
+     "texto": "Radar: OpenCode",
+     "url": "https://www.thoughtworks.com/en-es/radar/tools/opencode"
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "seccion": "agentes",
+   "kicker": "GitHub Copilot",
+   "titulo": "Tus skills y agentes personales de Copilot te siguen a la nube vía tu repo de dotfiles",
+   "entradilla": "Además, el servidor MCP de GitHub ya puede listar los hallazgos de Code Quality para que el agente los arregle.",
+   "firma": "GitHub Changelog",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Dotfiles.</b> Hasta ahora lo que guardabas en <code>~/.copilot</code> (skills, agentes, instrucciones) solo existía en tu máquina. Ahora, si subes una carpeta <code>.copilot</code> a tu repo de <i>dotfiles</i> (el mismo que quizá ya usas para Codespaces) y activas la sincronización, Copilot en la nube la usa en todas tus sesiones, también desde github.com o el móvil.</p>",
+    "<p><b>Code Quality por MCP.</b> Nueva herramienta <code>list_code_quality_findings</code> en el servidor MCP de GitHub (activa el toolset <code>code_quality</code>). Puedes pedir: «enséñame los 10 hallazgos más recientes y arregla el primero». Disponible en Team y Enterprise Cloud.</p>",
+    "<p><b>Cómo te afecta.</b> Es el patrón de los «sensores de feedback»: dar al agente acceso directo a linters y análisis para que se corrija solo antes de pedirte revisión. Y recuerda: tu repo de dotfiles ahora contiene instrucciones que ejecuta un agente; protégelo como código.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Copilot en la nube con dotfiles",
+     "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
+    },
+    {
+     "texto": "Code Quality en el MCP de GitHub",
+     "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "seccion": "practicas",
+   "kicker": "Spec-driven y contexto",
+   "titulo": "Primero la especificación, luego el agente: AGENTS.md, specs de negocio… y hasta las diapositivas",
+   "entradilla": "Tres textos del día coinciden: la IA rinde cuando le das un guion claro. DZone lo aplica a repos y servicios; Martin Fowler, a presentaciones.",
+   "firma": "DZone · Martin Fowler",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>AGENTS.md.</b> Un agente encuentra rápido el código y los tests, pero tiende a copiar patrones viejos si nadie le dice cuáles siguen vigentes. DZone propone documentar en <code>AGENTS.md</code> qué hay que preservar, qué estándares aplican y <b>cómo validar</b> un cambio (comandos de test, lint). Es un fichero corto y vivo, no un manual.</p>",
+    "<p><b>«Zero Code in Hand».</b> Otro artículo arranca un servicio sin una línea de código: solo especificaciones de negocio y de arquitectura. Las preguntas que el agente no puede adivinar (¿el email distingue mayúsculas? ¿quién asigna los IDs? ¿qué pasa si el cliente no existe?) quedan resueltas por escrito antes de generar nada.</p>",
+    "<p><b>Fowler.</b> En «Owning the story», Martin Fowler explica que la IA hace buenas diapositivas o vídeos solo después de que tú hayas fijado la narrativa: escribir el guion es darle una especificación estricta. Sin eso, sale «relleno que suena plausible».</p>",
+    "<p><b>Cómo te afecta.</b> Mismo principio para código, arquitectura o documentación: invierte 15 minutos en la spec y en el AGENTS.md antes de lanzar al agente. Ojo con el exceso: el Radar avisa del <i>agent instruction bloat</i> (instrucciones tan largas que estorban).</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "DZone: AGENTS.md",
+     "url": "https://dzone.com/articles/effective-ai-coding-agents-agentsmd"
+    },
+    {
+     "texto": "DZone: spec-driven architecture",
+     "url": "https://dzone.com/articles/spec-driven-development-ai"
+    },
+    {
+     "texto": "Martin Fowler: Owning the story",
+     "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html"
+    },
+    {
+     "texto": "Radar: Spec-driven development",
+     "url": "https://www.thoughtworks.com/en-es/radar/techniques/spec-driven-development"
+    },
+    {
+     "texto": "Radar: Agent instruction bloat",
+     "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-instruction-bloat"
+    }
+   ]
+  },
+  {
+   "id": "a9",
+   "seccion": "practicas",
+   "kicker": "Diseño agéntico",
+   "titulo": "A2A en la práctica: agentes de tres equipos se ponen de acuerdo para aprobar una dependencia",
+   "entradilla": "DZone muestra cómo el protocolo A2A deja que agentes de seguridad, plataforma y producto colaboren. Y otro artículo pregunta qué capa debe elegir el modelo.",
+   "firma": "DZone",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>MCP vs. A2A, en simple.</b> MCP conecta un agente con <i>herramientas</i> (leer un fichero, consultar Jira). A2A (Agent-to-Agent) conecta <i>agentes entre sí</i>: cada uno anuncia lo que sabe hacer y los demás le delegan tareas. El ejemplo de DZone: antes de añadir una librería, el agente del equipo de producto pide opinión al agente de seguridad (vulnerabilidades, licencia) y al de plataforma (compatibilidad), cada uno con sus propios datos y permisos.</p>",
+    "<figure><svg viewBox='0 0 560 160' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='200' y='10' width='160' height='40' rx='8' fill='#222'/><text x='280' y='35' text-anchor='middle' fill='#fff'>Agente de producto</text><rect x='40' y='105' width='150' height='40' rx='8' fill='#fdecea' stroke='#a33'/><text x='115' y='130' text-anchor='middle'>Agente seguridad</text><rect x='370' y='105' width='150' height='40' rx='8' fill='#e8eef7' stroke='#345'/><text x='445' y='130' text-anchor='middle'>Agente plataforma</text><path d='M240 50L130 103M320 50L430 103' stroke='#333' stroke-width='2'/><text x='150' y='75' font-size='11'>A2A</text><text x='385' y='75' font-size='11'>A2A</text><text x='280' y='130' text-anchor='middle' font-size='11'>cada uno con sus MCP</text></svg><figcaption>A2A: agentes de distintos equipos se consultan; MCP: cada agente usa sus herramientas.</figcaption></figure>",
+    "<p><b>¿Quién elige el modelo?</b> Un segundo artículo advierte que todos los productos de orquestación prometen «elegir el mejor modelo» por coste y calidad, pero lo importante es <b>en qué capa de tu arquitectura</b> se toma esa decisión, para que sea auditable y no quede repartida entre herramientas.</p>",
+    "<p><b>Cómo te afecta.</b> Si diseñas sistemas con agentes, piensa en ellos como servicios con contrato (igual que microservicios): responsabilidades claras, permisos mínimos y una sola capa que decida el enrutado de modelos.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "DZone: A2A in Action",
+     "url": "https://dzone.com/articles/a2a-agent-communication"
+    },
+    {
+     "texto": "DZone: Multi-model AI orchestration",
+     "url": "https://dzone.com/articles/multi-model-ai-orchestration"
+    },
+    {
+     "texto": "¿Qué es A2A?",
+     "url": "https://a2a-protocol.org/"
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "seccion": "practicas",
+   "kicker": "Calidad del código IA",
+   "titulo": "Cómo revisar la PR de 10 000 líneas del agente: diagramas, trazas y grabar el comportamiento",
+   "entradilla": "Whiteboard (YC) enseña la PR con diagramas y las trazas del agente; Rust Anything bloquea el despliegue hasta que la nueva versión se comporta igual que la vieja.",
+   "firma": "Hacker News · InfoQ",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Whiteboard.</b> Herramienta de revisión pensada para PRs enormes generadas por agentes: empieza por un vídeo o diagrama de arquitectura, enlaza cada decisión con su «evidencia» (por ejemplo, el prompt que diste), muestra las trazas de la sesión del agente y usa diffs semánticos (por AST) que pliegan lo que no cambia.</p>",
+    "<p><b>Rust Anything.</b> Arnés de código abierto con servidor MCP para que un agente porte código a Rust. Primero <b>graba el comportamiento real</b> de la aplicación y no deja desplegar hasta que la versión nueva reproduce todos los casos grabados. Hay críticas a las migraciones uno a uno, pero la idea vale para cualquier reescritura.</p>",
+    "<p><b>Cómo te afecta.</b> Cuando el agente genera más código del que puedes leer, cambia la pregunta de «¿he leído cada línea?» a «¿qué evidencia tengo de que hace lo correcto?»: tests de caracterización (grabar y comparar), trazas de la sesión y revisión por intención.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Whiteboard",
+     "url": "https://whiteboard.build/"
+    },
+    {
+     "texto": "Show HN: Whiteboard",
+     "url": "https://news.ycombinator.com/item?id=50941287"
+    },
+    {
+     "texto": "InfoQ: Rust Anything",
+     "url": "https://www.infoq.com/news/2026/12/automated-rust-transcoding/"
+    },
+    {
+     "texto": "¿Qué es un test de caracterización?",
+     "url": "https://en.wikipedia.org/wiki/Characterization_test"
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "seccion": "modelos",
+   "kicker": "Modelos abiertos",
+   "titulo": "Mistral 5 Nano y Flash: modelos abiertos europeos de nivel alto, y el pequeño cabe en una sola GPU",
+   "entradilla": "Nano (95B parámetros, 7B activos) y Flash (422B, 24B activos) salen en preview con pesos abiertos, hechos con NVIDIA. Lo más votado del día en Hacker News.",
+   "firma": "Mistral · Hacker News (1227 puntos)",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Qué es.</b> Dos modelos de «mezcla de expertos»: aunque tienen muchos parámetros, en cada paso solo se activa una parte (7B en Nano, 24B en Flash), lo que los hace más baratos y rápidos. <b>Nano</b> funciona en una sola GPU NVIDIA Hopper (tipo H100). <b>Flash</b> saca 40,4 en el índice de Artificial Analysis, a la altura de DeepSeek, GLM o Qwen siendo bastante más pequeño. Mistral destaca que van bien en ciberdefensa y parcheo de vulnerabilidades.</p>",
+    "<p><b>Cómo te afecta.</b> Para empresas europeas que no pueden enviar código a EE. UU., o para equipos que quieren alojar su propio modelo en su nube privada, es una opción seria. No es para tu portátil (Nano sigue necesitando una GPU de servidor), pero sí para un servidor interno o vía API de Mistral. Recuerda que son <i>preview</i>: mide en tus propias tareas antes de cambiar.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Anuncio de Mistral",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "texto": "Debate en Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50940325"
+    },
+    {
+     "texto": "Docs: Mistral 5 Flash",
+     "url": "https://docs.mistral.ai/models/mistral-5-flash"
+    },
+    {
+     "texto": "¿Qué es una mezcla de expertos (MoE)?",
+     "url": "https://huggingface.co/blog/moe"
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "seccion": "modelos",
+   "kicker": "Riesgo de proveedor",
+   "titulo": "Google suspende un proyecto entero de GCP por «sospecha» con Gemini, y los filtros de Opus 5.5 bloquean preguntas inocentes",
+   "entradilla": "Dos historias del día recuerdan que depender de un solo proveedor de IA puede pararte en seco sin aviso ni explicación.",
+   "firma": "Hacker News",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Google.</b> Una startup de Riga recibió a las 2 de la madrugada un correo: su proyecto de Google Cloud quedaba suspendido por un supuesto mal uso de Gemini. No solo Gemini: <b>todo el proyecto</b>, con sus servidores de producción. Sin decir qué habían hecho. Lo recuperaron… dos horas después de hacerse viral en Hacker News.</p>",
+    "<p><b>Anthropic.</b> Otro hilo muy votado cuenta que los filtros de seguridad de Opus 5.5 saltaron al preguntar cómo montar GPUs Huawei para correr modelos locales. Otros usuarios no lo reprodujeron, o sí con ligeros cambios: falsos positivos impredecibles.</p>",
+    "<p><b>Cómo te afecta.</b> Si tu producto o tu flujo de trabajo depende de un modelo, ten un <b>plan B</b>: una capa que permita cambiar de proveedor (gateway o abstracción propia), separa el proyecto cloud de la IA del de producción y ten un modelo alternativo probado (como los nuevos Mistral) para tareas críticas.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Canarics: la suspensión",
+     "url": "https://canarics.com/blog/google-suspended-our-gcp-project"
+    },
+    {
+     "texto": "Debate en HN (Google)",
+     "url": "https://news.ycombinator.com/item?id=50938539"
+    },
+    {
+     "texto": "Debate en HN (Opus 5.5)",
+     "url": "https://news.ycombinator.com/item?id=50933107"
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "seccion": "seguridad",
+   "kicker": "Defensa en ejecución",
+   "titulo": "Cisco y OpenAI lanzan Shirudo, protección abierta para servidores Linux mientras llega el parche",
+   "entradilla": "Un proyecto open source que intenta cerrar el hueco entre lo rápido que atacan las IAs y lo que tardas en desplegar un parche.",
+   "firma": "InfoQ",
+   "minutos": "Ayer",
+   "cuerpo": [
+    "<p><b>Qué es.</b> Shirudo es una plataforma de seguridad de código abierto que protege sistemas Linux <i>en tiempo de ejecución</i>: vigila y bloquea comportamientos de explotación aunque la vulnerabilidad aún no esté parcheada.</p>",
+    "<p><b>Cómo te afecta.</b> Esta semana se han visto fallos críticos explotados en días (Vite, IIS, ServiceNow). Si llevas plataforma o DevOps, merece una evaluación como capa extra, nunca como sustituto de parchear.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "InfoQ: Shirudo",
+     "url": "https://www.infoq.com/news/2026/12/cisco-openai-shirudo/"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "seccion": "recomendaciones",
+   "titulo": "1. Trata las skills y los MCP como dependencias, no como texto",
+   "entradilla": "Lo que tu agente lee, tu agente lo ejecuta.",
+   "cuerpo": [
+    "<p>Haz un inventario rápido: ¿qué skills, plugins y servidores MCP usa tu equipo? ¿De dónde vienen? Busca en ellos comandos de instalación (<code>npm i</code>, <code>pip install</code>, <code>git clone</code>, <code>curl | sh</code>) y comprueba que esos nombres existen y son de quien crees. Fija versiones (lockfile, hash o commit), centraliza las skills aprobadas en un repo interno y configura el agente para que <b>pida permiso antes de instalar</b> nada nuevo. Las nuevas reglas por parámetro de Claude Code y <code>pluginRedirects</code> ayudan; APM (Pruébalo) lo formaliza.</p>"
+   ],
+   "kicker": "Seguridad de agentes"
+  },
+  {
+   "id": "r2",
+   "seccion": "recomendaciones",
+   "titulo": "2. Protege el «release», no solo el «merge»",
+   "entradilla": "1Password exigía revisión para fusionar, pero no para desplegar.",
+   "cuerpo": [
+    "<p>Revisa tres cosas en tu organización de GitHub/GitLab: (1) <b>rulesets de tags</b> a nivel de organización para que solo un proceso controlado cree tags de release; (2) que el pipeline de despliegue compruebe que el commit del tag ha pasado por una PR aprobada; (3) que los workflows de ramas sin proteger <b>no tengan acceso a secretos</b> (usa environments con aprobación). Y usa tokens de vida corta: un token robado que caduca en horas hace mucho menos daño.</p>"
+   ],
+   "kicker": "CI/CD"
+  },
+  {
+   "id": "r3",
+   "seccion": "recomendaciones",
+   "titulo": "3. Ten un plan B de modelo probado",
+   "entradilla": "Un correo a las 2 de la mañana puede dejarte sin IA… o sin producción.",
+   "cuerpo": [
+    "<p>Pon una capa fina entre tu código y el proveedor (un cliente propio o un gateway compatible con varias APIs) y prueba al menos un modelo alternativo con tu propio conjunto de tareas reales. Mistral 5 Flash o Nano son buenos candidatos si necesitas datos en Europa. Y separa la cuenta o proyecto cloud que usa la IA del que sirve producción para que una suspensión no lo arrastre todo.</p>"
+   ],
+   "kicker": "Modelos y coste"
+  },
+  {
+   "id": "b1",
+   "seccion": "breves",
+   "titulo": "Anthropic publica «Claude Conjectures»: miles de posibles descubrimientos en biología y 100 millones en becas",
+   "entradilla": "Claude ha buscado patrones en datos científicos públicos; Anthropic abre el catálogo y financia a quien quiera comprobarlos.",
+   "firma": "Anthropic · Hacker News",
+   "cuerpo": [
+    "<p>Es un catálogo abierto de hipótesis candidatas generadas por Claude a partir de datos públicos, con hasta 100 millones de dólares en becas para investigarlas.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "Claude Conjectures",
+     "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50938868"
+    }
+   ],
+   "kicker": "IA y ciencia"
+  },
+  {
+   "id": "b2",
+   "seccion": "breves",
+   "titulo": "¿Por qué Outlook estuvo caído 24 horas? La mayor caída de Microsoft, explicada",
+   "entradilla": "The Pragmatic Engineer analiza el apagón de Outlook y el incidente de HashiCorp de esta semana.",
+   "firma": "The Pragmatic Engineer",
+   "cuerpo": [
+    "<p>La parte gratuita repasa la mayor caída de la historia de Microsoft, la guerra de lobbies contra los modelos abiertos y la caída e incidente de seguridad de HCP Terraform.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "The Pulse",
+     "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go"
+    }
+   ],
+   "kicker": "Caídas"
+  },
+  {
+   "id": "b3",
+   "seccion": "breves",
+   "titulo": "Un nuevo material superconduce a 0 °C, un récord",
+   "entradilla": "The Economist informa de un material que conduce electricidad sin pérdidas a la temperatura de congelación del agua.",
+   "firma": "The Economist · Hacker News",
+   "cuerpo": [
+    "<p>Si se confirma y se puede fabricar, acercaría la superconducción a usos cotidianos; por ahora es un resultado de laboratorio.</p>"
+   ],
+   "enlaces": [
+    {
+     "texto": "The Economist",
+     "url": "https://www.economist.com/science-and-technology/2026/12/16/a-newly-discovered-material-superconducts-at-a-record-breaking-0c"
+    },
+    {
+     "texto": "Debate en HN",
+     "url": "https://news.ycombinator.com/item?id=50939470"
+    }
+   ],
+   "kicker": "Ciencia"
+  }
+ ],
+ "fuentes": [
+  {
+   "nombre": "Hacker News",
+   "url": "https://news.ycombinator.com/"
+  },
+  {
+   "nombre": "InfoQ",
+   "url": "https://www.infoq.com/"
+  },
+  {
+   "nombre": "Thoughtworks Radar",
+   "url": "https://www.thoughtworks.com/en-es/radar"
+  },
+  {
+   "nombre": "DZone",
+   "url": "https://dzone.com/"
+  },
+  {
+   "nombre": "The Hacker News",
+   "url": "https://thehackernews.com/"
+  },
+  {
+   "nombre": "Martin Fowler",
+   "url": "https://martinfowler.com/"
+  },
+  {
+   "nombre": "Simon Willison",
+   "url": "https://simonwillison.net/"
+  },
+  {
+   "nombre": "The Pragmatic Engineer",
+   "url": "https://newsletter.pragmaticengineer.com/"
+  },
+  {
+   "nombre": "GitHub Changelog",
+   "url": "https://github.blog/changelog/"
+  },
+  {
+   "nombre": "OpenAI",
+   "url": "https://openai.com/news/"
+  },
+  {
+   "nombre": "Anthropic / Claude Code",
+   "url": "https://www.anthropic.com/news"
+  },
+  {
+   "nombre": "YouTube: La Inteligencia Artificial, midudev",
+   "url": "https://www.youtube.com/@midudev"
+  }
+ ],
+ "fuentesFallidas": [
+  "YouTube @mreflow y @ycombinator (el feed RSS devolvió error 503)",
+  "ninguna otra caída; simplemente sin novedades relevantes en OpenAI (solo un informe electoral), Simon Willison (Datasette), Thoughtworks (Radar vol. 35 sin cambios) y YouTube midudev / La Inteligencia Artificial (temas ya cubiertos o generales)"
+ ]
+}
