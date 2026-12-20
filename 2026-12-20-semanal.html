@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@500;600;700&display=swap&subset=latin,latin-ext"]</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Compilado — Especial semanal 2026-12-20</title>
+<meta name="description" content="Periódico diario de desarrollo de software, agentes e IA explicado en lenguaje sencillo.">
+<script>/* Tema antes del primer pintado: preferencia guardada o la del sistema */
+(function(){var m=null;try{m=localStorage.getItem('compilado:edicion');}catch(e){}
+if(m!=='noche'&&m!=='dia'){m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'noche':'dia';}
+document.documentElement.dataset.edicion=m;document.documentElement.style.colorScheme=m==='noche'?'dark':'light';
+if('scrollRestoration' in history)history.scrollRestoration='manual';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@500;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+<style>
+/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  /* media keeps its intrinsic ratio by default; never a distorted or cropped
+     cover by accident. height:auto lets the ratio win over an <img height="…">
+     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
+     AND add .od-media-cover together (per the core rule, only where a crop is
+     deliberate — tile thumbs, decorative fills — never on full-frame content). */
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
+  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+
+/* ======================= Vista de artículo a pantalla completa ======================= */
+.vista-articulo { position: fixed; inset: 0; z-index: 50; background: var(--paper); color: var(--ink);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.vista-articulo[hidden] { display: none !important; }
+html.leyendo, html.leyendo body { overflow: hidden; }
+.vista-articulo__barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4); padding-top: max(var(--sp-2), env(safe-area-inset-top));
+  background: var(--paper); border-bottom: 1px solid var(--rule); }
+.volver-btn { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-4);
+  border: 1px solid var(--ink); background: var(--paper-2); color: var(--ink); cursor: pointer;
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600; }
+.volver-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.vista-articulo__marca { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin-left: auto; padding-right: 56px; }
+.vista-articulo .sheet__body { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-4) var(--sp-8); max-height: none; overflow: visible; }
+.vista-articulo .sheet__kicker, .vista-articulo .sheet__title { padding-right: 0; }
+.vista-articulo .sheet__title { font-size: clamp(30px, 5vw, 48px); }
+/* Botón de tema siempre visible */
+.tema-btn { position: fixed; z-index: 60; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top));
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 20px; line-height: 1; }
+.tema-btn:focus-visible, .volver-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Diagramas SVG con colores fijos: en noche se presentan sobre una lámina clara */
+html[data-edicion="noche"] .sheet__text svg, html[data-edicion="noche"] .lead__body svg, html[data-edicion="noche"] .rich svg {
+  background: #f4f2ec; border-radius: 6px; padding: 8px; }
+html[data-edicion="noche"] img { filter: brightness(.92); }
+</style>
+<style data-od-inline-asset="styles.css">/* =========================================================
+   EL CIRCUITO — diario de tecnología
+   Dirección visual: papel neutro frío, tinta casi negra,
+   un único acento rojo de imprenta. Serif editorial para
+   titulares, grotesca condensada para antetítulos y datos.
+   ========================================================= */
+
+:root {
+  /* tinta y papel — edición de día */
+  --paper:      #f1f2f3;
+  --paper-2:    #ffffff;
+  --paper-sunk: #e7e9ea;
+  --ink:        #15181c;
+  --ink-2:      #3c4248;
+  --ink-3:      #5c646b;
+  --rule:       #c9ccce;
+  --rule-soft:  #dcdfe1;
+  --accent:     #a81016;
+  --accent-ink: #ffffff;
+  --focus:      #0b57d0;
+
+  /* tipografía */
+  --font-display: "Fraunces", "Iowan Old Style", "Hoefler Text", Georgia, "Times New Roman", serif;
+  --font-text:    "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-meta:    "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  /* ritmo: múltiplos de 4 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  --shell: 1280px;
+  --t-fast: 180ms;
+  --t-base: 240ms;
+  --ease-out: cubic-bezier(.2, .7, .3, 1);
+}
+
+html[data-edicion="noche"] {
+  --paper:      #14161a;
+  --paper-2:    #1b1e23;
+  --paper-sunk: #1f232a;
+  --ink:        #e8eaec;
+  --ink-2:      #c2c7cc;
+  --ink-3:      #99a0a7;
+  --rule:       #333942;
+  --rule-soft:  #262b32;
+  --accent:     #ef5f58;
+  --accent-ink: #14161a;
+  --focus:      #8ab4f8;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; }
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--sp-5);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: var(--sp-4); top: -64px;
+  z-index: 50;
+  background: var(--ink); color: var(--paper);
+  padding: var(--sp-3) var(--sp-4);
+  font-family: var(--font-meta); font-weight: 600;
+  text-decoration: none;
+  transition: top var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { top: var(--sp-4); }
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ======================= Franja de servicio ======================= */
+
+.utility {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--font-meta);
+}
+.utility__inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+}
+.utility__date {
+  font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+}
+.utility__sep { color: var(--rule); }
+.utility__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+.searchbox { display: flex; align-items: center; gap: var(--sp-2); }
+.searchbox__label {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.searchbox__control {
+  display: flex; align-items: center; gap: var(--sp-2);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding-inline: var(--sp-2);
+  min-height: 36px;
+}
+.searchbox__control:focus-within { border-color: var(--ink); }
+.searchbox__icon { --od-icon-size: 16px; color: var(--ink-3); }
+.searchbox__control input {
+  border: 0; background: none; color: var(--ink);
+  font-family: var(--font-meta); font-size: 15px;
+  inline-size: 190px; min-width: 0; padding-block: var(--sp-2);
+}
+.searchbox__control input:focus { outline: none; }
+.searchbox__control input::placeholder { color: var(--ink-3); opacity: 1; }
+.searchbox__clear {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; padding: 0;
+  border: 0; background: none; color: var(--ink-3); cursor: pointer;
+}
+.searchbox__clear:hover { color: var(--accent); }
+.searchbox__clear .od-icon { --od-icon-size: 15px; }
+
+.utility__btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-height: 36px; padding-inline: var(--sp-3);
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.utility__btn:hover { color: var(--accent); border-color: currentColor; }
+.utility__btn .od-icon { --od-icon-size: 15px; }
+.utility__btn[aria-pressed="true"] {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.utility__count {
+  display: inline-grid; place-items: center;
+  min-width: 20px; height: 20px; padding-inline: 5px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* ======================= Cabecera ======================= */
+
+.masthead { border-bottom: 3px solid var(--ink); }
+.masthead__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5) var(--sp-4);
+}
+.masthead__flank {
+  font-family: var(--font-meta);
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: grid; gap: 2px;
+}
+.masthead__flank--right { text-align: right; }
+.masthead__center { text-align: center; }
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 8.5vw, 96px);
+  line-height: .92;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tagline {
+  margin-top: var(--sp-2);
+  font-family: var(--font-meta);
+  font-size: clamp(11px, 1.6vw, 14px);
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ======================= Secciones ======================= */
+
+.sections {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.sections__list {
+  display: flex; gap: var(--sp-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sections__list::-webkit-scrollbar { display: none; }
+.sections__btn {
+  position: relative;
+  border: 0; background: none; cursor: pointer;
+  padding: var(--sp-3) var(--sp-3) calc(var(--sp-3) - 3px);
+  font-family: var(--font-meta);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.sections__btn:hover { color: var(--accent); }
+.sections__btn[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ======================= Última hora ======================= */
+
+.breaking { border-bottom: 1px solid var(--rule-soft); background: var(--paper-sunk); }
+.breaking__inner {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3);
+  padding-block: var(--sp-3);
+}
+.breaking__label {
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-meta); font-size: 12px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  padding: 3px var(--sp-2);
+}
+.breaking__text {
+  font-size: 15px; color: var(--ink-2); flex: 1 1 320px; min-width: 0;
+}
+
+/* ======================= Rejilla de portada ======================= */
+
+#contenido { padding-block: var(--sp-6) var(--sp-8); }
+
+.results-line {
+  font-family: var(--font-meta);
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: var(--sp-7);
+}
+.front__main { border-right: 1px solid var(--rule-soft); padding-right: var(--sp-7); }
+.rule-strong { border-top: 3px double var(--rule); margin-block: var(--sp-6); }
+
+/* --- apertura --- */
+.kicker {
+  font-family: var(--font-meta);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent);
+}
+.lead__kicker { margin-bottom: var(--sp-3); }
+
+.lead__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead__deck {
+  margin-top: var(--sp-4);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.byline {
+  margin-top: var(--sp-4);
+  font-family: var(--font-meta);
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+  align-items: center;
+}
+.byline strong { color: var(--ink); font-weight: 700; }
+.byline__dot { color: var(--rule); }
+
+.lead__figure { margin-top: var(--sp-5); }
+.lead__caption, .fig-caption {
+  margin-top: var(--sp-2);
+  font-family: var(--font-meta);
+  font-size: 13px; line-height: 1.45;
+  color: var(--ink-3);
+}
+.lead__body {
+  margin-top: var(--sp-5);
+  columns: 2; column-gap: var(--sp-6); column-rule: 1px solid var(--rule-soft);
+}
+.lead__body p { margin-bottom: var(--sp-4); }
+.lead__body p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4.1em;
+  line-height: .78;
+  padding-right: .06em;
+  color: var(--accent);
+}
+.lead__actions { margin-top: var(--sp-4); }
+
+/* --- noticias secundarias --- */
+.grid-secondary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.story { display: grid; gap: var(--sp-3); align-content: start; }
+.story + .story { }
+.story__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.14;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.story__deck { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.story__foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-2);
+  border-top: 1px solid var(--rule-soft);
+  padding-top: var(--sp-2);
+}
+.story__meta {
+  font-family: var(--font-meta); font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+}
+
+.open-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font-family: var(--font-meta); font-size: 13px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+}
+.open-link .od-icon { --od-icon-size: 14px; transition: transform var(--t-fast) var(--ease-out); }
+.open-link:hover { color: var(--ink); }
+.open-link:hover .od-icon { transform: translateX(3px); }
+
+.clip-btn {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink-3); cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.clip-btn .od-icon { --od-icon-size: 15px; }
+.clip-btn:hover { color: var(--accent); border-color: currentColor; }
+.clip-btn[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+
+/* ======================= Columna lateral ======================= */
+
+.rail-col { display: grid; gap: var(--sp-6); align-content: start; }
+.module { display: grid; gap: var(--sp-3); }
+.module__title {
+  font-family: var(--font-meta);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: var(--sp-2);
+}
+.module__title--wide { margin-bottom: var(--sp-5); }
+
+.latest { display: grid; }
+.latest__item { border-bottom: 1px solid var(--rule-soft); }
+.latest__btn {
+  display: grid; gap: var(--sp-1);
+  width: 100%; text-align: left;
+  border: 0; background: none; cursor: pointer;
+  padding: var(--sp-3) 0;
+  color: inherit; font-family: inherit;
+}
+.latest__time {
+  font-family: var(--font-meta); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+.latest__title {
+  font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink);
+  transition: color var(--t-fast) var(--ease-out);
+}
+.latest__btn:hover .latest__title { color: var(--accent); }
+
+.dato__stat { --od-gap: var(--sp-2); }
+.dato__figure {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(44px, 5vw, 60px); line-height: 1;
+  color: var(--accent);
+}
+.dato__caption { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.dato__source {
+  font-family: var(--font-meta); font-size: 12px;
+  color: var(--ink-3); letter-spacing: .04em;
+}
+
+.market__list { display: grid; }
+.market__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px auto auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.market__name {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  color: var(--ink-2);
+}
+.market__spark { display: block; width: 72px; height: 26px; }
+.market__value {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  font-variant-numeric: tabular-nums; text-align: right; color: var(--ink);
+}
+.market__num {
+  font-family: var(--font-meta); font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+.market__num--up { color: #1d6b3f; }
+.market__num--down { color: var(--accent); }
+html[data-edicion="noche"] .market__num--up { color: #5fd08a; }
+
+/* ======================= Tribuna ======================= */
+
+.opinion { margin-top: var(--sp-8); border-top: 3px solid var(--ink); padding-top: var(--sp-5); }
+.tribune {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+.tribune__portrait { border: 1px solid var(--rule); }
+.tribune__title {
+  font-family: var(--font-display);
+  font-weight: 700; font-style: italic;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-top: var(--sp-2);
+  text-wrap: balance;
+}
+.tribune__deck {
+  margin-top: var(--sp-4);
+  font-size: 18px; line-height: 1.6; color: var(--ink-2);
+  max-width: 62ch;
+}
+
+/* ======================= En breve ======================= */
+
+.briefs-wrap { margin-top: var(--sp-8); }
+.briefs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.brief { border-top: 1px solid var(--rule); padding-top: var(--sp-3); display: grid; gap: var(--sp-2); }
+.brief__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 19px; line-height: 1.18; color: var(--ink);
+}
+.brief__deck { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+/* ======================= Estado vacío ======================= */
+
+.empty {
+  display: grid; gap: var(--sp-3); justify-items: start;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  padding: var(--sp-6);
+}
+.empty--inline { border: 0; background: none; padding: var(--sp-5) 0; }
+.empty__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 26px; line-height: 1.2; color: var(--ink);
+}
+.empty__text { color: var(--ink-2); max-width: 54ch; }
+
+/* ======================= Botones ======================= */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 44px; padding-inline: var(--sp-5);
+  border: 1px solid transparent;
+  font-family: var(--font-meta); font-size: 15px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn[disabled] {
+  background: var(--paper-sunk); color: var(--ink-3); border-color: var(--rule);
+  cursor: progress;
+}
+
+/* ======================= Pie y boletín ======================= */
+
+.colophon { border-top: 3px solid var(--ink); background: var(--paper-sunk); }
+.colophon__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--sp-7);
+  padding-block: var(--sp-7);
+}
+.newsletter__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; color: var(--ink);
+}
+.newsletter__text { margin-top: var(--sp-3); color: var(--ink-2); max-width: 48ch; }
+.newsletter__form {
+  margin-top: var(--sp-5);
+  display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3);
+}
+.newsletter__field { --od-gap: var(--sp-2); flex: 1 1 260px; min-width: 0; }
+.newsletter__field label {
+  font-family: var(--font-meta); font-size: 13px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2);
+}
+.req { color: var(--accent); font-weight: 700; }
+.newsletter__field input {
+  width: 100%; min-height: 44px;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink); font-family: var(--font-text); font-size: 16px;
+  padding-inline: var(--sp-3);
+}
+.newsletter__field input:focus-visible { border-color: var(--focus); }
+.newsletter__field input[aria-invalid="true"] { border-color: var(--accent); border-width: 2px; }
+.field-error {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-family: var(--font-meta); font-size: 14px; color: var(--accent); font-weight: 600;
+}
+.field-error::before { content: "!"; font-weight: 700; }
+.newsletter__ok {
+  margin-top: var(--sp-4);
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: var(--sp-3);
+}
+
+.colophon__meta {
+  font-family: var(--font-meta); font-size: 14px; line-height: 1.6; color: var(--ink-3);
+  display: grid; gap: var(--sp-3); align-content: start;
+}
+.colophon__logo {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 28px; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink);
+}
+.colophon__note { border-top: 1px solid var(--rule); padding-top: var(--sp-3); }
+
+/* ======================= Diálogos ======================= */
+
+.sheet {
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(88vh, 900px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.sheet--narrow { width: min(520px, calc(100vw - 32px)); }
+.sheet::backdrop { background: rgba(10, 12, 15, .68); }
+.sheet[open] { animation: sheet-in var(--t-base) var(--ease-out); }
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.sheet__close-form { position: sticky; top: 0; z-index: 2; height: 0; }
+.sheet__close {
+  position: absolute; right: var(--sp-3); top: var(--sp-3);
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink); cursor: pointer;
+}
+.sheet__close:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sheet__close .od-icon { --od-icon-size: 18px; }
+.sheet__body {
+  max-height: min(88vh, 900px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--sp-6);
+}
+/* El botón de cierre queda fijo arriba a la derecha: la cabecera del
+   artículo reserva ese hueco en lugar de pasar por debajo. */
+.sheet__kicker, .sheet__title {
+  padding-right: 56px;
+}
+.sheet__kicker {
+  font-family: var(--font-meta); font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+}
+.sheet__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08;
+  margin-top: var(--sp-3); color: var(--ink);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.sheet__deck { margin-top: var(--sp-4); font-size: 19px; line-height: 1.55; color: var(--ink-2); }
+.sheet__figure { margin-top: var(--sp-5); }
+.sheet__text { margin-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+.sheet__text p { font-size: 17.5px; line-height: 1.72; }
+.sheet__foot {
+  margin-top: var(--sp-6); border-top: 1px solid var(--rule);
+  padding-top: var(--sp-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+}
+
+.clips { display: grid; margin-top: var(--sp-4); }
+.clip {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: var(--sp-3);
+  border-bottom: 1px solid var(--rule-soft);
+  padding-block: var(--sp-3);
+}
+.clip__open {
+  border: 0; background: none; padding: 0; cursor: pointer; text-align: left;
+  display: grid; gap: var(--sp-1); color: inherit; font-family: inherit;
+}
+.clip__section {
+  font-family: var(--font-meta); font-size: 11px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+}
+.clip__title { font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.clip__open:hover .clip__title { color: var(--accent); }
+.clip__remove {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper-2);
+  color: var(--ink-3); cursor: pointer;
+}
+.clip__remove:hover { color: var(--accent); border-color: currentColor; }
+.clip__remove .od-icon { --od-icon-size: 15px; }
+
+/* ======================= Aviso ======================= */
+
+.toast {
+  position: fixed; left: 50%; bottom: var(--sp-5);
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-meta); font-size: 15px; font-weight: 600;
+  padding: var(--sp-3) var(--sp-5);
+  max-width: calc(100vw - 32px);
+  animation: toast-in var(--t-fast) var(--ease-out);
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ======================= Puntos de ruptura ======================= */
+
+@media (max-width: 1100px) {
+  .front { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--sp-6); }
+  .front__main { padding-right: var(--sp-6); }
+  .grid-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .briefs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .shell { padding-inline: var(--sp-4); }
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .front__main { border-right: 0; padding-right: 0; }
+  .rail-col {
+    border-top: 3px double var(--rule);
+    padding-top: var(--sp-6);
+  }
+  .lead__body { columns: 1; }
+  .colophon__inner { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .tribune { grid-template-columns: 140px minmax(0, 1fr); gap: var(--sp-5); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .masthead__inner { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-4) var(--sp-3); }
+  .masthead__flank { display: none; }
+  .utility__inner { justify-content: flex-start; }
+  .utility__date { font-size: 12px; }
+  .searchbox { flex: 1 1 100%; }
+  .searchbox__control { flex: 1 1 auto; }
+  .searchbox__control input { inline-size: 100%; }
+  .grid-secondary { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .briefs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .tribune { grid-template-columns: minmax(0, 1fr); }
+  .tribune__portrait-wrap { max-width: 200px; }
+  .sheet__body { padding: var(--sp-5) var(--sp-4); }
+  .newsletter__submit { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .open-link:hover .od-icon { transform: none; }
+}
+
+/* ===== Añadidos El Compilado ===== */
+.rich a, .sheet__text a, .pruebalo a, .reco a, .newsletter__text a { color: var(--accent); }
+.sheet__text svg, .lead__body svg { max-width: 100%; height: auto; display: block; margin: var(--sp-3) 0; }
+.sheet__text figure { margin: var(--sp-3) 0; }
+.sheet__text ul { list-style: disc; padding-left: 1.2em; display: grid; gap: var(--sp-2); }
+.sheet__text h4 { font-family: var(--font-meta); text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--accent); }
+.links { display: grid; gap: var(--sp-1); font-family: var(--font-meta); font-size: 14px; }
+.links a { color: var(--accent); }
+.pruebalo__body { display: grid; gap: var(--sp-2); font-size: 15.5px; color: var(--ink-2); }
+.pruebalo__name { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.15; color: var(--ink); }
+.pruebalo__ring { font-family: var(--font-meta); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pruebalo__body ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: var(--sp-1); }
+.recos { display: grid; gap: var(--sp-6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reco { border-top: 1px solid var(--rule); padding-top: var(--sp-3); display: grid; gap: var(--sp-3); align-content: start; }
+@media (max-width: 900px) { .recos { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<!-- ============ Franja de servicio ============ -->
+<div class="utility">
+  <div class="shell utility__inner">
+    <p class="utility__date">
+      <span class="od-nowrap" id="hoy"></span>
+      <span class="utility__sep" aria-hidden="true">·</span>
+      <span class="od-nowrap" id="tipo-edicion">Edición digital</span>
+    </p>
+
+    <div class="utility__tools">
+      <div class="searchbox">
+        <label class="searchbox__label" for="buscador">Buscar</label>
+        <div class="searchbox__control">
+          <svg class="od-icon searchbox__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="buscador" placeholder="titulares, firmas, temas…" autocomplete="off" spellcheck="false">
+          <button type="button" class="searchbox__clear" id="limpiar-busqueda" hidden>
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            <span class="sr-only">Borrar la búsqueda</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="utility__btn" id="abrir-recortes" aria-haspopup="dialog">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"></path></svg>
+        <span>Recortes</span>
+        <span class="utility__count" id="contador-recortes">0</span>
+      </button>
+
+      <button type="button" class="utility__btn" id="modo-noche" aria-pressed="false">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"></path></svg>
+        <span id="modo-noche-texto">Edición de noche</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Cabecera ============ -->
+<header class="masthead">
+  <div class="shell masthead__inner">
+    <p class="masthead__flank masthead__flank--left">
+      <span class="od-nowrap">Desarrollo · Agentes · IA</span>
+      <span class="od-nowrap" id="numero"></span>
+    </p>
+    <div class="masthead__center">
+      <h1 class="logo">El Compilado</h1>
+      <p class="tagline">Diario de software, agentes e IA</p>
+    </div>
+    <p class="masthead__flank masthead__flank--right">
+      <span class="od-nowrap">Edición para Andrés</span>
+      <span class="od-nowrap"><a href="index.html" style="color:inherit">Archivo</a></span>
+    </p>
+  </div>
+</header>
+
+<!-- ============ Secciones ============ -->
+<nav class="sections" aria-label="Secciones del diario">
+  <div class="shell">
+    <ul class="sections__list" id="secciones"></ul>
+  </div>
+</nav>
+
+<!-- ============ Última hora ============ -->
+<div class="breaking">
+  <div class="shell breaking__inner">
+    <p class="breaking__label od-nowrap">Última hora</p>
+    <p class="breaking__text" id="ultima-hora"></p>
+  </div>
+</div>
+
+<!-- ============ Portada ============ -->
+<main id="contenido" class="shell">
+
+  <p class="results-line" id="linea-resultados" hidden></p>
+
+  <div id="portada">
+    <div class="front">
+      <div class="front__main">
+        <article class="lead" id="apertura"></article>
+        <div class="rule-strong" aria-hidden="true"></div>
+        <div class="grid-secondary" id="secundarias"></div>
+      </div>
+
+      <aside class="rail-col" aria-label="Información complementaria">
+        <section class="module" aria-labelledby="t-ultimo">
+          <h2 class="module__title" id="t-ultimo">Lo último</h2>
+          <ol class="latest" id="ultimas"></ol>
+        </section>
+
+        <section class="module dato" aria-labelledby="t-dato">
+          <h2 class="module__title" id="t-dato">El dato</h2>
+          <div class="od-stat dato__stat">
+            <strong class="dato__figure od-nowrap" id="dato-cifra"></strong>
+            <span class="dato__caption" id="dato-texto"></span>
+          </div>
+          <p class="dato__source" id="dato-fuente"></p>
+        </section>
+
+        <section class="module pruebalo" aria-labelledby="t-pruebalo">
+          <h2 class="module__title" id="t-pruebalo">Pruébalo</h2>
+          <div id="pruebalo" class="pruebalo__body"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="opinion" id="tribuna" aria-labelledby="t-tribuna" hidden>
+      <h2 class="module__title module__title--wide" id="t-tribuna">Recomendaciones</h2>
+      <div id="tribuna-cuerpo"></div>
+    </section>
+
+    <section class="briefs-wrap" id="breves-wrap" aria-labelledby="t-breves" hidden>
+      <h2 class="module__title module__title--wide" id="t-breves">En breve</h2>
+      <div class="briefs" id="breves"></div>
+    </section>
+  </div>
+
+  <div class="empty" id="vacio" hidden>
+    <p class="empty__title">No hay piezas que coincidan</p>
+    <p class="empty__text" id="vacio-detalle">Prueba con otro término o vuelve a la portada completa.</p>
+    <button type="button" class="btn btn--primary" id="volver-portada">Volver a la portada</button>
+  </div>
+</main>
+
+<!-- ============ Pie ============ -->
+<footer class="colophon">
+  <div class="shell colophon__inner">
+    <section class="newsletter" aria-labelledby="t-boletin">
+      <h2 class="newsletter__title" id="t-boletin">Fuentes de esta edición</h2>
+      <p class="newsletter__text" id="fuentes"></p>
+      <p class="newsletter__text" id="fuentes-fallidas"></p>
+    </section>
+
+    <div class="colophon__meta">
+      <p class="colophon__logo">El Compilado</p>
+      <p>Resumen automático elaborado por el agente <strong>News</strong> de Hermes a partir de las fuentes citadas. Cada noticia enlaza a su origen.</p>
+      <p class="colophon__note"><a href="index.html" style="color:inherit">← Todas las ediciones</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Diálogos ============ -->
+<section class="vista-articulo" id="vista-articulo" hidden aria-labelledby="dlg-titulo">
+  <div class="vista-articulo__barra">
+    <button type="button" class="volver-btn" id="volver-articulo">← Volver</button>
+    <span class="vista-articulo__marca">El Compilado</span>
+  </div>
+  <article class="sheet__body" id="dlg-cuerpo"></article>
+</section>
+<button type="button" class="tema-btn" id="tema-flotante" aria-label="Cambiar a modo noche" title="Modo día/noche">🌙</button>
+
+<dialog class="sheet sheet--narrow" id="dialogo-recortes" aria-labelledby="dlg-recortes-titulo">
+  <form method="dialog" class="sheet__close-form">
+    <button class="sheet__close" value="cerrar">
+      <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      <span class="sr-only">Cerrar los recortes</span>
+    </button>
+  </form>
+  <div class="sheet__body">
+    <h2 class="sheet__title" id="dlg-recortes-titulo">Mis recortes</h2>
+    <p class="sheet__kicker" id="recortes-resumen">Ninguna pieza guardada</p>
+    <ul class="clips" id="lista-recortes"></ul>
+    <div class="empty empty--inline" id="recortes-vacio" hidden>
+      <p class="empty__title">Todavía no has recortado nada</p>
+      <p class="empty__text">Usa el marcador de cada noticia para guardarla aquí y leerla después.</p>
+    </div>
+  </div>
+</dialog>
+
+<p class="toast" id="aviso" role="status" hidden></p>
+
+<script id="datos" type="application/json">{"fecha": "2026-12-20", "tipo": "Especial semanal", "numero": 8, "ultimaHora": "<strong>Si usas LiteLLM como pasarela de IA, actualiza ya<\/strong>: cinco fallos permitían que cualquiera con una clave válida se hiciera administrador y se llevara las llaves de OpenAI, Anthropic, etc. Versiones corregidas: 1.108.33, 1.112.9, 1.113.7 y 1.114.1.", "dato": {"cifra": "6 meses", "texto": "es lo que tardó OpenAI en pasar de 1 a 2 millones de pull requests. El primer millón le llevó unos 6 años. Con agentes, escribir código deja de ser el cuello de botella.", "fuente": "Jason Zhou (OpenAI) en QCon AI, vía <a href='https://www.infoq.com/news/2026/12/openai-software-factory/'>InfoQ<\/a>"}, "pruebalo": {"anillo": "Thoughtworks Radar · Assess (vol. 35)", "nombre": "Context profiling (perfilar el contexto de tu agente)", "html": "<p>Es aplicar a los agentes la regla de siempre: <strong>mide antes de optimizar<\/strong>. Consiste en mirar <em>en qué se van los tokens<\/em> de tu agente: ¿lecturas de ficheros enteros?, ¿capturas de pantalla?, ¿herramientas MCP que devuelven demasiado?, ¿sesiones que nunca se limpian? Thoughtworks dice que la intuición falla mucho aquí y que los mayores ahorros suelen venir de cosas simples (limpiar la sesión a tiempo, callar scripts muy habladores), no de inventos complejos. Esta semana un ingeniero contó en DZone cómo, tras <strong>4 meses de telemetría<\/strong> de Claude Code, redujo a la mitad el contexto de cada petición (lo contamos en la sección «Modelos y coste»).<\/p>", "pasos": ["Activa la telemetría de tu agente. En Claude Code: <code>export CLAUDE_CODE_ENABLE_TELEMETRY=1<\/code> y envía los datos por OpenTelemetry a lo que ya uses (Grafana, Honeycomb, un colector local o simplemente <code>OTEL_METRICS_EXPORTER=console<\/code> para empezar).", "Deja que se acumulen al menos 2-3 semanas de datos reales de trabajo. Con una semana no verás patrones (compactaciones, picos, hooks lentos).", "Hazte tres preguntas: ¿cuál es el tamaño medio de contexto por petición?, ¿qué herramientas devuelven más bytes (imágenes, lecturas, MCP)?, ¿cuánto esperas por hooks?", "Cambia UNA cosa (p. ej. compactar a mano al pasar de 150k tokens, o usar un subagente barato para búsquedas) y compara con el periodo anterior usando tasas, no totales diarios.", "Alternativas sin montar nada: herramientas como AgentsView o Entire CLI, que el Radar cita para analizar sesiones."], "url": "https://www.thoughtworks.com/en-es/radar/techniques/context-profiling"}, "secciones": [{"id": "portada", "label": "Portada"}, {"id": "seguridad", "label": "Seguridad"}, {"id": "agentes", "label": "Agentes"}, {"id": "practicas", "label": "Prácticas"}, {"id": "modelos", "label": "Modelos y coste"}, {"id": "finde", "label": "Fin de semana"}], "articulos": [{"id": "a1", "seccion": "seguridad", "kicker": "Tema de la semana · Cadena de suministro", "titulo": "Los atacantes ya no van a por tu código: van a por la «trastienda» (agentes, skills, MCP y el CI)", "entradilla": "Gusanos que atacan a agentes, skills que instalan paquetes trampa, secretos impresos en logs de GitHub Actions, un hackeo que llegó a producción por una etiqueta de release y, el viernes, una pasarela de IA que regalaba las llaves. Todo en cinco días.", "destacada": true, "firma": "The Hacker News · The Register · GitHub · HN", "minutos": "Lunes a sábado", "cuerpo": ["<p>Si esta semana tuviera que resumirse en una frase sería: <strong>lo que rodea al código es ahora el punto débil<\/strong>. Las herramientas que usamos para producir software (el portátil, el agente, sus <em>skills<\/em> y servidores MCP, el CI y el proceso de release) se han convertido en el objetivo preferido. Repaso rápido de lo que contamos de lunes a viernes:<\/p>", "<ul><li><strong>Contra los agentes<\/strong>: «AI Hulud», el primer gusano pensado para engañar a agentes de IA (lunes); un fallo de Vite usado para robar las llaves de Claude Code, Codex y Gemini CLI, y un servidor MCP oficial (Zotero) secuestrado para colar malware (martes); y el viernes, el <em>skill rotsquatting<\/em>: skills que apuntaban a paquetes abandonados que alguien volvió a registrar con código malicioso, y que agentes de empresas grandes instalaron solos.<\/li><li><strong>Contra el CI<\/strong>: secretos de producción robados imprimiéndolos en logs públicos de GitHub Actions (miércoles); Redis y Julia perdieron secretos por su CI la misma semana (jueves). Redis confirmó que el atacante llegó a la clave que firma su repositorio APT y tuvo que cambiarla.<\/li><li><strong>Contra el proceso de release<\/strong>: 1Password explicó que todo empezó con una <strong>prueba técnica falsa<\/strong> de un «reclutador» en LinkedIn, y que el código llegó a producción porque las etiquetas de release no pasaban por la revisión que sí tenía el merge. Novedad del fin de semana: <a href='https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662'>retira los portátiles Linux corporativos<\/a> porque no llevaban todas sus herramientas de seguridad obligatorias.<\/li><\/ul>", "<h4>Lo nuevo del viernes: LiteLLM, la pasarela que guarda todas tus llaves de IA<\/h4><p><a href='https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html'>LiteLLM<\/a> es un programa de código abierto que se pone entre tus aplicaciones y los proveedores de IA: guarda las claves «de verdad» (OpenAI, Anthropic…) y reparte claves «virtuales» limitadas. Sus mantenedores publicaron <strong>cinco avisos de seguridad<\/strong>, dos críticos (9,9 y 9,8 sobre 10). El más grave: con <em>cualquier<\/em> clave virtual, aunque solo diera acceso a un modelo, se podía pedir al proxy que mandara la petición a una dirección elegida por el atacante y recibir la clave del proveedor; e incluso leer sus variables de entorno, incluida la <strong>clave maestra<\/strong>. El fallo venía de algo muy humano: el cuerpo de la petición se leía dos veces, y si la cabecera <code>Content-Type<\/code> venía con mayúsculas y minúsculas mezcladas, la comprobación de seguridad veía un cuerpo vacío mientras el código siguiente lo leía como JSON. Arreglado en 1.108.33, 1.112.9, 1.113.7 y 1.114.1.<\/p>", "<figure><svg viewBox='0 0 760 250' xmlns='http://www.w3.org/2000/svg' font-family='Inter, sans-serif' font-size='12'><rect x='0' y='0' width='760' height='250' fill='#faf7f0'/><g fill='#fff' stroke='#222'><rect x='10' y='95' width='130' height='50' rx='6'/><rect x='160' y='95' width='130' height='50' rx='6'/><rect x='310' y='95' width='130' height='50' rx='6'/><rect x='460' y='95' width='130' height='50' rx='6'/><rect x='610' y='95' width='140' height='50' rx='6'/><\/g><g text-anchor='middle' fill='#111' font-weight='600'><text x='75' y='125'>Portátil del dev<\/text><text x='225' y='118'>Agente<\/text><text x='225' y='134' font-weight='400'>skills · MCP · llaves<\/text><text x='375' y='118'>Repo y CI<\/text><text x='375' y='134' font-weight='400'>GitHub Actions<\/text><text x='525' y='118'>Release<\/text><text x='525' y='134' font-weight='400'>etiquetas · firma<\/text><text x='680' y='118'>Producción<\/text><text x='680' y='134' font-weight='400'>pasarela IA<\/text><\/g><g stroke='#222' stroke-width='2'><line x1='140' y1='120' x2='160' y2='120'/><line x1='290' y1='120' x2='310' y2='120'/><line x1='440' y1='120' x2='460' y2='120'/><line x1='590' y1='120' x2='610' y2='120'/><\/g><g fill='#b3261e' text-anchor='middle' font-size='11'><text x='75' y='40'>Prueba técnica<\/text><text x='75' y='55'>falsa (1Password)<\/text><text x='225' y='25'>AI Hulud · Vite<\/text><text x='225' y='40'>MCP Zotero<\/text><text x='225' y='55'>skill rotsquatting<\/text><text x='375' y='40'>Secretos en logs<\/text><text x='375' y='55'>(Redis, Julia)<\/text><text x='525' y='40'>Tag sin revisión<\/text><text x='525' y='55'>(1Password)<\/text><text x='680' y='40'>LiteLLM: clave<\/text><text x='680' y='55'>maestra expuesta<\/text><\/g><g stroke='#b3261e' stroke-dasharray='4 3'><line x1='75' y1='62' x2='75' y2='93'/><line x1='225' y1='62' x2='225' y2='93'/><line x1='375' y1='62' x2='375' y2='93'/><line x1='525' y1='62' x2='525' y2='93'/><line x1='680' y1='62' x2='680' y2='93'/><\/g><g fill='#1b5e20' text-anchor='middle' font-size='11'><text x='75' y='175'>Ejecuta pruebas<\/text><text x='75' y='190'>en una VM/sandbox<\/text><text x='225' y='175'>Skills y MCP como<\/text><text x='225' y='190'>dependencias fijadas<\/text><text x='375' y='175'>OIDC en vez de<\/text><text x='375' y='190'>secretos guardados<\/text><text x='525' y='175'>Proteger tags<\/text><text x='525' y='190'>igual que main<\/text><text x='680' y='175'>Parchear y rotar<\/text><text x='680' y='190'>claves<\/text><\/g><text x='380' y='230' text-anchor='middle' fill='#444' font-size='11'>Rojo: dónde atacaron esta semana · Verde: la defensa básica en cada punto<\/text><\/svg><figcaption>La «fábrica» de software y los puntos atacados esta semana.<\/figcaption><\/figure>", "<h4>Y una buena noticia para el CI<\/h4><p>El viernes GitHub sacó en prueba pública que las <a href='https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/'>GitHub Apps confíen en un workflow de Actions como credencial<\/a>. Traducido: si tu workflow usa una GitHub App para tocar otros repos, ya no hace falta guardar su clave privada como secreto. El workflow presenta un «carné» temporal (token OIDC) y recibe a cambio un token de corta vida. Cada política confía en <strong>un<\/strong> fichero de workflow, en <strong>un<\/strong> repo y en <strong>una<\/strong> rama. Se usa con <code>actions/create-github-app-token<\/code> v3.5.0 o superior, quitando <code>private-key<\/code> y añadiendo <code>id-token: write<\/code>. Es justo el tipo de cambio que habría hecho inútil el robo de secretos de los logs.<\/p>", "<p><strong>Cómo te afecta:<\/strong> tu agente, sus skills, tus workflows y tu proceso de release son tan «código de producción» como tu aplicación. En la Recomendación 2 tienes una lista corta para revisar todo esto.<\/p>"], "enlaces": [{"texto": "LiteLLM: fallos críticos (The Hacker News)", "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"}, {"texto": "GitHub Apps + workload federation (GitHub Changelog)", "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"}, {"texto": "1Password retira sus portátiles Linux (The Register)", "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"}, {"texto": "Cronología del ataque a Redis (KnoxCall)", "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"}, {"texto": "Edición del viernes: skill rotsquatting y 1Password", "url": "https://andresnator.github.io/periodico-ia/2026-12-18.html"}, {"texto": "Edición del martes: Vite y el MCP de Zotero", "url": "https://andresnator.github.io/periodico-ia/2026-12-15.html"}, {"texto": "¿Qué es OIDC en GitHub Actions?", "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"}], "cargo": "", "img": null}, {"id": "a2", "seccion": "finde", "kicker": "Fin de semana · Proveedores de IA", "titulo": "Anthropic frenará a Claude en la investigación de IA y estalla la rebelión: licencias «sin Claude» y científicos bloqueados", "entradilla": "Su próximo Opus no ayudará a investigar cómo entrenar modelos de lenguaje. La reacción fue la más votada del año en Hacker News, con una licencia que excluye solo a Anthropic y quejas de que Opus 5.5 ya rechaza código de biología inocente.", "firma": "Anthropic · Hacker News · midudev", "minutos": "Viernes a domingo", "cuerpo": ["<p>El viernes, el cofundador de Anthropic Sam McCandlish publicó <a href='https://www.anthropic.com/news/expanding-safeguards-ai-research'>«Expanding our safeguards on AI research»<\/a>. Qué anuncia, en sencillo:<\/p>", "<ul><li>Desde el <strong>próximo modelo Opus<\/strong>, Claude bloqueará el trabajo sobre <strong>preentrenamiento de modelos de lenguaje<\/strong> (LLM): datos de entrenamiento, tokenizadores, arquitecturas, optimizadores y escalado, de cualquier tamaño.<\/li><li>Además, desde Claude Fable 5.2 entrenan los modelos públicos para que <strong>mejoren más despacio<\/strong> en investigación de IA. Sus modelos internos no tienen ese límite.<\/li><li>No afecta a programación normal ni a modelos que no sean LLM (finanzas, recomendadores, fraude). Cuando se bloquee algo, será <strong>visible<\/strong> y se podrá seguir con un Claude anterior.<\/li><li>Motivo: los modelos ya encuentran en horas mejoras de algoritmo que antes llevaban un año, y Anthropic no quiere que se usen para crear modelos peligrosos sin frenos, que el ritmo se descontrole o que China recorte distancia.<\/li><li>Reconocen un error: en junio aplicaron una protección que <strong>empeoraba las respuestas sin avisar<\/strong>. Dicen que fue una mala decisión.<\/li><\/ul>", "<h4>La reacción<\/h4><p>En Hacker News, «Anthropic se está convirtiendo en una de las mayores amenazas a la libertad científica» sumó <a href='https://news.ycombinator.com/item?id=50965083'>más de 2.300 puntos<\/a>. Le siguieron: la licencia <a href='https://github.com/the-shop/mitnc'>MIT + NO CLAUDE (MITNC-1.0)<\/a>, que da permiso a todo el mundo menos a Anthropic (1.875 puntos); un <a href='https://news.ycombinator.com/item?id=50968353'>investigador biomédico<\/a> que cuenta que Opus 5.5 se niega a tocar su código de análisis de células sanguíneas de donantes sanos (mientras Fable 5.2 sí funciona); Yann LeCun pidiendo «desClaudizarse»; y la web <a href='https://dumpclaude.com/'>dumpclaude.com<\/a> animando a cancelar suscripciones. midudev lo resumió en un vídeo corto: «Anthropic va a <em>nerfear<\/em> Claude para todos… menos para ellos».<\/p>", "<p><strong>Cómo te afecta:<\/strong> si haces software «normal», probablemente nada directo. Pero deja dos lecciones. Uno: <strong>las reglas de tu proveedor de IA pueden cambiar de un día para otro<\/strong>, y los filtros fallan con falsos positivos (la semana pasada ya vimos que Opus 5.5 bloqueaba preguntas inocentes). Dos: si tu producto depende de un solo modelo, necesitas un <strong>plan B probado<\/strong>, no solo «ya cambiaríamos». Lo desarrollamos en la Recomendación 1.<\/p>"], "enlaces": [{"texto": "Anuncio de Anthropic", "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"}, {"texto": "HN: el debate (2.368 puntos)", "url": "https://news.ycombinator.com/item?id=50965083"}, {"texto": "Licencia MITNC-1.0", "url": "https://github.com/the-shop/mitnc"}, {"texto": "HN: Opus 5.5 rechaza código de biología", "url": "https://news.ycombinator.com/item?id=50968353"}, {"texto": "midudev: Anthropic va a nerfear Claude (vídeo)", "url": "https://www.youtube.com/shorts/0cEWUld-zhg"}, {"texto": "¿Qué es el preentrenamiento de un LLM?", "url": "https://es.wikipedia.org/wiki/Modelo_extenso_de_lenguaje"}], "cargo": "", "img": null}, {"id": "a3", "seccion": "practicas", "kicker": "Software factory · QCon AI", "titulo": "OpenAI cuenta cómo trabaja con agentes: «el IDE ha muerto, las PR como las conocemos también» (con matices)", "entradilla": "Del primer al segundo millón de pull requests pasaron 6 meses en vez de 6 años. El cuello de botella saltó a los requisitos, la revisión, git y los tests, y tuvieron que rehacer su servidor git en diez semanas.", "firma": "InfoQ (QCon AI New York)", "minutos": "Sábado", "cuerpo": ["<p>En QCon AI Nueva York, Jason Zhou (OpenAI) explicó su <strong>software factory<\/strong>: un sistema al que los ingenieros pasan la responsabilidad de mantener y mejorar el código, con agentes haciendo la mayor parte del trabajo. Su mensaje principal: <em>«escribir código más rápido no significa que tus clientes reciban valor más rápido»<\/em>. Cinco lecciones (él mismo admite que exagera un poco):<\/p>", "<ol><li><strong>«El IDE ha muerto»<\/strong>: la mayoría de cambios ya no pasan por un editor. El trabajo se hace antes: acordar alcance y criterios de aceptación (en Slack o Linear) y afinar ficheros como <code>AGENTS.md<\/code> «reproduciendo» trabajos pasados.<\/li><li><strong>«Las PR tal como las conocemos han muerto»<\/strong>: nadie leía los resúmenes y se aprobaba en piloto automático. Cada equipo decide qué cambios necesitan revisión humana; una herramienta interna los pone en cola, y los agentes revisores funcionan «en sombra» junto a los humanos hasta que se ganan la confianza.<\/li><li><strong>«El servidor git de siempre ha muerto»<\/strong>: con tanto tráfico de agentes, menos del 90 % de los merges salían bien. Un equipo pequeño rehízo el control de versiones en 10 semanas.<\/li><li><strong>Tests<\/strong>: no hay máquinas para pasar todos los tests en cada cambio de un agente. Pasan un mínimo antes del merge y todo después, aceptando que <em>main<\/em> se romperá más.<\/li><li><strong>Aprobación humana en el despliegue<\/strong>: un agente investiga regresiones de rendimiento y otro, «adversario», le lleva la contraria. Las personas siguen donde la ley lo exige, porque «son las que asumen la responsabilidad».<\/li><\/ol>", "<figure><svg viewBox='0 0 760 170' xmlns='http://www.w3.org/2000/svg' font-family='Inter, sans-serif' font-size='12'><rect width='760' height='170' fill='#faf7f0'/><g fill='#fff' stroke='#222'><rect x='10' y='60' width='105' height='44' rx='6' fill='#e8f5e9'/><rect x='135' y='60' width='105' height='44' rx='6'/><rect x='260' y='60' width='105' height='44' rx='6'/><rect x='385' y='60' width='105' height='44' rx='6'/><rect x='510' y='60' width='105' height='44' rx='6'/><rect x='635' y='60' width='115' height='44' rx='6'/><\/g><g text-anchor='middle' fill='#111'><text x='62' y='86'>Escribir código<\/text><text x='187' y='86'>Requisitos<\/text><text x='312' y='86'>Revisión<\/text><text x='437' y='86'>Git / merge<\/text><text x='562' y='86'>Tests / CI<\/text><text x='692' y='80'>Valor para<\/text><text x='692' y='95'>el cliente<\/text><\/g><g stroke='#222' stroke-width='2'><line x1='115' y1='82' x2='135' y2='82'/><line x1='240' y1='82' x2='260' y2='82'/><line x1='365' y1='82' x2='385' y2='82'/><line x1='490' y1='82' x2='510' y2='82'/><line x1='615' y1='82' x2='635' y2='82'/><\/g><text x='62' y='45' text-anchor='middle' fill='#1b5e20' font-size='11'>Agentes: ya rápido<\/text><path d='M187 120 Q 380 160 600 120' fill='none' stroke='#b3261e' stroke-width='2' stroke-dasharray='5 4'/><text x='390' y='160' text-anchor='middle' fill='#b3261e' font-size='11'>el cuello de botella «se va moviendo» de una caja a otra<\/text><\/svg><figcaption>Cuando los agentes aceleran la escritura, el atasco salta al resto del proceso.<\/figcaption><\/figure>", "<p>Encaja con lo que vimos durante la semana: en Block casi todos usaban IA y no se publicaba más rápido; en DZone, la PR hecha en minutos que pasa días en revisión; Go poniendo reglas a las contribuciones con IA; y la «ingeniería de bucles». Zhou cerró diciendo que la <strong>ingeniería de contexto<\/strong> (darle al agente la información justa) sigue siendo «uno de los mayores problemas sin resolver».<\/p>", "<p><strong>Cómo te afecta:<\/strong> si tu equipo empieza a producir más con agentes, el siguiente atasco no será teclear. Será decidir qué construir, revisar con cabeza, integrar sin choques y probar de forma fiable. Ve preparando eso antes de que llegue (Recomendación 4).<\/p>"], "enlaces": [{"texto": "OpenAI en QCon AI NY (InfoQ)", "url": "https://www.infoq.com/news/2026/12/openai-software-factory/"}, {"texto": "DZone: cuando la IA escribe el código, ¿qué frena a los equipos?", "url": "https://dzone.com/articles/ai-coding-to-verified-delivery"}, {"texto": "Edición del jueves: Block y la PR que espera días", "url": "https://andresnator.github.io/periodico-ia/2026-12-17.html"}, {"texto": "Edición del miércoles: reglas de Go e «ingeniería de bucles»", "url": "https://andresnator.github.io/periodico-ia/2026-12-16.html"}, {"texto": "¿Qué es la ingeniería de contexto? (Radar)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/context-engineering"}], "cargo": "", "img": null}, {"id": "a4", "seccion": "agentes", "kicker": "Diseño agéntico · Permisos", "titulo": "Cuando el software se convierte en «usuario»: el problema de los agentes no es saber quiénes son, sino qué pueden hacer", "entradilla": "La responsable de ciberseguridad de producto de OpenAI propone permisos ligados a una tarea, que se estrechan al delegar y caducan solos. Una guía práctica para diseñar agentes que tocan sistemas reales.", "firma": "InfoQ (QCon AI New York)", "minutos": "Viernes", "cuerpo": ["<p>Los sistemas de identidad suponen que detrás de cada credencial hay una persona. Un agente, en cambio, actúa para muchas personas, crea subagentes y puede trabajar solo durante horas (OpenAI tuvo un agente de Codex <strong>seis semanas<\/strong> cuidando su CI). Nancy Wang (OpenAI) defendió en QCon que lo difícil no es la <strong>autenticación<\/strong> (quién eres) sino la <strong>autorización<\/strong>: qué puede hacer el agente, en nombre de quién, con qué credenciales y durante cuánto tiempo.<\/p>", "<p>Ejemplo: hay que comprobar si un parche de una librería está desplegado en las nóminas, la facturación y los pedidos. Las dos soluciones habituales fallan. Una <strong>cuenta de servicio<\/strong> con acceso a todo acaba reutilizándose para otras cosas, y si se filtra, abre todas las puertas. Dar al agente <strong>tus propios permisos<\/strong> falla en silencio: el agente dice con sinceridad «todo parcheado» porque solo pudo ver nóminas.<\/p>", "<figure><svg viewBox='0 0 760 200' xmlns='http://www.w3.org/2000/svg' font-family='Inter, sans-serif' font-size='12'><rect width='760' height='200' fill='#faf7f0'/><g fill='#fff' stroke='#222'><rect x='10' y='75' width='120' height='50' rx='6'/><rect x='170' y='75' width='140' height='50' rx='6'/><rect x='360' y='15' width='160' height='44' rx='6'/><rect x='360' y='78' width='160' height='44' rx='6'/><rect x='360' y='141' width='160' height='44' rx='6'/><rect x='570' y='15' width='180' height='44' rx='6' fill='#e8f5e9'/><\/g><g text-anchor='middle' fill='#111'><text x='70' y='97'>Ingeniera:<\/text><text x='70' y='112'>«¿está el parche?»<\/text><text x='240' y='97'>Coordinador<\/text><text x='240' y='112'>(investigación #42)<\/text><text x='440' y='41'>Worker de Nóminas<\/text><text x='440' y='104'>Worker de Facturación<\/text><text x='440' y='167'>Worker de Pedidos<\/text><text x='660' y='33' font-size='11'>Permiso: leer 1 registro<\/text><text x='660' y='48' font-size='11'>de despliegue · hasta 17:00<\/text><\/g><g stroke='#222' stroke-width='2' fill='none'><line x1='130' y1='100' x2='170' y2='100'/><line x1='310' y1='100' x2='360' y2='37'/><line x1='310' y1='100' x2='360' y2='100'/><line x1='310' y1='100' x2='360' y2='163'/><line x1='520' y1='37' x2='570' y2='37'/><\/g><text x='640' y='110' fill='#444' font-size='11' text-anchor='middle'>Cada servicio decide y guarda<\/text><text x='640' y='125' fill='#444' font-size='11' text-anchor='middle'>sus propias credenciales;<\/text><text x='640' y='140' fill='#444' font-size='11' text-anchor='middle'>quien delega solo puede dar MENOS<\/text><\/svg><figcaption>Permisos «por tarea»: se piden por investigación, se estrechan al delegar y caducan.<\/figcaption><\/figure>", "<p>Su diseño empieza por <strong>la petición, no por el agente<\/strong>: se registra una «investigación», un coordinador pregunta a cada servicio a través de su propio <em>worker<\/em>, y cada servicio decide si lo permite y conserva sus credenciales. Los permisos son <strong>de una tarea<\/strong>, <strong>caducan<\/strong> («hasta las cinco») y quien delega <strong>solo puede pasar menos<\/strong>. Lo más difícil, según Wang, es la revocación: si la persona cancela a las 4:58, los servicios tienen que comprobarlo de verdad.<\/p>", "<p><strong>Cómo te afecta:<\/strong> si diseñas agentes que tocan APIs o bases de datos de tu empresa, evita la «cuenta de servicio para todo». Piensa en permisos por tarea, cortos y que se estrechan, como haces con OAuth y los <em>scopes<\/em>. Es la misma idea que GitHub aplica a Actions con OIDC (ver portada) y que el Radar recoge como <em>risk-tiered human oversight<\/em>.<\/p>"], "enlaces": [{"texto": "Identidad y autorización para agentes (InfoQ)", "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/"}, {"texto": "GitLab: agentes gobernados en todo el ciclo de desarrollo (InfoQ)", "url": "https://www.infoq.com/news/2026/12/gitlab-agentic-engineering-sdlc/"}, {"texto": "OpenFGA: autorización de grano fino (Radar)", "url": "https://www.thoughtworks.com/en-es/radar/languages-and-frameworks/openfga"}, {"texto": "¿Qué es el principio de mínimo privilegio?", "url": "https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio"}], "cargo": "", "img": null}, {"id": "a5", "seccion": "agentes", "kicker": "Herramientas · Resumen semanal", "titulo": "Lo que cambió esta semana en tus agentes: Copilot sale del editor, Claude Code escucha a MCP y OpenCode se pasa a Rust", "entradilla": "Repaso de las novedades prácticas de Claude Code, Copilot, OpenCode y compañía, más la versión 2.1.353 de Claude Code que llegó tras la edición del viernes.", "firma": "Changelogs de Claude Code y GitHub · InfoQ · HN", "minutos": "Lunes a sábado", "cuerpo": ["<h4>Claude Code (2.1.348 → 2.1.353)<\/h4><ul><li>Probar tu revisor de código con <strong>PR antiguas<\/strong> (martes), hooks que ven las imágenes del prompt (miércoles), «escuchar» eventos de servidores MCP (jueves) y revisar ramas apiladas de golpe (viernes).<\/li><li><strong>Nuevo en 2.1.353<\/strong>: las <strong>skills que vienen de servidores MCP<\/strong> ya son estables; <code>ctrl+x d<\/code> para denegar una web o comando bloqueado y seguir; y un montón de arreglos importantes: <code>find<\/code> con <code>-prune<\/code> y <code>-delete<\/code> borraba ficheros de la carpeta excluida (ahora se rechaza), <code>/rewind<\/code> podía sobrescribir ficheros tras un <code>/resume<\/code>, y <code>claude -p<\/code> devolvía vacío si a mitad de respuesta cambiaba al modelo de reserva.<\/li><li>Aviso: <strong>Claude Opus 4.1<\/strong> se retira de Bedrock el 8 de enero de 2027.<\/li><\/ul>", "<h4>GitHub Copilot<\/h4><ul><li>Arregla solo lo que bloquea tu PR, incluidos los comentarios de compañeros (miércoles).<\/li><li>Sesiones del agente que empiezan en el portátil, se aprueban en el móvil y terminan en la nube; «MCP Apps» con gráficos y formularios dentro del chat (jueves); tus skills y agentes personales te siguen a la nube vía tu repo de <em>dotfiles<\/em> (viernes).<\/li><li>Fin de semana: llega <strong>Gemini Helium<\/strong> como modelo, y se retiran Kimi K3 (usa Kimi K3.1 Pro) y MAI-Code-1.1-Flash (usa MAI Code 2 Flash). Si eres admin de Business/Enterprise, activa las alternativas en las políticas.<\/li><\/ul>", "<h4>El resto<\/h4><ul><li><strong>OpenCode 2.6<\/strong> deja Electron por una app nativa en Rust, hasta 100 veces más rápida, con subagentes que delegan en subagentes.<\/li><li><strong>Skydive<\/strong> (OpenAI), un agente que maneja el ordenador 10 veces más rápido, y <strong>Sprites 2<\/strong> (Fly.io), máquinas desechables para que el agente ejecute código sin riesgo.<\/li><li>Sábado: midudev probó <strong>Claimable Cloud<\/strong> de Cloudinary, una nube temporal que el agente crea con un comando (sin registro ni tarjeta) y que tú «reclamas» en 24 h si te la quieres quedar. Otro ejemplo de producto diseñado para que lo use un agente.<\/li><\/ul>", "<p><strong>Cómo te afecta:<\/strong> si usas Claude Code, actualiza a 2.1.353 por el arreglo de <code>find -delete<\/code> y <code>/rewind<\/code>. Si estás en Copilot Enterprise, revisa las políticas de modelos antes de que alguien se quede sin su modelo de siempre.<\/p>"], "enlaces": [{"texto": "CHANGELOG de Claude Code", "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"}, {"texto": "Modelos de Copilot retirados el 18/12", "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"}, {"texto": "midudev: Claude Code se ha creado una cuenta él solo", "url": "https://www.youtube.com/watch?v=6LlnlY19ny8"}, {"texto": "Edición del viernes (OpenCode 2.6, dotfiles)", "url": "https://andresnator.github.io/periodico-ia/2026-12-18.html"}, {"texto": "Edición del jueves (Copilot fuera del editor, MCP Apps)", "url": "https://andresnator.github.io/periodico-ia/2026-12-17.html"}], "cargo": "", "img": null}, {"id": "a6", "seccion": "modelos", "kicker": "Coste · Medir antes de optimizar", "titulo": "Cuatro meses de telemetría de Claude Code: el 95 % de los tokens eran relecturas del contexto, y arreglarlo lo partió a la mitad", "entradilla": "Un ingeniero guardó todos los datos de sus sesiones, le pidió al propio agente que los analizara y encontró gastos pequeños pero constantes: capturas gigantes, hooks lentos y compactaciones tardías.", "firma": "DZone · InfoQ", "minutos": "Viernes", "cuerpo": ["<p>El autor activó <a href='https://dzone.com/articles/why-it-took-four-months-of-telemetry-to-fix-my-cla'>OpenTelemetry en Claude Code<\/a> (el estándar abierto para enviar métricas, logs y trazas) y guardó todo durante cuatro meses: <strong>12.300 millones de tokens<\/strong>, el 95 % relecturas de caché. O sea, casi todo dependía de <strong>cuánto contexto<\/strong> arrastraba cada petición. Lo que encontró:<\/p>", "<ul><li>Petición típica con <strong>144k tokens<\/strong> de contexto; 1 de cada 100, casi 900k.<\/li><li>La compactación automática (resumir la conversación para liberar espacio) saltaba de media a los <strong>688k tokens<\/strong>, mucho más tarde de lo útil.<\/li><li>Las imágenes (capturas y fotogramas) eran el <strong>84 % de los bytes<\/strong> devueltos por herramientas.<\/li><li>Un hook de estado bloqueaba cada llamada: <strong>15 horas de espera<\/strong> en total.<\/li><li>El 93 % de los subagentes usaban el agente general (caro); el de exploración, barato, casi nunca.<\/li><\/ul>", "<p>Arreglos: hooks asíncronos, otro hook que reduce las imágenes a 1280 px, compactar a mano avisado por la barra de estado, y tres agentes propios con modelo fijo (uno barato para buscar, dos medianos para investigar y construir). Resultado: la mediana de contexto bajó de <strong>263k a 135k<\/strong> tokens. Lo ha empaquetado como skill para que lo repitas con tus datos.<\/p>", "<p>La misma semana, <a href='https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/'>Grafana hizo estable su Agent Observability<\/a>: mide latencia, errores, tokens y coste por agente y modelo, detecta versiones nuevas cuando cambias el <em>prompt<\/em> de sistema, mezcla jueces LLM con comprobaciones deterministas (regex, JSON Schema) y puede frenar un despliegue en CI. Se integra con Claude Code, Codex, Cursor, Copilot y OpenCode, y tiene una app local gratuita para agentes de programación. Y Cloudflare añadió <a href='https://www.infoq.com/news/2026/12/cloudflare-spending-limits/'>límites de gasto<\/a> que pausan Workers al llegar al tope.<\/p>", "<p><strong>Cómo te afecta:<\/strong> es el <em>Pruébalo<\/em> de esta semana. Sin datos, optimizar el coste de tu agente es adivinar.<\/p>"], "enlaces": [{"texto": "Cuatro meses de telemetría (DZone)", "url": "https://dzone.com/articles/why-it-took-four-months-of-telemetry-to-fix-my-cla"}, {"texto": "Grafana Agent Observability (InfoQ)", "url": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/"}, {"texto": "Monitorizar Claude Code con OpenTelemetry (docs)", "url": "https://code.claude.com/docs/en/monitoring-usage"}, {"texto": "¿Qué es OpenTelemetry?", "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"}], "cargo": "", "img": null}, {"id": "a7", "seccion": "agentes", "kicker": "Contexto · Código abierto", "titulo": "Google abre SpannerCG: un «mapa» del código para que los agentes dejen de hacer grep a ciegas", "entradilla": "Un indexador que convierte tu repositorio en un grafo (quién llama a quién) y lo ofrece por MCP. Promete hasta un 50 % menos de tokens y un 65 % menos de llamadas a herramientas en repos grandes.", "firma": "Google Cloud Blog · HN", "minutos": "Sábado", "cuerpo": ["<p>Según Google, los agentes gastan entre el <strong>40 % y el 60 %<\/strong> de sus turnos y tokens solo <em>buscando<\/em> código con <code>grep<\/code>, <code>find<\/code> y leyendo ficheros enteros. <a href='https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner'>SpannerCG<\/a> construye un <strong>grafo del código<\/strong> (funciones, llamadas, dependencias) y lo expone como herramienta MCP para Claude Code, Codex o Antigravity. El código fuente se queda en tu máquina; solo los metadatos del grafo van a tu instancia de Spanner. Se indexa una vez y lo aprovecha todo el equipo.<\/p>", "<p>Matiz importante del Thoughtworks Radar (<a href='https://www.thoughtworks.com/en-es/radar/techniques/graph-grounded-codebase-reasoning'>graph-grounded codebase reasoning<\/a>, en Trial): hay estudios en los que los agentes lo hacen <strong>peor<\/strong> con contexto en grafo que con el simple grep. Además, aquí necesitas Spanner (de pago, en Google Cloud).<\/p>", "<p><strong>Cómo te afecta:<\/strong> si tu agente se pierde en un monolito o en muchos microservicios, dale herramientas que entiendan el código: un grafo o, más sencillo, un servidor de lenguaje (LSP) que ya sabe «buscar todas las referencias». Pero mide antes y después: ver el <em>Pruébalo<\/em>.<\/p>"], "enlaces": [{"texto": "SpannerCG (Google Cloud Blog)", "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"}, {"texto": "HN: discusión", "url": "https://news.ycombinator.com/item?id=50967147"}, {"texto": "Graph-grounded codebase reasoning (Radar)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/graph-grounded-codebase-reasoning"}, {"texto": "¿Qué es el Language Server Protocol?", "url": "https://microsoft.github.io/language-server-protocol/"}], "cargo": "", "img": null}, {"id": "a8", "seccion": "modelos", "kicker": "Modelos · Resumen semanal", "titulo": "Semana de modelos baratos y locales… y un aviso: no te fíes de los rankings", "entradilla": "DeepSeek, Kimi, Mistral y ahora Gemini Helium bajan el precio de la inteligencia; Mistral 5 Nano ya va rápido en una sola RTX 3090. Mientras, un análisis desmonta los benchmarks que usamos para elegir.", "firma": "Google · Hacker News · Hamel Husain", "minutos": "Lunes a sábado", "cuerpo": ["<ul><li><strong>De la semana<\/strong>: DeepSeek V4.1 Flash mejora como agente con pesos públicos y empata con Sonnet 5.5 y GPT-6 Astra en tareas reales de Go a 13 céntimos por tarea; Copilot añadió Kimi K3.1 Pro; ChatGPT y Codex pasaron a compartir cupo de uso; Mistral 5 Nano y Flash, abiertos y europeos.<\/li><li><strong>Jueves noche: <a href='https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/'>Gemini Helium<\/a><\/strong>, el modelo rápido y barato de Google: según la marca, iguala a Gemini Hydrogen con un 40 % menos de tokens de salida y hasta un 30 % menos de coste programando. Ya está en la API, AI Studio y Copilot.<\/li><li><strong>IA local<\/strong>: un proyecto en HN consigue <a href='https://github.com/V3sr/chonk.cpp'>107,9 tokens/s con Mistral 5 Nano (95B) en una sola RTX 3090<\/a>, una tarjeta de 2020. Y Google acelera Gemma 4 en escritorio con LiteRT.<\/li><li><strong>El precio de Claude<\/strong>: «<a href='https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html'>No pagues las tarifas de la API de Claude<\/a>» (731 puntos) sostiene que, a igual capacidad, la API de Anthropic cuesta muchísimo más por tarea que la competencia.<\/li><\/ul>", "<h4>Pero ojo con los benchmarks<\/h4><p>Hamel Husain publicó «<a href='https://hamel.dev/blog/posts/benchmarks/'>Lies, damned lies, and AI benchmarks<\/a>»: muchos benchmarks públicos tienen tareas imposibles o correctores que rechazan respuestas buenas. Ejemplos: añadir requisitos que no estaban escritos subió un modelo del 63 % al 89 % en Terminal-Bench 4, y repetir 23 veces LiveMCPBench con el mismo agente dio entre el 58 % y el 77 %. Un benchmark «multimodal» puntuaba casi igual quitándole las imágenes.<\/p>", "<p><strong>Cómo te afecta:<\/strong> hay modelos de sobra y cada vez más baratos o ejecutables en casa. Para elegir, no mires el ranking: monta <strong>tu propio set de pruebas<\/strong> con 20-30 tareas reales de tu proyecto y pásalo a 2-3 modelos. Sirve también como plan B (Recomendación 1).<\/p>"], "enlaces": [{"texto": "Gemini Helium (Google)", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"}, {"texto": "Lies, damned lies, and AI benchmarks (Hamel)", "url": "https://hamel.dev/blog/posts/benchmarks/"}, {"texto": "Mistral 5 Nano en una RTX 3090 (HN)", "url": "https://news.ycombinator.com/item?id=50956530"}, {"texto": "Don't pay Claude API rates (HN)", "url": "https://news.ycombinator.com/item?id=50971112"}, {"texto": "Edición del jueves: DeepSeek Flash en tareas de Go", "url": "https://andresnator.github.io/periodico-ia/2026-12-17.html"}], "cargo": "", "img": null}, {"id": "a9", "seccion": "seguridad", "kicker": "Criptografía post-cuántica", "titulo": "El cambio de «cerraduras» se acelera: GitLab acepta claves SSH post-cuánticas y GitHub señala tu criptografía débil", "entradilla": "Una semana después de que OpenAI y Anthropic avisaran de que la IA encuentra grietas en el cifrado, llegan las primeras herramientas prácticas para prepararse.", "firma": "GitLab · GitHub Changelog · HN", "minutos": "Viernes", "cuerpo": ["<p>La criptografía <strong>post-cuántica<\/strong> (PQC) usa matemáticas que, en teoría, ni un futuro ordenador cuántico podría romper. Tras el aviso de la semana pasada, el viernes llegaron dos novedades útiles:<\/p>", "<ul><li><a href='https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/'>GitLab.com acepta claves SSH post-cuánticas<\/a> (ML-DSA) con OpenSSH 10.6 o superior. Así, toda la conexión con la que haces push y pull resiste ese tipo de ataques. Se configura en unos cinco minutos.<\/li><li>El <a href='https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/'>AI Scan de GitHub<\/a> avisa de criptografía débil y de usos de criptografía «clásica» que habrá que migrar, explicando si se usa para cifrar una conexión, firmar o solo en un test. Viene activado en los repos que ya usan AI Scan (gasta créditos y minutos de Actions).<\/li><\/ul>", "<p><strong>Cómo te afecta:<\/strong> no hace falta pánico, pero sí empezar el <strong>inventario<\/strong>: dónde usas RSA/ECDSA (SSH, JWT, TLS, firmas de paquetes) y si tu código puede cambiar de algoritmo sin reescribirse (<em>agilidad criptográfica<\/em>). Crear una clave SSH post-cuántica para tus repos es un primer paso sencillo.<\/p>"], "enlaces": [{"texto": "GitLab: claves SSH post-cuánticas", "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/"}, {"texto": "GitHub AI Scan: alertas de criptografía", "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/"}, {"texto": "Post-quantum cryptography (Radar)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/post-quantum-cryptography"}, {"texto": "Especial de la semana pasada (IA y cifrado)", "url": "https://andresnator.github.io/periodico-ia/2026-12-13-semanal.html"}], "cargo": "", "img": null}, {"id": "a10", "seccion": "seguridad", "kicker": "Parches · Fin de semana", "titulo": "La lista para actualizar: kernel de Linux, Apache Traffic Server con dos fallos de 10/10 y 21 vulnerabilidades ya explotadas", "entradilla": "Lo que salió entre el viernes y el sábado, para pasárselo a quien lleve tus servidores. Más lo de la semana: Node.js 26, PHP, Keycloak, PgBouncer y Dropbear.", "firma": "The Hacker News · CISA", "minutos": "Viernes y sábado", "cuerpo": ["<ul><li><strong>Kernel de Linux<\/strong>: Jann Horn (Google Project Zero) provocó un fallo crítico del código TCP con <a href='https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html'>una conexión TCP normal<\/a>, sin Multipath TCP. Tener MPTCP apagado no te salva; el parche existe desde octubre.<\/li><li><strong>Apache Traffic Server<\/strong>: <a href='https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html'>39 vulnerabilidades corregidas<\/a>, dos con la nota máxima (10,0).<\/li><li><strong>CISA<\/strong> añadió <a href='https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html'>21 fallos que ya se están explotando<\/a>, entre ellos PingAM, Barracuda ESG y <strong>Drupal<\/strong>; y el sábado, dos del <a href='https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html'>plugin de Acronis para cPanel/WHM<\/a>.<\/li><li><strong>De la semana<\/strong> (ya contado): Node.js 26 y su JSON malformado, PHP (5 críticos), Keycloak (entrar como admin), PgBouncer aceptando «md5» como contraseña, root en Linux desde 2018 y Dropbear SSH.<\/li><\/ul>", "<p><strong>Cómo te afecta:<\/strong> si mantienes imágenes base de contenedores, reconstrúyelas con el kernel y los paquetes al día. Y revisa si usas Drupal o Traffic Server delante de alguna API.<\/p>"], "enlaces": [{"texto": "Kernel Linux: fallo TCP sin MPTCP", "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"}, {"texto": "Apache Traffic Server: 39 fallos", "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"}, {"texto": "CISA: 21 fallos explotados", "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"}, {"texto": "¿Qué es el catálogo KEV de CISA?", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}], "cargo": "", "img": null}, {"id": "a11", "seccion": "finde", "kicker": "Fin de semana · Código abierto", "titulo": "La IA hace temblar el código abierto: CockroachDB cierra su código y nacen licencias «anti-IA»", "entradilla": "CockroachDB dejará de publicar su código porque la IA encuentra fallos más rápido de lo que se arreglan. En HN se preguntan para qué sirve una licencia si los modelos aprenden de todo.", "firma": "Cockroach Labs · Hacker News", "minutos": "Viernes a domingo", "cuerpo": ["<p>Cockroach Labs anunció que las nuevas versiones de <a href='https://www.cockroachlabs.com/blog/source-code-protection/'>CockroachDB se desarrollarán en privado<\/a>. Su código ya no era «abierto» del todo (pasó a licencias propias en 2019 y 2024), pero se podía leer. Ahora dejará de verse. Razones: con IA, los modelos pueden encontrar fallos en código público y explotarlos más rápido de lo que se despliegan los arreglos, y la protección legal del código se vuelve incierta cuando la IA puede «reproducir» un proyecto.<\/p>", "<p>Va en la misma línea que la <strong>licencia MITNC<\/strong> contra Anthropic (ver portada) y el hilo «<a href='https://news.ycombinator.com/item?id=50954030'>¿para qué sirve una LICENCIA en la era de la IA?<\/a>». El argumento contrario también tiene peso: el código abierto, con muchos ojos (y ahora muchos agentes) revisando, se arregla antes.<\/p>", "<p><strong>Cómo te afecta:<\/strong> revisa las licencias de tus dependencias críticas. Un proyecto que hoy lees puede cerrarse mañana, y eso afecta a auditorías, forks y a tu capacidad de depurar. Si tu empresa publica código, la decisión «abrir o no» ahora también es una decisión de seguridad.<\/p>"], "enlaces": [{"texto": "Cockroach Labs: por qué cierran el código", "url": "https://www.cockroachlabs.com/blog/source-code-protection/"}, {"texto": "HN: CockroachDB será de código cerrado", "url": "https://news.ycombinator.com/item?id=50957123"}, {"texto": "Ask HN: ¿para qué sirve una licencia con IA?", "url": "https://news.ycombinator.com/item?id=50954030"}, {"texto": "¿Qué es el código abierto? (OSI)", "url": "https://opensource.org/osd"}], "cargo": "", "img": null}, {"id": "a12", "seccion": "finde", "kicker": "Fin de semana · Calidad del código con IA", "titulo": "Anthropic publica Rattle, un lenguaje «verificado» para cuando la IA escriba casi todo… y en un día le encuentran tres bugs", "entradilla": "Un lenguaje parecido a Rust con pruebas matemáticas de que el programa hace lo que dice su especificación. La lección del fin de semana: «verificado» significa «igual que la especificación», no «lo que querías».", "firma": "Anthropic · modulovalue · HN", "minutos": "Viernes y sábado", "cuerpo": ["<p><a href='https://github.com/anthropics/rattle'>Rattle<\/a> es una vista previa de investigación (sin mantenimiento ni contribuciones): un lenguaje como Rust con <strong>tipos dependientes<\/strong> (tipos que pueden expresar propiedades del programa) que permite demostrar que el programa es correcto <em>hasta los bytes que ejecuta el procesador<\/em>. Promete compilaciones de depuración 10 veces más rápidas que Rust y un compilador optimizador también verificado. Anthropic lo justifica así: «la verificación formal es una tecnología crítica cuando los LLM escriben la mayor parte del código». El repositorio trae <code>AGENTS.md<\/code>, <code>CLAUDE.md<\/code> y una carpeta de <em>skills<\/em>: está pensado para que lo usen agentes.<\/p>", "<p>Al día siguiente, un desarrollador publicó «<a href='https://modulovalue.com/blog/bugs-in-a-verified-parser/'>Tres bugs en el parser verificado de Rattle<\/a>»: programas válidos que se rechazan porque la gramática (la especificación) dice algo un poco distinto de lo que querían sus autores. El parser cumple su especificación; la especificación era la que fallaba.<\/p>", "<p><strong>Cómo te afecta:<\/strong> vale igual para tus tests generados por IA y para el <em>spec-driven development<\/em>. Si el agente escribe la especificación y luego el código que la cumple, todo «pasa» aunque la especificación esté mal. <strong>La parte que debes revisar tú con más cuidado es la especificación<\/strong>, no solo el código.<\/p>"], "enlaces": [{"texto": "Rattle (GitHub)", "url": "https://github.com/anthropics/rattle"}, {"texto": "Tres bugs en el parser verificado", "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"}, {"texto": "HN: Rattle (803 puntos)", "url": "https://news.ycombinator.com/item?id=50953345"}, {"texto": "¿Qué es la verificación formal?", "url": "https://es.wikipedia.org/wiki/Verificaci%C3%B3n_formal"}], "cargo": "", "img": null}, {"id": "a13", "seccion": "finde", "kicker": "Resumen · La semana en un minuto", "titulo": "Lo que no puedes perderte de esta semana, en un minuto", "entradilla": "Si solo lees esto: las cinco ideas de la semana para un desarrollador que trabaja con agentes.", "firma": "Redacción", "minutos": "Semana del 14 al 20", "cuerpo": ["<ol><li><strong>Tu agente es una superficie de ataque.<\/strong> Skills, MCP, ficheros <code>.env<\/code> y CI fueron el objetivo de la semana. Trátalos como dependencias y secretos de producción.<\/li><li><strong>Escribir código ya no es el atasco.<\/strong> OpenAI, Block y DZone coinciden: el problema está en la intención, la revisión, la integración y los tests.<\/li><li><strong>Diseña los permisos del agente por tarea<\/strong>: cortos, que se estrechan al delegar y que caducan.<\/li><li><strong>Mide el contexto antes de optimizar.<\/strong> Telemetría y observabilidad de agentes ya son productos estables.<\/li><li><strong>No dependas de un solo modelo.<\/strong> Los proveedores cambian reglas y precios, y los benchmarks engañan. Ten tu set de pruebas y un plan B.<\/li><\/ol>", "<p>Domingo por la mañana: sin novedades todavía en las fuentes. Martin Fowler, The Pragmatic Engineer y Thoughtworks (Radar vol. 35) no han publicado nada desde el viernes.<\/p>", "<p>Una cita para el café, de Hang Xu, recogida por Simon Willison: con herramientas de IA, el diseñador ya no decide qué construir, sino qué <em>quitar<\/em> de lo que la IA generó. «Los diseñadores se convertirán en de-constructores». Vale igual para quien revisa el código de un agente.<\/p>"], "enlaces": [{"texto": "Edición del lunes 14", "url": "https://andresnator.github.io/periodico-ia/2026-12-14.html"}, {"texto": "Edición del martes 15", "url": "https://andresnator.github.io/periodico-ia/2026-12-15.html"}, {"texto": "Edición del miércoles 16", "url": "https://andresnator.github.io/periodico-ia/2026-12-16.html"}, {"texto": "Edición del jueves 17", "url": "https://andresnator.github.io/periodico-ia/2026-12-17.html"}, {"texto": "Edición del viernes 18", "url": "https://andresnator.github.io/periodico-ia/2026-12-18.html"}, {"texto": "Simon Willison: cita de Hang Xu", "url": "https://simonwillison.net/2026/Dec/18/hang-xu/"}], "cargo": "", "img": null}, {"id": "r1", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "1. Ten un plan B de modelo que funcione de verdad", "entradilla": "Esta semana un proveedor anunció bloqueos por temas, otro retiró modelos y el debate sobre precios explotó. Que tu trabajo no dependa de la decisión de una sola empresa.", "cuerpo": ["<ul><li><strong>Separa tu código del proveedor<\/strong>: llama a los modelos a través de una capa propia (una interfaz pequeña o una pasarela) y no repartas llamadas directas al SDK por todo el código. Recuerda que esa pasarela guarda tus llaves: si usas LiteLLM, <strong>actualízala<\/strong> y no la expongas a internet.<\/li><li><strong>Crea tu set de evaluación<\/strong>: 20-30 casos reales (prompts + resultado esperado o un comprobador determinista). Pásalo a cada modelo candidato. Es más fiable que cualquier ranking (ver el análisis de Hamel Husain).<\/li><li><strong>Prueba el cambio de verdad<\/strong> una vez al trimestre: ejecuta un día de trabajo con el modelo B. Los prompts, las skills y los <code>AGENTS.md<\/code> no se comportan igual en todos los modelos.<\/li><li><strong>Ten en cuenta lo local<\/strong>: modelos abiertos como Mistral 5 Nano o DeepSeek V4.1 Flash ya corren en hardware asequible. Sirven como reserva para tareas sensibles o si un proveedor bloquea tu tema.<\/li><li><strong>Vigila los bloqueos<\/strong>: si tu dominio roza áreas sensibles (biología, seguridad, investigación en IA), prueba ya si tu modelo principal te bloquea.<\/li><\/ul>", "<p>Lecturas: <a href='https://hamel.dev/blog/posts/evals/'>Your AI product needs evals (Hamel)<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/techniques/blanket-frontier-model-usage'>Blanket frontier model usage (Radar, Caution)<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/platforms/litellm'>LiteLLM (Radar)<\/a>.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r2", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "2. Revisa la «trastienda» en una tarde: portátil, agente, CI y release", "entradilla": "Una lista corta, basada en los ataques reales de esta semana.", "cuerpo": ["<ul><li><strong>Portátil<\/strong>: ninguna «prueba técnica» ni repo de un desconocido se ejecuta fuera de una VM o contenedor desechable. Y nada de conexiones SSH abiertas desde equipos personales hacia el del trabajo.<\/li><li><strong>Agente<\/strong>: el agente no lee <code>.env<\/code> ni <code>~/.ssh<\/code> (reglas de denegación o un sandbox). Las skills y los servidores MCP se instalan con versión fija y de fuentes conocidas, como cualquier dependencia. Si una skill nombra un paquete, comprueba que el paquete existe y es del autor que crees (contra el <em>rotsquatting<\/em>).<\/li><li><strong>CI<\/strong>: cambia los secretos guardados por <strong>OIDC<\/strong> (AWS, GCP, Azure y ahora GitHub Apps). Limita <code>permissions:<\/code> en cada workflow y pasa <a href='https://github.com/zizmorcore/zizmor'>zizmor<\/a> (nuestro Pruébalo del lunes) para detectar workflows peligrosos. Activa el escaneo de secretos en logs.<\/li><li><strong>Release<\/strong>: protege las etiquetas y ramas de release igual que <em>main<\/em> (reglas de protección de tags), y firma los artefactos fuera del runner (KMS), como acaba de hacer Redis.<\/li><li><strong>Pasarela de IA y claves<\/strong>: inventario de qué clave de IA hay en cada sitio, con límite de gasto y rotación.<\/li><\/ul>", "<p>Lecturas: <a href='https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions'>Endurecer GitHub Actions (docs)<\/a> · <a href='https://slsa.dev/'>SLSA: niveles de seguridad de la cadena de suministro<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/techniques/agent-sandboxing'>Agent sandboxing (Radar)<\/a>.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r3", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "3. Diseña permisos de agente como diseñarías un buen OAuth", "entradilla": "Si construyes agentes que actúan dentro de tu empresa, la autorización es la parte de la arquitectura que más vas a lamentar haber improvisado.", "cuerpo": ["<ul><li><strong>Empieza por la tarea<\/strong>: cada ejecución del agente lleva un identificador de tarea («investigación #42») y los permisos se piden para esa tarea, no para «el agente».<\/li><li><strong>Permisos que se estrechan<\/strong>: un subagente nunca recibe más de lo que tiene su padre. Si usas MCP, cada servidor debería validar permisos por su cuenta y no fiarse de que «el agente ya se autenticó».<\/li><li><strong>Caducidad corta<\/strong>: tokens de minutos u horas, no claves permanentes. Las tareas largas renuevan permisos de forma explícita.<\/li><li><strong>Revocación que se comprueba<\/strong>: si la persona cancela, los servicios deben enterarse. Haz que comprueben el estado de la tarea en cada operación sensible.<\/li><li><strong>Humano según riesgo<\/strong>: lecturas, automáticas; escrituras reversibles, con aviso; acciones irreversibles (pagos, borrados, despliegues), con aprobación explícita.<\/li><li><strong>Deja rastro<\/strong>: registra quién pidió, qué permiso se dio, qué hizo el agente y con qué resultado. Sin eso no hay auditoría ni depuración.<\/li><\/ul>", "<p>Lecturas: <a href='https://www.infoq.com/news/2026/12/agent-identity-authorization/'>Identidad y autorización para agentes (InfoQ)<\/a> · <a href='https://modelcontextprotocol.io/specification/latest/basic/authorization'>Autorización en MCP (especificación)<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/techniques/risk-tiered-human-oversight'>Risk-tiered human oversight (Radar)<\/a>.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "r4", "seccion": "recomendaciones", "kicker": "Para profundizar", "titulo": "4. Prepara el resto de la tubería antes de que los agentes la saturen", "entradilla": "Lo que OpenAI aprendió con dos millones de PR, adaptado a un equipo normal.", "cuerpo": ["<ul><li><strong>Intención por escrito<\/strong>: criterios de aceptación claros antes de abrir el agente. Es lo que más reduce las idas y vueltas.<\/li><li><strong>Revisión por niveles<\/strong>: decide qué cambios necesitan humano (lógica de negocio, seguridad, datos) y cuáles basta con revisar automáticamente (formato, dependencias menores con tests verdes). Prueba los agentes revisores «en sombra» antes de confiar en ellos.<\/li><li><strong>PR pequeñas o apiladas<\/strong>: las PR de 10.000 líneas no se revisan, se aprueban a ciegas. Las <em>stacked PRs<\/em> y los cambios pequeños hacen que la revisión vuelva a ser real.<\/li><li><strong>Tests rápidos y por capas<\/strong>: un conjunto mínimo y fiable antes del merge y el completo después, con una forma rápida de saber cuál fue el último <em>main<\/em> sano.<\/li><li><strong>Mide entrega, no código<\/strong>: las métricas DORA (frecuencia de despliegue, tiempo hasta producción, fallos y recuperación) y el tiempo de revisión. Las líneas y PR por día engañan.<\/li><\/ul>", "<p>Lecturas: <a href='https://dora.dev/'>dora.dev<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/techniques/stacked-pull-requests'>Stacked pull requests (Radar)<\/a> · <a href='https://www.thoughtworks.com/en-es/radar/techniques/coding-throughput-as-a-measure-of-productivity'>Coding throughput como métrica (Radar, Caution)<\/a>.<\/p>"], "firma": "Redacción", "cargo": "", "minutos": "", "img": null}, {"id": "b1", "seccion": "breves", "kicker": "Breve", "titulo": "OpenAI presenta GPT-Live-1.2: ve tu pantalla o tu cámara mientras habláis, en tiempo real", "entradilla": "Vídeo «full-duplex» (escucha, mira y responde a la vez) en ChatGPT y en la API.", "firma": "OpenAI · Hacker News", "cuerpo": ["<p>GPT-Live-1.2 puede ver lo que compartes mientras te escucha y te responde, sin turnos. Está en ChatGPT y en la API.<\/p>"], "enlaces": [{"texto": "OpenAI: GPT-Live-1.2", "url": "https://openai.com/index/introducing-gpt-live-1-2/"}], "cargo": "", "minutos": "", "img": null}, {"id": "b2", "seccion": "breves", "kicker": "Breve", "titulo": "OpenAI dice haber demostrado una parte de la conjetura de Birch y Swinnerton-Dyer", "entradilla": "Uno de los siete «problemas del milenio». Es un preprint: falta que lo revisen los matemáticos.", "firma": "OpenAI · Hacker News", "cuerpo": ["<p>Tras sus preprints sobre la conjetura abc y la de Beal, OpenAI publicó el sábado una prueba de la «conjetura del rango» de Birch y Swinnerton-Dyer para curvas elípticas sobre los racionales. Mientras, en HN se acusa a «Claude Conjectures» de Anthropic de presentar como propios resultados no publicados.<\/p>"], "enlaces": [{"texto": "Preprint (alphaXiv)", "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"}, {"texto": "HN: discusión", "url": "https://news.ycombinator.com/item?id=50972208"}], "cargo": "", "minutos": "", "img": null}, {"id": "b3", "seccion": "breves", "kicker": "Breve", "titulo": "Exempleados dicen que OpenAI y Anthropic priorizaron ganar sobre la seguridad", "entradilla": "Un reportaje de NPR el mismo día en que dimitió el jefe de interpretabilidad de Google DeepMind.", "firma": "NPR · Hacker News", "cuerpo": ["<p>NPR recoge testimonios de antiguos empleados de los dos laboratorios. El mismo día, Neel Nanda anunció que deja Google, donde dirigía el equipo que intenta entender «por dentro» los modelos.<\/p>"], "enlaces": [{"texto": "NPR", "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety"}, {"texto": "HN", "url": "https://news.ycombinator.com/item?id=50964854"}], "cargo": "", "minutos": "", "img": null}], "fuentes": [{"nombre": "Ediciones diarias 14-18 dic", "url": "https://andresnator.github.io/periodico-ia/"}, {"nombre": "Hacker News", "url": "https://news.ycombinator.com/"}, {"nombre": "InfoQ", "url": "https://www.infoq.com/"}, {"nombre": "DZone", "url": "https://dzone.com/"}, {"nombre": "Thoughtworks Radar (vol. 35)", "url": "https://www.thoughtworks.com/en-es/radar"}, {"nombre": "The Hacker News", "url": "https://thehackernews.com/"}, {"nombre": "GitHub Changelog", "url": "https://github.blog/changelog/"}, {"nombre": "Anthropic y CHANGELOG de Claude Code", "url": "https://www.anthropic.com/news"}, {"nombre": "OpenAI", "url": "https://openai.com/news/"}, {"nombre": "Simon Willison", "url": "https://simonwillison.net/"}, {"nombre": "YouTube: midudev, Matt Wolfe, La IA, Y Combinator", "url": "https://www.youtube.com/@midudev"}], "fuentesFallidas": ["ninguna caída; simplemente sin novedades desde el viernes en Martin Fowler, The Pragmatic Engineer y Thoughtworks (el Radar sigue en el vol. 35), y nada nuevo todavía el domingo por la mañana"]}</script>
+<script>/* =========================================================
+   EL COMPILADO — comportamiento de la portada (datos en #datos)
+   Contenido editorial de ejemplo: los hechos, cifras y firmas
+   son ficticios y no describen acontecimientos reales.
+   ========================================================= */
+
+'use strict';
+
+/* ---------------------------------------------------------
+   1. Datos
+   --------------------------------------------------------- */
+
+const DATOS = JSON.parse(document.getElementById('datos').textContent);
+const SECCIONES = DATOS.secciones;
+const ARTICULOS = DATOS.articulos;
+
+/* ---------------------------------------------------------
+   2. Estado
+   --------------------------------------------------------- */
+
+const estado = {
+  seccion: 'portada',
+  busqueda: '',
+  recortes: new Set(),
+  ultimoDisparadorId: null
+};
+
+/* Preferencias: localStorage cuando está permitido, memoria si no.
+   La interfaz no promete persistencia por este motivo. */
+const almacen = (() => {
+  try {
+    const prueba = '__circuito__';
+    window.localStorage.setItem(prueba, '1');
+    window.localStorage.removeItem(prueba);
+    return window.localStorage;
+  } catch (e) {
+    const memoria = new Map();
+    return {
+      getItem: (k) => (memoria.has(k) ? memoria.get(k) : null),
+      setItem: (k, v) => memoria.set(k, String(v)),
+      removeItem: (k) => memoria.delete(k)
+    };
+  }
+})();
+
+/* ---------------------------------------------------------
+   3. Utilidades
+   --------------------------------------------------------- */
+
+const $ = (sel, raiz = document) => raiz.querySelector(sel);
+const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+
+function esc(valor) {
+  return String(valor === null || valor === undefined ? '' : valor)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizar(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function etiquetaSeccion(id) {
+  const encontrada = SECCIONES.find((s) => s.id === id);
+  return encontrada ? encontrada.label : id;
+}
+
+function rico(p) { return /^\s*</.test(p) ? p : '<p>' + p + '</p>'; }
+
+function enlacesHTML(a) {
+  if (!a.enlaces || !a.enlaces.length) return '';
+  return '<div class="links"><h4 class="story__meta">Fuentes y enlaces para saber más</h4>' + a.enlaces.map((l) =>
+    '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.texto) + ' ↗</a>').join('') + '</div>';
+}
+
+function tiempoRelativo(minutos) {
+  if (typeof minutos === 'string') return minutos;
+  if (minutos < 60) return 'Hace ' + minutos + ' min';
+  const horas = Math.round(minutos / 60);
+  if (horas < 24) return 'Hace ' + horas + ' h';
+  const dias = Math.round(horas / 24);
+  return 'Hace ' + dias + (dias === 1 ? ' día' : ' días');
+}
+
+function plural(n, singular, pluralForma) {
+  return n + ' ' + (n === 1 ? singular : pluralForma);
+}
+
+/* Iconos funcionales: todos salen con .od-icon y toman su tamaño
+   de --od-icon-size, nunca de un selector del contenedor. */
+const ICONOS = {
+  flecha: '<path d="M5 12h13M13 6l6 6-6 6"></path>',
+  marcador: '<path d="M6 3h12v18l-6-4.5L6 21z"></path>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"></path>'
+};
+
+function icono(nombre) {
+  return '<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    ICONOS[nombre] + '</svg>';
+}
+
+function figura(img, clase) {
+  if (!img) return '';
+  return '<figure class="' + clase + '">' +
+    '<img class="od-media" src="' + esc(img.src) + '" width="' + img.w + '" height="' + img.h +
+    '" alt="' + esc(img.alt) + '" loading="lazy" decoding="async">' +
+    '<figcaption class="fig-caption">' + esc(img.pie) + '</figcaption>' +
+    '</figure>';
+}
+
+function botonRecorte(id) {
+  const guardado = estado.recortes.has(id);
+  return '<button type="button" class="clip-btn" data-recortar="' + esc(id) + '" ' +
+    'aria-pressed="' + (guardado ? 'true' : 'false') + '">' + icono('marcador') +
+    '<span class="sr-only">' + (guardado ? 'Quitar de mis recortes' : 'Guardar en mis recortes') +
+    '</span></button>';
+}
+
+function firmaHTML(articulo) {
+  const partes = ['<strong>' + esc(articulo.firma) + '</strong>'];
+  if (articulo.cargo) {
+    partes.push('<span class="byline__dot" aria-hidden="true">·</span><span>' + esc(articulo.cargo) + '</span>');
+  }
+  if (articulo.minutos) partes.push('<span class="byline__dot" aria-hidden="true">·</span><span class="od-nowrap">' +
+    esc(tiempoRelativo(articulo.minutos)) + '</span>');
+  return partes.join(' ');
+}
+
+/* ---------------------------------------------------------
+   4. Selección de contenido
+   --------------------------------------------------------- */
+
+function coincide(articulo) {
+  const porSeccion = estado.seccion === 'portada' || articulo.seccion === estado.seccion;
+  if (!porSeccion) return false;
+  if (!estado.busqueda) return true;
+  const aguja = normalizar(estado.busqueda);
+  const pajar = normalizar([
+    articulo.titulo, articulo.entradilla, articulo.kicker,
+    articulo.firma, etiquetaSeccion(articulo.seccion)
+  ].join(' '));
+  return pajar.indexOf(aguja) !== -1;
+}
+
+function visibles() {
+  return ARTICULOS.filter(coincide);
+}
+
+/* ---------------------------------------------------------
+   5. Pintado
+   --------------------------------------------------------- */
+
+function pintarSecciones() {
+  const lista = $('#secciones');
+  lista.innerHTML = SECCIONES.map((s) =>
+    '<li><button type="button" class="sections__btn" data-seccion="' + esc(s.id) + '" ' +
+    'aria-current="' + (s.id === estado.seccion ? 'true' : 'false') + '">' +
+    esc(s.label) + '</button></li>'
+  ).join('');
+}
+
+function pintarApertura(articulo) {
+  const destino = $('#apertura');
+  if (!articulo) { destino.innerHTML = ''; destino.hidden = true; return; }
+  destino.hidden = false;
+
+  const parrafos = articulo.cuerpo.slice(0, 2).map(rico).join('');
+
+  destino.innerHTML =
+    '<p class="kicker lead__kicker">' + esc(articulo.kicker) + '</p>' +
+    '<h2 class="lead__title">' + esc(articulo.titulo) + '</h2>' +
+    '<p class="lead__deck">' + esc(articulo.entradilla) + '</p>' +
+    '<p class="byline">' + firmaHTML(articulo) + '</p>' +
+    figura(articulo.img, 'lead__figure') +
+    '<div class="lead__body">' + parrafos + '</div>' +
+    '<div class="story__foot lead__actions">' +
+      '<button type="button" class="open-link" data-abrir="' + esc(articulo.id) + '">' +
+        'Leer la pieza completa' + icono('flecha') +
+      '</button>' +
+      botonRecorte(articulo.id) +
+    '</div>';
+}
+
+function pintarSecundarias(articulos) {
+  const destino = $('#secundarias');
+  destino.innerHTML = articulos.map((a) =>
+    '<article class="story">' +
+      figura(a.img, 'story__figure') +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="story__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="story__deck od-clamp-3">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">' +
+          'Leer' + icono('flecha') +
+        '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>'
+  ).join('');
+}
+
+function pintarUltimas(articulos) {
+  const destino = $('#ultimas');
+  const orden = articulos.slice().sort((x, y) => x.minutos - y.minutos).slice(0, 7);
+  destino.innerHTML = orden.map((a) =>
+    '<li class="latest__item">' +
+      '<button type="button" class="latest__btn" data-abrir="' + esc(a.id) + '">' +
+        '<span class="latest__time od-nowrap">' + esc(tiempoRelativo(a.minutos)) + ' · ' +
+          esc(etiquetaSeccion(a.seccion)) + '</span>' +
+        '<span class="latest__title">' + esc(a.titulo) + '</span>' +
+      '</button>' +
+    '</li>'
+  ).join('');
+}
+
+function pintarTribuna(lista) {
+  const bloque = $('#tribuna');
+  const cuerpo = $('#tribuna-cuerpo');
+  if (!lista || !lista.length) { bloque.hidden = true; cuerpo.innerHTML = ''; return; }
+  bloque.hidden = false;
+  cuerpo.innerHTML = '<div class="recos">' + lista.map((a) =>
+    '<article class="reco">' +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="tribune__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="tribune__deck">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot lead__actions">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">Leer la explicación' + icono('flecha') + '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>').join('') + '</div>';
+}
+
+function pintarBreves(articulos) {
+  const envoltorio = $('#breves-wrap');
+  const destino = $('#breves');
+  if (!articulos.length) { envoltorio.hidden = true; destino.innerHTML = ''; return; }
+  envoltorio.hidden = false;
+  destino.innerHTML = articulos.map((a) =>
+    '<article class="brief">' +
+      '<p class="kicker">' + esc(a.kicker) + '</p>' +
+      '<h3 class="brief__title">' + esc(a.titulo) + '</h3>' +
+      '<p class="brief__deck od-clamp-3">' + esc(a.entradilla) + '</p>' +
+      '<div class="story__foot">' +
+        '<button type="button" class="open-link" data-abrir="' + esc(a.id) + '">' +
+          'Leer' + icono('flecha') +
+        '</button>' +
+        botonRecorte(a.id) +
+      '</div>' +
+    '</article>'
+  ).join('');
+}
+
+function pintarIndicadores() {
+  const fecha = new Date(DATOS.fecha + 'T07:00:00');
+  const txt = fecha.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#hoy').textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+  $('#tipo-edicion').textContent = DATOS.tipo || 'Edición diaria';
+  $('#numero').textContent = DATOS.numero ? 'Nº ' + DATOS.numero : '';
+  $('#ultima-hora').innerHTML = DATOS.ultimaHora || '';
+  if (!DATOS.ultimaHora) $('.breaking').hidden = true;
+  const d = DATOS.dato || {};
+  $('#dato-cifra').textContent = d.cifra || '';
+  $('#dato-texto').innerHTML = d.texto || '';
+  $('#dato-fuente').innerHTML = d.fuente || '';
+  if (!d.cifra) $('.dato').hidden = true;
+  const p = DATOS.pruebalo;
+  const destino = $('#pruebalo');
+  if (!p) { $('.pruebalo').hidden = true; return; }
+  destino.innerHTML =
+    (p.anillo ? '<p class="pruebalo__ring">' + esc(p.anillo) + '</p>' : '') +
+    '<p class="pruebalo__name">' + esc(p.nombre) + '</p>' +
+    '<div class="rich">' + (p.html || '') + '</div>' +
+    (p.pasos && p.pasos.length ? '<ol>' + p.pasos.map((s) => '<li>' + s + '</li>').join('') + '</ol>' : '') +
+    (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Ver en la fuente ↗</a>' : '');
+}
+
+function pintarLineaResultados(total) {
+  const linea = $('#linea-resultados');
+  const filtrando = estado.seccion !== 'portada' || Boolean(estado.busqueda);
+  if (!filtrando) { linea.hidden = true; linea.textContent = ''; return; }
+  const trozos = [];
+  if (estado.seccion !== 'portada') trozos.push('Sección: ' + etiquetaSeccion(estado.seccion));
+  if (estado.busqueda) trozos.push('Búsqueda: «' + estado.busqueda + '»');
+  trozos.push(plural(total, 'pieza', 'piezas'));
+  linea.hidden = false;
+  linea.textContent = trozos.join('  ·  ');
+}
+
+/* Un solo punto de verdad: todo se deriva del estado ya confirmado. */
+function pintar() {
+  const lista = visibles();
+  const portada = $('#portada');
+  const vacio = $('#vacio');
+
+  pintarSecciones();
+  pintarLineaResultados(lista.length);
+
+  if (!lista.length) {
+    portada.hidden = true;
+    vacio.hidden = false;
+    const detalle = $('#vacio-detalle');
+    if (detalle) {
+      detalle.textContent = estado.busqueda
+        ? 'Ningún titular de ' + (estado.seccion === 'portada' ? 'la portada' : 'la sección ' + etiquetaSeccion(estado.seccion)) +
+          ' contiene «' + estado.busqueda + '». Prueba con otro término o vuelve a la portada completa.'
+        : 'Esta sección no tiene piezas en la edición de hoy.';
+    }
+    return;
+  }
+
+  vacio.hidden = true;
+  portada.hidden = false;
+
+  const tribuna = lista.filter((a) => a.seccion === 'recomendaciones');
+  const breves = lista.filter((a) => a.seccion === 'breves');
+  const resto = lista.filter((a) => a.seccion !== 'recomendaciones' && a.seccion !== 'breves');
+  const conFoto = resto.filter((a) => a.img);
+  const sinFoto = resto.filter((a) => !a.img);
+
+  const apertura = resto.find((a) => a.destacada) || resto[0] || tribuna[0];
+  const secundarias = resto.filter((a) => a !== apertura);
+
+  pintarApertura(apertura);
+  pintarSecundarias(secundarias);
+  pintarUltimas(lista);
+  pintarTribuna(tribuna);
+  pintarBreves(breves);
+
+  const separador = $('.rule-strong');
+  if (separador) separador.hidden = secundarias.length === 0;
+}
+
+/* ---------------------------------------------------------
+   6. Recortes
+   --------------------------------------------------------- */
+
+function guardarRecortes() {
+  almacen.setItem('compilado:recortes', JSON.stringify(Array.from(estado.recortes)));
+}
+
+function actualizarContador() {
+  const contador = $('#contador-recortes');
+  if (contador) contador.textContent = String(estado.recortes.size);
+}
+
+function alternarRecorte(id) {
+  const articulo = ARTICULOS.find((a) => a.id === id);
+  if (!articulo) return;
+  if (estado.recortes.has(id)) {
+    estado.recortes.delete(id);
+    avisar('Pieza retirada de tus recortes');
+  } else {
+    estado.recortes.add(id);
+    avisar('Guardada en tus recortes');
+  }
+  guardarRecortes();
+  actualizarContador();
+  pintar();
+  pintarRecortes();
+  // El renderizador acaba de sustituir el botón: devolvemos el foco al nuevo.
+  const nuevo = $('[data-recortar="' + id + '"]');
+  if (nuevo) {
+    nuevo.focus();
+  } else {
+    const buscador = $('#buscador');
+    if (buscador) buscador.focus();
+  }
+}
+
+function pintarRecortes() {
+  const lista = $('#lista-recortes');
+  const vacio = $('#recortes-vacio');
+  const resumen = $('#recortes-resumen');
+  if (!lista) return;
+
+  const guardados = ARTICULOS.filter((a) => estado.recortes.has(a.id));
+  if (resumen) {
+    resumen.textContent = guardados.length
+      ? plural(guardados.length, 'pieza guardada', 'piezas guardadas')
+      : 'Ninguna pieza guardada';
+  }
+
+  if (!guardados.length) {
+    lista.innerHTML = '';
+    lista.hidden = true;
+    if (vacio) vacio.hidden = false;
+    return;
+  }
+
+  if (vacio) vacio.hidden = true;
+  lista.hidden = false;
+  lista.innerHTML = guardados.map((a) =>
+    '<li class="clip">' +
+      '<button type="button" class="clip__open" data-abrir="' + esc(a.id) + '">' +
+        '<span class="clip__section">' + esc(etiquetaSeccion(a.seccion)) + '</span>' +
+        '<span class="clip__title">' + esc(a.titulo) + '</span>' +
+      '</button>' +
+      '<button type="button" class="clip__remove" data-quitar="' + esc(a.id) + '">' +
+        icono('cerrar') + '<span class="sr-only">Quitar «' + esc(a.titulo) + '» de los recortes</span>' +
+      '</button>' +
+    '</li>'
+  ).join('');
+}
+
+/* ---------------------------------------------------------
+   7. Diálogo de artículo
+   --------------------------------------------------------- */
+
+function abrirArticulo(id, desdeHistoria) {
+  const articulo = ARTICULOS.find((a) => a.id === id);
+  if (!articulo) return;
+  estado.ultimoDisparadorId = id;
+
+  const cuerpo = $('#dlg-cuerpo');
+  cuerpo.innerHTML =
+    '<p class="sheet__kicker">' + esc(articulo.kicker) + ' · ' + esc(etiquetaSeccion(articulo.seccion)) + '</p>' +
+    '<h2 class="sheet__title" id="dlg-titulo" tabindex="-1">' + esc(articulo.titulo) + '</h2>' +
+    '<p class="byline">' + firmaHTML(articulo) + '</p>' +
+    '<p class="sheet__deck">' + esc(articulo.entradilla) + '</p>' +
+    figura(articulo.img, 'sheet__figure') +
+    '<div class="sheet__text">' + articulo.cuerpo.map(rico).join('') + '</div>' + enlacesHTML(articulo) +
+    '<div class="sheet__foot">' +
+      botonRecorte(articulo.id) +
+      
+    '</div>';
+
+  const vista = $('#vista-articulo');
+  if (vista.hidden) estado.scrollGuardado = window.scrollY;
+  vista.hidden = false;
+  document.documentElement.classList.add('leyendo');
+  vista.scrollTop = 0;
+  if (desdeHistoria !== true && location.hash !== '#articulo-' + id) {
+    history.pushState({ articulo: id, scroll: estado.scrollGuardado }, '', '#articulo-' + id);
+  }
+  const titulo = $('#dlg-titulo');
+  if (titulo) titulo.focus({ preventScroll: true });
+}
+
+function cerrarVista() {
+  const vista = $('#vista-articulo');
+  if (vista.hidden) return;
+  vista.hidden = true;
+  document.documentElement.classList.remove('leyendo');
+  const y = estado.scrollGuardado || 0;
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  devolverFoco();
+}
+
+function rutaActual() {
+  const m = location.hash.match(/^#articulo-(.+)$/);
+  if (m) abrirArticulo(decodeURIComponent(m[1]), true);
+  else cerrarVista();
+}
+
+/* El disparador se busca por su id estable. Si el filtro lo ha retirado de
+   la portada, o solo queda dentro de un diálogo cerrado, caemos en la
+   acción principal visible en lugar de enfocar un nodo invisible. */
+function devolverFoco() {
+  const id = estado.ultimoDisparadorId;
+  estado.ultimoDisparadorId = null;
+  if (id) {
+    const disparador = $$('[data-abrir="' + id + '"]').find((nodo) => {
+      const contenedor = nodo.closest('dialog');
+      return !contenedor || contenedor.open;
+    });
+    if (disparador) { disparador.focus({ preventScroll: true }); return; }
+  }
+  const buscador = $('#buscador');
+  if (buscador) buscador.focus();
+}
+
+/* ---------------------------------------------------------
+   8. Avisos
+   --------------------------------------------------------- */
+
+let temporizadorAviso = null;
+function avisar(texto) {
+  const aviso = $('#aviso');
+  if (!aviso) return;
+  aviso.textContent = texto;
+  aviso.hidden = false;
+  window.clearTimeout(temporizadorAviso);
+  temporizadorAviso = window.setTimeout(() => { aviso.hidden = true; }, 2600);
+}
+
+/* ---------------------------------------------------------
+   9. Boletín
+   --------------------------------------------------------- */
+
+function validarCorreo(mostrar) {
+  const campo = $('#correo');
+  const error = $('#correo-error');
+  const valor = campo.value.trim();
+  let mensaje = '';
+
+  if (!valor) {
+    mensaje = 'Escribe tu correo para recibir el repaso de la mañana.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(valor)) {
+    mensaje = 'Falta la arroba o el dominio: revisa la dirección (ejemplo: nombre@correo.es).';
+  }
+
+  if (mostrar) {
+    campo.setAttribute('aria-invalid', mensaje ? 'true' : 'false');
+    if (error) {
+      error.textContent = mensaje;
+      error.hidden = !mensaje;
+    }
+  }
+  return !mensaje;
+}
+
+function limpiarErrorCorreo() {
+  const campo = $('#correo');
+  const error = $('#correo-error');
+  campo.setAttribute('aria-invalid', 'false');
+  if (error) { error.textContent = ''; error.hidden = true; }
+}
+
+function enviarBoletin() {
+  if (!validarCorreo(true)) {
+    $('#correo').focus();
+    return;
+  }
+  const boton = $('#enviar-boletin');
+  const texto = $('#enviar-texto');
+  const ok = $('#boletin-ok');
+  const correo = $('#correo').value.trim();
+
+  boton.disabled = true;
+  if (texto) texto.textContent = 'Enviando…';
+  if (ok) ok.hidden = true;
+
+  window.setTimeout(() => {
+    boton.disabled = false;
+    if (texto) texto.textContent = 'Suscribirme';
+    if (ok) {
+      ok.textContent = 'Listo. Hemos apuntado ' + correo + ' para la edición de mañana a las 7:30.';
+      ok.hidden = false;
+    }
+    $('#correo').value = '';
+    limpiarErrorCorreo();
+  }, 700);
+}
+
+/* ---------------------------------------------------------
+   10. Edición de noche
+   --------------------------------------------------------- */
+
+function aplicarEdicion(modo, guardar) {
+  const esNoche = modo === 'noche';
+  document.documentElement.dataset.edicion = esNoche ? 'noche' : 'dia';
+  const boton = $('#modo-noche');
+  const texto = $('#modo-noche-texto');
+  if (boton) boton.setAttribute('aria-pressed', esNoche ? 'true' : 'false');
+  if (texto) texto.textContent = esNoche ? 'Edición de día' : 'Edición de noche';
+  document.documentElement.style.colorScheme = esNoche ? 'dark' : 'light';
+  const flot = $('#tema-flotante');
+  if (flot) { flot.textContent = esNoche ? '☀️' : '🌙'; flot.setAttribute('aria-label', esNoche ? 'Cambiar a modo día' : 'Cambiar a modo noche'); }
+  if (guardar !== false) almacen.setItem('compilado:edicion', esNoche ? 'noche' : 'dia');
+}
+
+/* ---------------------------------------------------------
+   11. Arranque y escuchas
+   --------------------------------------------------------- */
+
+function recuperarPreferencias() {
+  aplicarEdicion(document.documentElement.dataset.edicion === 'noche' ? 'noche' : 'dia', false);
+  try {
+    const crudo = almacen.getItem('compilado:recortes');
+    if (crudo) {
+      const ids = JSON.parse(crudo);
+      if (Array.isArray(ids)) {
+        ids.filter((id) => ARTICULOS.some((a) => a.id === id))
+           .forEach((id) => estado.recortes.add(id));
+      }
+    }
+  } catch (e) {
+    estado.recortes.clear();
+  }
+}
+
+function ponerFecha() { return;
+  const destino = $('#hoy');
+  if (!destino) return;
+  const fecha = new Date();
+  const texto = fecha.toLocaleDateString('es-ES', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  destino.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function pintarFuentes() {
+  const f = DATOS.fuentes || [];
+  $('#fuentes').innerHTML = f.map((x) => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nombre) + '</a>').join(' · ');
+  const ko = DATOS.fuentesFallidas || [];
+  $('#fuentes-fallidas').textContent = ko.length ? 'No disponibles hoy: ' + ko.join(', ') + '.' : '';
+}
+
+function iniciar() {
+  pintarFuentes();
+  recuperarPreferencias();
+  ponerFecha();
+  pintarIndicadores();
+  actualizarContador();
+  pintar();
+  pintarRecortes();
+
+  /* Delegación desde ancestros estables: los botones se reconstruyen
+     en cada pintado, así que no se enlazan de uno en uno. */
+  document.addEventListener('click', (ev) => {
+    const seccion = ev.target.closest('[data-seccion]');
+    if (seccion) {
+      estado.seccion = seccion.dataset.seccion;
+      pintar();
+      const activo = $('[data-seccion="' + estado.seccion + '"]');
+      if (activo) activo.focus();
+      return;
+    }
+
+    const abrir = ev.target.closest('[data-abrir]');
+    if (abrir) {
+      const recortes = $('#dialogo-recortes');
+      if (recortes && recortes.open) recortes.close();
+      abrirArticulo(abrir.dataset.abrir);
+      return;
+    }
+
+    const recortar = ev.target.closest('[data-recortar]');
+    if (recortar) { alternarRecorte(recortar.dataset.recortar); return; }
+
+    const quitar = ev.target.closest('[data-quitar]');
+    if (quitar) {
+      const id = quitar.dataset.quitar;
+      const fila = quitar.closest('.clip');
+      const siguiente = fila && fila.nextElementSibling
+        ? fila.nextElementSibling.querySelector('.clip__remove')
+        : null;
+      estado.recortes.delete(id);
+      guardarRecortes();
+      actualizarContador();
+      pintar();
+      pintarRecortes();
+      const restantes = $$('#lista-recortes .clip__remove');
+      if (siguiente && document.contains(siguiente)) {
+        siguiente.focus();
+      } else if (restantes.length) {
+        restantes[0].focus();
+      } else {
+        const cerrar = $('#dialogo-recortes .sheet__close');
+        if (cerrar) cerrar.focus();
+      }
+    }
+  });
+
+  $('#abrir-recortes').addEventListener('click', () => {
+    pintarRecortes();
+    const dialogo = $('#dialogo-recortes');
+    if (!dialogo.open) dialogo.showModal();
+    const cerrar = $('#dialogo-recortes .sheet__close');
+    if (cerrar) cerrar.focus();
+  });
+
+  $('#modo-noche').addEventListener('click', () => {
+    const esNoche = document.documentElement.dataset.edicion === 'noche';
+    aplicarEdicion(esNoche ? 'dia' : 'noche');
+  });
+
+  const buscador = $('#buscador');
+  const limpiar = $('#limpiar-busqueda');
+  buscador.addEventListener('input', () => {
+    estado.busqueda = buscador.value.trim();
+    limpiar.hidden = !buscador.value;
+    pintar();
+  });
+  buscador.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && buscador.value) {
+      ev.preventDefault();
+      buscador.value = '';
+      estado.busqueda = '';
+      limpiar.hidden = true;
+      pintar();
+    }
+  });
+  limpiar.addEventListener('click', () => {
+    buscador.value = '';
+    estado.busqueda = '';
+    limpiar.hidden = true;
+    pintar();
+    buscador.focus();
+  });
+
+  $('#volver-portada').addEventListener('click', () => {
+    estado.seccion = 'portada';
+    estado.busqueda = '';
+    buscador.value = '';
+    limpiar.hidden = true;
+    pintar();
+    const inicio = $('[data-seccion="portada"]');
+    if (inicio) inicio.focus();
+  });
+
+  $('#volver-articulo').addEventListener('click', () => {
+    if (history.state && history.state.articulo) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); cerrarVista(); }
+  });
+  window.addEventListener('popstate', rutaActual);
+  window.addEventListener('hashchange', rutaActual);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('#vista-articulo').hidden) $('#volver-articulo').click(); });
+  $('#tema-flotante').addEventListener('click', () => {
+    const esNoche = document.documentElement.dataset.edicion === 'noche';
+    aplicarEdicion(esNoche ? 'dia' : 'noche');
+  });
+  if (/^#articulo-/.test(location.hash)) { estado.scrollGuardado = 0; rutaActual(); }
+  $('#dialogo-recortes').addEventListener('close', () => {
+    // Si se cerró para abrir una pieza, el foco ya pertenece al artículo.
+    if (!$('#vista-articulo').hidden) return;
+    const boton = $('#abrir-recortes');
+    if (boton) boton.focus();
+  });
+
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciar);
+} else {
+  iniciar();
+}
+</script>
+</body>
+</html>
