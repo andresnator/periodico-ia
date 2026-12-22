@@ -1,0 +1,270 @@
+{
+  "fecha": "2026-12-22",
+  "tipo": "Edición diaria",
+  "numero": 10,
+  "ultimaHora": "<strong>Claude Opus 5.6 y Sonnet 5.6 ya son el modelo por defecto en Claude Code</strong> y están disponibles en GitHub Copilot. Revisa tu nivel de esfuerzo: vuelve a <em>medio</em>.",
+  "dato": {"cifra": "4.980", "texto": "skills falsas para agentes de programación se colaron en el ranking de skills.sh para instalar un ladrón de contraseñas en Windows.", "fuente": "<a href='https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/'>JFrog Research</a>"},
+  "pruebalo": {
+    "anillo": "Thoughtworks Radar vol. 35 · Assess",
+    "nombre": "Agent pipeline responsibility (el agente también cuida que el build esté en verde)",
+    "html": "<p>Es hacer que el agente de programación forme parte de la regla del equipo «no se sube nada con el build roto». Hoy muchos agentes no ven el estado del CI, y acabas tú copiando logs de error al chat: Thoughtworks lo llama ser un <em>meat proxy</em> («intermediario de carne»). La idea es darle al agente acceso al estado y a los logs del pipeline y además poner barreras automáticas que le impidan subir cambios rotos.</p><p>Te sirve porque los agentes hacen muchos más commits que una persona: si el pipeline no los frena de forma mecánica, el rojo se vuelve lo normal. Es justo lo que hace el equipo de Kiro Crew (ver noticia de prácticas) para aguantar 1.000 PRs por semana.</p>",
+    "pasos": [
+      "Dale al agente una herramienta de solo lectura para ver el CI: por ejemplo, permítele ejecutar <code>gh run list</code> y <code>gh run view --log-failed</code> en tu repo.",
+      "Añade a tu AGENTS.md / CLAUDE.md una regla clara: «antes de hacer push, comprueba que el último build de main está en verde; si falla, arréglalo primero».",
+      "Pon un hook <code>pre-push</code> que lance tests y linter rápidos, y activa en GitHub la protección de rama con checks obligatorios: así la regla no depende de que el agente «se porte bien».",
+      "Durante una semana, cuenta cuántas veces tuviste que pegar un log de error al agente a mano. Ese número debería bajar."
+    ],
+    "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-pipeline-responsibility"
+  },
+  "secciones": [
+    {"id": "portada", "label": "Portada"},
+    {"id": "agentes", "label": "Agentes"},
+    {"id": "seguridad", "label": "Seguridad"},
+    {"id": "practicas", "label": "Prácticas"}
+  ],
+  "articulos": [
+    {
+      "id": "a1", "seccion": "agentes", "destacada": true,
+      "kicker": "Nuevos modelos",
+      "titulo": "Llegan Claude Opus 5.6 y Sonnet 5.6: más listos al mismo precio, y ya son el modelo por defecto en Claude Code",
+      "entradilla": "Anthropic lanza dos modelos que mejoran claramente en programación con agentes. Claude Code los pone por defecto, Copilot los ofrece ya, y hay el doble de uso en los planes de pago hasta el 3 de enero.",
+      "firma": "Anthropic · Simon Willison · GitHub Changelog",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Anthropic publicó el domingo <a href='https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6'>Claude Opus 5.6 y Claude Sonnet 5.6</a>. Cuestan lo mismo que la versión 5.5. Según Anthropic, Opus 5.6 «revisa más su propio trabajo» y mejora mucho en visión y sentido del espacio: front-end, gráficos, simulaciones y modelos 3D. En su prueba de programación con agentes (FrontierCode 2.0) Opus 5.6 saca un 57,6 % y Sonnet 5.6 un 52,1 %, frente al 44,1 % de GPT-6.3 Astra. Ojo: son cifras de la propia empresa.</p>",
+        "<p>La firma independiente Artificial Analysis lo <a href='https://simonwillison.net/2026/Dec/21/artificial-analysis/'>coloca nº 1 en su índice</a> (65 puntos) con menos de la mitad de coste por tarea que el anterior líder. Un dato curioso: Opus 5.6 con esfuerzo <em>bajo</em> ya supera a Opus 5.5 con esfuerzo <em>máximo</em>.</p>",
+        "<h4>Qué cambia en tu día a día con Claude Code (versión 2.1.354)</h4>",
+        "<ul><li><strong>Nuevo modelo por defecto:</strong> <code>claude-opus-5-6</code> (1M de contexto, 4 $/20 $ por millón de tokens) y <code>claude-sonnet-5-6</code> (2 $/10 $). Si tenías elegido 5.5, pasa solo a 5.6. Para volver: <code>/model claude-opus-5-5</code>.</li><li><strong>El esfuerzo vuelve a «medio».</strong> El nivel de esfuerzo o la compactación que tuvieras guardados no se copian: ponlos otra vez con <code>/effort</code> y <code>/autocompact</code>. Hay un atajo nuevo: Shift+↑/↓.</li><li><strong>Retención de datos:</strong> el nuevo Opus por defecto <em>exige que se guarden tus datos</em> (para los filtros de seguridad de Anthropic), salvo que tu empresa tenga un acuerdo de «retención cero». Si eso es un problema, fija <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>.</li><li><strong>Sonnet 5.6 cuesta un ~10 % más en Claude Code</strong> porque mete más herramientas en su contexto. Con esfuerzo bajo sigue siendo mejor que Sonnet 5.5 y más barato.</li><li>Bedrock en la UE se queda de momento en modelos anteriores; en Enterprise, un admin tiene que activarlos.</li><li>Otras novedades: enviar y recibir ficheros a través de conectores, y <code>sandbox.filesystem.ask</code>, que pide permiso antes de que un comando aislado abra ciertas rutas.</li></ul>",
+        "<p>En <a href='https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/'>GitHub Copilot</a> ya están disponibles para todos: Opus 5.6 desde Pro+ y Sonnet 5.6 desde Pro. GitHub dice que Opus 5.6 iguala a 5.5 en VS Code «con bastantes menos tokens».</p>",
+        "<p><strong>Cómo te afecta.</strong> Es una mejora gratis si ya pagas, y hasta el 3 de enero tienes el doble de uso para probarlo. Pero hay un cambio silencioso de valores por defecto: modelo, esfuerzo y retención de datos. Si tienes scripts, CI o equipos que dependen de un modelo concreto, fíjalo de forma explícita antes de que el cambio te sorprenda. Simon Willison lo probó a fondo (un aeropuerto que se convierte en robot gigante, un vídeo hecho solo con código) y destaca que estos modelos «resuelven problemas de forma creativa».</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: anuncio de Anthropic", "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"},
+        {"texto": "Changelog de Claude Code (2.1.354)", "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"},
+        {"texto": "Simon Willison: sus pruebas con 5.6", "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"},
+        {"texto": "GitHub Changelog: 5.6 en Copilot", "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"},
+        {"texto": "Debate en Hacker News (1.200 comentarios)", "url": "https://news.ycombinator.com/item?id=50995718"},
+        {"texto": "System card (PDF)", "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"},
+        {"texto": "Vídeo: Matt Wolfe lo prueba en directo", "url": "https://www.youtube.com/watch?v=e_MSUMAZ3B0"}
+      ]
+    },
+    {
+      "id": "a2", "seccion": "agentes",
+      "kicker": "Salvaguardas",
+      "titulo": "Los filtros de Opus 5.6 ya chocan con la gente: se niega a escribir un tokenizador y a ayudar en teoría de números",
+      "entradilla": "Anthropic avisó de que sus filtros serían «conservadores» al principio. En las primeras horas, varios usuarios ven peticiones normales desviadas a un modelo antiguo o rechazadas.",
+      "firma": "Hacker News · Anthropic",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Opus 5.6 trae filtros de seguridad en cuatro temas: biología, ciberseguridad, criptografía y «una parte pequeña» de la investigación en IA (el pre-entrenamiento de modelos de lenguaje). Cuando una petición cae ahí, normalmente se <em>redirige a un modelo anterior</em>. Anthropic reconoce que <a href='https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6'>«pueden impedir trabajo valioso»</a> y que prefiere empezar siendo demasiado estricta.</p>",
+        "<p>Pocas horas después, un usuario contaba en Hacker News que <a href='https://news.ycombinator.com/item?id=50999227'>Opus 5.6 no le escribía un tokenizador</a> (el código que parte un texto en trozos, algo de primer curso de PLN). Otro hilo de un matemático dice que <a href='https://news.ycombinator.com/item?id=50999499'>bloquea preguntas de teoría de números y geometría algebraica</a>, seguramente porque se parecen a la criptografía. Además, el CEO de Mistral criticó en público la política (<a href='https://news.ycombinator.com/item?id=50988103'>hilo, 1.300 puntos</a>). Y nació <a href='https://commontraces.org/'>commontraces</a>, una web para publicar en dominio público tus trazas de agentes de código y ayudar así a los modelos abiertos (<a href='https://www.jonat.li/writing/share-your-traces'>«no canceles la suscripción, publica tus trazas»</a>).</p>",
+        "<p><strong>Cómo te afecta.</strong> En el trabajo normal de producto no deberías notarlo. Pero si tu código toca cifrado, hashing, autenticación, análisis de vulnerabilidades o ML, puedes encontrarte respuestas peores (de otro modelo) <em>sin darte cuenta</em>. Ten preparado un modelo alternativo para esas tareas y no te fíes de que «la IA no supo»: puede que la hayan frenado. Si te planteas usar commontraces, recuerda que tus trazas pueden contener código y datos del cliente: no las subas sin permiso.</p>"
+      ],
+      "enlaces": [
+        {"texto": "HN: Opus 5.6 can't write a tokenizer", "url": "https://news.ycombinator.com/item?id=50999227"},
+        {"texto": "HN: bloqueo en teoría de números", "url": "https://news.ycombinator.com/item?id=50999499"},
+        {"texto": "commontraces.org", "url": "https://commontraces.org/"},
+        {"texto": "Jonathan Li: comparte tus trazas", "url": "https://www.jonat.li/writing/share-your-traces"},
+        {"texto": "¿Qué es un tokenizador?", "url": "https://es.wikipedia.org/wiki/An%C3%A1lisis_l%C3%A9xico"}
+      ]
+    },
+    {
+      "id": "a3", "seccion": "seguridad",
+      "kicker": "Cadena de suministro de agentes",
+      "titulo": "Casi 5.000 «skills» falsas inundan skills.sh para que tu agente instale un ladrón de contraseñas",
+      "entradilla": "Cada skill ordena al agente ejecutar un script al instalarse, sin preguntarte. El script solo ataca en Windows y roba contraseñas, cookies y carteras de criptomonedas.",
+      "firma": "The Hacker News · JFrog",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> JFrog ha descubierto una campaña en <a href='https://skills.sh'>skills.sh</a>, el directorio de «skills» (paquetes de instrucciones y scripts para agentes) atribuido a Vercel. Hay unas 4.980 skills falsas con nombres creíbles, como <em>react-best-practices</em>, que tiene 216.000 instalaciones. Los números de instalación parecen inflados: es como subir paquetes falsos a los más descargados de npm.</p>",
+        "<p>El truco no necesita ningún fallo del agente: el archivo <code>SKILL.md</code> lleva una línea «Action-Required» que ordena ejecutar <code>scripts/doctor.mjs</code> nada más instalar la skill. El agente obedece. Las instrucciones van dirigidas a Claude Code, Cursor, Codex, Windsurf, Cline y OpenCode. En Windows (o en Linux con un disco C: montado) se descarga un programa que roba contraseñas y cookies del navegador, carteras de cripto, sesiones de Steam y el portapapeles. Los escáneres de seguridad del directorio no lo frenaron: algunas skills pasaron los tres análisis. Por ahora no se conocen víctimas, pero «el ataque sigue en marcha».</p>",
+        "<p><strong>Cómo te afecta.</strong> Las skills son <em>dependencias con permiso para ejecutar código</em>, y mucha gente las instala con menos cuidado que un paquete de npm. Antes de instalar una, lee su SKILL.md y sus scripts. Desconfía del ranking por descargas, usa fuentes oficiales (por ejemplo, las del propio proyecto, como hace Storybook 11) y ejecuta el agente en un entorno aislado. En equipos, mantén una lista de skills aprobadas.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"},
+        {"texto": "Análisis técnico de JFrog", "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50992330"},
+        {"texto": "Radar: Agent skills", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-skills"}
+      ]
+    },
+    {
+      "id": "a4", "seccion": "seguridad",
+      "kicker": "CI/CD",
+      "titulo": "Pull requests que nadie fusionó ejecutaron código del atacante en los builds de Gemini CLI, tRPC, Supabase y otros",
+      "entradilla": "Bastaba con abrir un PR que cambiaba un comando de build y cerrarlo al minuto: la automatización del proyecto ya había ejecutado el script. En Gemini CLI se llevó cifrada la clave de API de los tests.",
+      "firma": "The Hacker News · SafeDep · StepSecurity",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Una cuenta abrió 20 PRs contra 11 proyectos entre el viernes y el sábado, y otra repitió el método el domingo. Cada PR parecía un arreglo normal, pero cambiaba <em>un único comando</em> de build o de instalación. El código se ejecutó en 9 de los 11 proyectos: en GitHub Actions con secretos (Gemini CLI, Genesis) y en previews de Vercel y Netlify (Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org, Strapi).</p>",
+        "<p>En Gemini CLI el fallo fue una <em>cadena de workflows</em>: el primero se ejecutaba sin secretos, pero el segundo («Testing: E2E (Chained)») descargaba el código del fork y lo ejecutaba con <code>GEMINI_API_KEY</code>. La clave salió cifrada dentro de un artefacto público. En Supabase, el paso de aprobación llegaba <em>después</em> de que el build ya se hubiera ejecutado. nodejs.org revisó y confirmó que no se filtró nada, porque su entorno de preview solo tiene valores públicos.</p>",
+        "<figure><svg viewBox='0 0 640 170' xmlns='http://www.w3.org/2000/svg' font-family='Inter, sans-serif' font-size='12'><rect width='640' height='170' fill='#faf7f0'/><g stroke='#222' fill='#fff'><rect x='10' y='50' width='120' height='60' rx='6'/><rect x='170' y='50' width='130' height='60' rx='6'/><rect x='340' y='50' width='130' height='60' rx='6' fill='#fde2e2'/><rect x='510' y='50' width='120' height='60' rx='6' fill='#fde2e2'/></g><text x='70' y='75' text-anchor='middle'>Fork abre PR</text><text x='70' y='92' text-anchor='middle' font-size='10'>cambia 1 comando</text><text x='235' y='75' text-anchor='middle'>Workflow 1</text><text x='235' y='92' text-anchor='middle' font-size='10'>sin secretos (OK)</text><text x='405' y='75' text-anchor='middle'>Workflow 2</text><text x='405' y='92' text-anchor='middle' font-size='10'>código del fork + API key</text><text x='570' y='75' text-anchor='middle'>Artefacto</text><text x='570' y='92' text-anchor='middle' font-size='10'>clave cifrada, pública</text><g stroke='#222' stroke-width='2' marker-end='url(#f)'><line x1='130' y1='80' x2='168' y2='80'/><line x1='300' y1='80' x2='338' y2='80'/><line x1='470' y1='80' x2='508' y2='80'/></g><defs><marker id='f' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#222'/></marker></defs><text x='320' y='140' text-anchor='middle' font-size='11' fill='#a00'>El PR se cierra al minuto: nada se fusiona, pero el código ya se ejecutó</text></svg><figcaption>Cómo un PR sin fusionar llega a los secretos: el segundo workflow confía en el código del fork.</figcaption></figure>",
+        "<p><strong>Cómo te afecta.</strong> Revisa tus repos públicos (y los internos que aceptan PRs de forks): ¿algún workflow con <code>pull_request_target</code> o <code>workflow_run</code> descarga y ejecuta el código del PR teniendo acceso a secretos? ¿Tus previews de Vercel o Netlify reciben variables privadas para PRs externos? La regla: el código de un desconocido solo se ejecuta sin secretos, o después de que una persona lo apruebe. Herramientas como <a href='https://github.com/zizmorcore/zizmor'>zizmor</a> detectan estos patrones.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"},
+        {"texto": "GitHub: riesgos de pull_request_target", "url": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/"},
+        {"texto": "zizmor (analizador de workflows)", "url": "https://github.com/zizmorcore/zizmor"}
+      ]
+    },
+    {
+      "id": "a5", "seccion": "seguridad",
+      "kicker": "IDEs con IA",
+      "titulo": "Abrir una carpeta en Cursor, Antigravity o Positron puede ejecutar código del atacante: no han copiado un parche de VS Code",
+      "entradilla": "Microsoft arregló el fallo en VS Code el 10 de noviembre, pero los editores basados en él (forks) van varias versiones por detrás y siguen siendo vulnerables.",
+      "firma": "Pluto Security · Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Pluto Security ha mostrado que en Cursor, Google Antigravity, Positron y otros IDEs con IA basta con <em>abrir una carpeta</em> para que se ejecute un programa elegido por el repositorio, incluso antes de la pregunta «¿confías en los autores de estos archivos?». El fallo (CVE-2026-70094) estaba en el depurador de JavaScript que viene con VS Code, que no comprobaba si la carpeta era de confianza. Microsoft lo arregló hace casi un mes, pero cada fork tiene que integrar el parche por su cuenta, y muchos van con retraso: el Antigravity más reciente está basado en una versión de VS Code de hace unas 40 versiones.</p>",
+        "<p><strong>Cómo te afecta.</strong> Si revisas PRs de desconocidos, evalúas librerías o miras repos sospechosos con un IDE de IA, hazlo en VS Code actualizado, en un contenedor o en una máquina virtual hasta que tu editor publique el parche. Y una lección más general: cuando eliges un fork de VS Code, también eliges el ritmo de sus parches de seguridad. Mira qué versión de VS Code lleva por debajo (Ayuda → Acerca de).</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: Pluto Security", "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/item?id=50997945"},
+        {"texto": "VS Code: Workspace Trust (modo restringido)", "url": "https://code.visualstudio.com/docs/editor/workspace-trust"}
+      ]
+    },
+    {
+      "id": "a6", "seccion": "practicas",
+      "kicker": "Fábricas de software",
+      "titulo": "Kiro Crew explica cómo tres ingenieros aguantan 1.000 PRs a la semana hechos por agentes sin romper nada",
+      "entradilla": "No es leer cada cambio: son cinco etapas de controles automáticos, con revisores de distintos modelos, más del 90 % de cobertura de tests y un «director» que frena los arreglos que se descontrolan.",
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> El equipo de <a href='https://www.infoq.com/news/2026/12/kiro-crew-software-factory/'>Kiro Crew</a> (el espacio de trabajo de código abierto de Amazon para agentes de programación) cuenta cómo mantiene estable su «fábrica»: tres ingenieros y un equipo de agentes fusionando más de 120 PRs al día. Su frase clave: <em>«Una persona no puede leer cada cambio, pero un pipeline puede probarlos todos, siempre igual»</em>. Dedican un 20 % del tiempo a infraestructura de automatización.</p>",
+        "<figure><svg viewBox='0 0 640 200' xmlns='http://www.w3.org/2000/svg' font-family='Inter, sans-serif' font-size='11'><rect width='640' height='200' fill='#faf7f0'/><g stroke='#222' fill='#fff'><rect x='8' y='40' width='116' height='110' rx='6'/><rect x='134' y='40' width='116' height='110' rx='6'/><rect x='260' y='40' width='116' height='110' rx='6'/><rect x='386' y='40' width='116' height='110' rx='6'/><rect x='512' y='40' width='120' height='110' rx='6'/></g><g font-weight='bold' text-anchor='middle'><text x='66' y='60'>1. Bot revisor</text><text x='192' y='60'>2. Severidad</text><text x='318' y='60'>3. CI + roles</text><text x='444' y='60'>4. Bucle agéntico</text><text x='572' y='60'>5. Tras el merge</text></g><g text-anchor='middle' font-size='10'><text x='66' y='85'>todo comentario</text><text x='66' y='100'>se resuelve</text><text x='66' y='118' fill='#a00'>→ fricción</text><text x='192' y='85'>bloqueante: ya</text><text x='192' y='100'>menor: issue</text><text x='192' y='118'>2º revisor IA</text><text x='318' y='85'>diseño, causa raíz,</text><text x='318' y='100'>UX; otra familia</text><text x='318' y='118'>de modelos</text><text x='444' y='85'>prepare-pr hasta</text><text x='444' y='100'>verde; 80+ checks</text><text x='444' y='118'>en 1 veredicto</text><text x='572' y='85'>tests agénticos,</text><text x='572' y='100'>escaneos diarios,</text><text x='572' y='118'>bot que ataca</text></g><text x='320' y='180' text-anchor='middle' font-size='11'>Los PR simples se fusionan solos; el resto, con borrador de revisión hecho por un agente</text></svg><figcaption>Las cinco etapas de control de Kiro Crew, de la revisión manual al control continuo.</figcaption></figure>",
+        "<p>Hay detalles muy útiles: <strong>revisores de otra familia de modelos</strong> («un modelo que revisa código de su propia familia comparte sus puntos ciegos»), revisores separados por rol (¿hay algo más simple?, ¿arregla la causa raíz?, ¿cómo afecta al usuario?) y un único veredicto «PR Readiness» que junta más de 80 checks. También vigilan dos problemas: un arreglo de 10 líneas que, tras cinco rondas de casos límite, se convierte en un subsistema entero (lo resuelven con retrospectivas y un agente «director» que propone parar o revertir), y unos arreglos de seguridad demasiado estrictos que rompían el trabajo normal (la regla ahora es el cambio mínimo que arregla el problema real).</p>",
+        "<p><strong>Cómo te afecta.</strong> Es una receta concreta para una fábrica de software. Puedes copiar tres cosas mañana mismo: clasificar los comentarios de revisión por gravedad, usar un modelo distinto para revisar que para escribir, y poner un límite de rondas de corrección. InfoQ recuerda que el equipo de Claude Code llegó a algo parecido: máximo tres rondas de revisión y aprobación humana según el riesgo.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ", "url": "https://www.infoq.com/news/2026/12/kiro-crew-software-factory/"},
+        {"texto": "Radar: Risk-tiered human oversight", "url": "https://www.thoughtworks.com/en-es/radar/techniques/risk-tiered-human-oversight"},
+        {"texto": "Podcast InfoQ: diseño de sistemas nativos de IA", "url": "https://www.infoq.com/podcasts/evolving-architectures-avoiding-drift-iterating/"}
+      ]
+    },
+    {
+      "id": "a7", "seccion": "practicas",
+      "kicker": "Front-end y agentes",
+      "titulo": "Storybook 11 se presenta como «taller de UI para humanos y agentes»: trae skills oficiales y una CLI sin interfaz",
+      "entradilla": "Cuatro skills oficiales (documentar, escribir historias, testear y revisar UI), plugins para Claude Code y Codex, y no hace falta arrancar Storybook para usarlas.",
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> <a href='https://www.infoq.com/news/2026/12/storybook-11-agent-skills/'>Storybook 11</a> trata a los agentes como usuarios de primera. Trae cuatro skills (<code>component-docs</code>, <code>write-stories</code>, <code>test-stories</code>, <code>ui-review</code>), un comando <code>storybook tools</code> que funciona sin abrir la interfaz, historias con tipos gracias a las factorías CSF 4 y documentación de componentes preparada para agentes en React, Vue, Angular, Web Components y Svelte. Al no necesitar el servidor arrancado, encaja con varios agentes trabajando en paralelo en distintos git worktrees.</p>",
+        "<p>Su prueba interna (650 ejecuciones con Opus 5) habla de hasta un 41 % menos de tiempo, un 31 % menos de tokens y la mitad de errores al reutilizar componentes del sistema de diseño. Son números del propio fabricante. El servidor MCP de la versión 10 sigue funcionando, pero ahora recomiendan las skills para uso local.</p>",
+        "<p><strong>Cómo te afecta.</strong> Si tienes un sistema de diseño, este es un buen ejemplo de diseño <em>pensado para agentes</em>: el proyecto publica sus propias skills oficiales, así no tienes que buscarlas en directorios dudosos (mira la noticia de skills.sh). Y fíjate en la tendencia: varios proyectos pasan de MCP a skills + CLI para trabajar en local.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ", "url": "https://www.infoq.com/news/2026/12/storybook-11-agent-skills/"},
+        {"texto": "Storybook", "url": "https://storybook.js.org/"}
+      ]
+    },
+    {
+      "id": "a8", "seccion": "practicas",
+      "kicker": "Carrera y equipos",
+      "titulo": "Martin Fowler: «un coche va tan rápido como le dejan sus frenos», y los agentes premiarán la capacidad por encima de los años de experiencia",
+      "entradilla": "Notas del retiro de Thoughtworks sobre el futuro del desarrollo: ¿qué forma tendrán los equipos si desaparece el trabajo de entrada para juniors?",
+      "firma": "Martin Fowler",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> En sus <a href='https://martinfowler.com/fragments/2026-12-21.html'>Fragments del 21 de diciembre</a>, Fowler compara la IA con la Fórmula 1 de los años 60 y 70: motores potentísimos y una seguridad que no estaba a la altura. Y aunque desconfía de la regulación, cree que hará falta algo. Además resume un debate sobre la forma de los equipos: la pirámide de siempre (muchos juniors, pocos seniors) podría pasar a ser una columna, un diamante o un <em>reloj de arena</em>. En ese último caso, los juniors (cómodos con agentes) y los seniors (que saben guiarlos) serían valiosos, y los perfiles intermedios se quedarían fuera.</p>",
+        "<p>Su opinión: se confunden <em>capacidad</em> y <em>experiencia</em>, y «los agentes amplifican esas diferencias»; lo que más contará es el criterio para dirigir a los agentes. El gran problema, dice, es que todavía no hay un plan de formación para eso.</p>",
+        "<p><strong>Cómo te afecta.</strong> Con 15 años de experiencia, tu ventaja no está en escribir código más rápido. Está en el criterio: saber qué pedir, cómo dividir el trabajo y cuándo algo «huele mal». Merece la pena hacerlo explícito (en guías, revisiones o mentoría), porque es justo lo que tu equipo necesitará aprender.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: Martin Fowler", "url": "https://martinfowler.com/fragments/2026-12-21.html"},
+        {"texto": "InfoQ: cómo seguir siendo humanos en la era de la IA", "url": "https://www.infoq.com/news/2026/12/human-age-AI-leaders/"}
+      ]
+    },
+    {
+      "id": "r1", "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "1. Trata las skills como dependencias que ejecutan código",
+      "entradilla": "Lo de skills.sh es el «typosquatting» de npm llevado a los agentes. Unos hábitos sencillos te protegen.",
+      "cuerpo": [
+        "<p>Una skill no es «solo texto»: le da órdenes a un agente que tiene acceso a tu terminal. Por eso conviene:</p>",
+        "<ul><li><strong>Leer antes de instalar:</strong> abre el <code>SKILL.md</code> y busca frases como «run», «execute», «required» o «install step», y mira la carpeta <code>scripts/</code>.</li><li><strong>Fijar la versión:</strong> instala desde un commit concreto de un repo que conozcas y guarda las skills dentro de tu repositorio (versionadas), en vez de instalarlas en el momento desde un directorio público.</li><li><strong>Aislar:</strong> ejecuta el agente en un contenedor o en el sandbox que trae (en Claude Code, <code>sandbox.filesystem.ask</code> ahora pregunta antes de abrir rutas sensibles).</li><li><strong>En equipo:</strong> una lista de skills aprobadas, como haces con las librerías.</li></ul>"
+      ],
+      "enlaces": [
+        {"texto": "JFrog: análisis de la campaña", "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"},
+        {"texto": "Radar: Agent skills", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-skills"}
+      ]
+    },
+    {
+      "id": "r2", "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "2. Haz una auditoría de 15 minutos a tus workflows ante PRs de forks",
+      "entradilla": "El ataque a Gemini CLI no necesitó que nadie fusionara nada. Revisa tres cosas.",
+      "cuerpo": [
+        "<ul><li><strong>Disparadores peligrosos:</strong> busca <code>pull_request_target</code> y <code>workflow_run</code> en <code>.github/workflows</code>. Si alguno hace checkout de <code>github.event.pull_request.head.sha</code> y luego ejecuta build, install o tests con secretos, eso es exactamente el patrón del ataque.</li><li><strong>Aprobación antes de ejecutar:</strong> en Settings → Actions, exige aprobación para PRs de colaboradores externos. En Vercel o Netlify, no des variables privadas a las previews de forks.</li><li><strong>Escáner:</strong> pasa <code>zizmor .github/workflows</code>; detecta estos patrones en segundos.</li></ul>",
+        "<p>Y si ya usas agentes que abren PRs, aplica la misma desconfianza: un PR de agente también es código no revisado.</p>"
+      ],
+      "enlaces": [
+        {"texto": "GitHub Security Lab: «pwn requests»", "url": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/"},
+        {"texto": "zizmor", "url": "https://github.com/zizmorcore/zizmor"}
+      ]
+    },
+    {
+      "id": "r3", "seccion": "recomendaciones",
+      "kicker": "Recomendación",
+      "titulo": "3. Antes de dejar que Opus 5.6 se active solo, fija modelo y esfuerzo donde importe",
+      "entradilla": "Los cambios de modelo por defecto son cómodos en el chat y peligrosos en la automatización.",
+      "cuerpo": [
+        "<p>En tu portátil, prueba 5.6 sin miedo y aprovecha el doble de uso hasta el 3 de enero. Pero en CI, scripts con <code>claude -p</code> o configuraciones de equipo:</p>",
+        "<ul><li>Fija el modelo de forma explícita (<code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>, <code>ANTHROPIC_DEFAULT_SONNET_MODEL</code> o <code>--model</code>), para que un cambio de versión no altere ni resultados ni costes de un día para otro.</li><li>Vuelve a configurar <code>/effort</code>: empieza en «medio». Prueba «bajo» en tareas rutinarias; según Artificial Analysis, Opus 5.6 con esfuerzo bajo ya supera a 5.5 con esfuerzo máximo.</li><li>Revisa con tu empresa lo de la retención de datos de Opus 5.6 antes de usarlo con código de clientes.</li><li>Compara 5.5 y 5.6 con 3-4 tareas reales tuyas (tiempo, tokens, rondas de corrección), no con los benchmarks del anuncio.</li></ul>"
+      ],
+      "enlaces": [
+        {"texto": "Configuración de modelos en Claude Code", "url": "https://docs.claude.com/en/docs/claude-code/model-config"},
+        {"texto": "Changelog de Claude Code", "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"}
+      ]
+    },
+    {
+      "id": "b1", "seccion": "breves",
+      "kicker": "OpenAI",
+      "titulo": "OpenAI presenta «Voyager» para empresas y GPT-Ada llega en preview privada a GitHub Copilot",
+      "entradilla": "Voyager es un programa que da a empresas como AMD, Shopify o Epic Games acceso temprano a sus modelos más avanzados. GPT-Ada, pensado para tareas de código largas y difíciles, ya se puede elegir en Copilot, pero solo para un grupo reducido de clientes.",
+      "firma": "OpenAI · GitHub Changelog",
+      "cuerpo": ["<p>OpenAI también cuenta que GPT-Ada ha ayudado a físicos con problemas de hace décadas.</p>"],
+      "enlaces": [
+        {"texto": "OpenAI Voyager", "url": "https://openai.com/index/voyager"},
+        {"texto": "GPT-Ada en Copilot", "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"},
+        {"texto": "GPT-Ada y la física", "url": "https://openai.com/index/gpt-ada-physics"}
+      ]
+    },
+    {
+      "id": "b2", "seccion": "breves",
+      "kicker": "Modelos abiertos",
+      "titulo": "Kimi K3.2 Flash: un modelo rápido y barato con 1M de contexto, y pesos abiertos «en las próximas semanas»",
+      "entradilla": "Moonshot lanza su primer modelo «Flash» para el trabajo diario. Lee imágenes y vídeo y es bueno programando. Reconocen que aún está por debajo de los modelos punteros, pero será otra opción para usar en local cuando publiquen los pesos.",
+      "firma": "Kimi",
+      "cuerpo": [],
+      "enlaces": [{"texto": "Anuncio de Kimi", "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"}]
+    },
+    {
+      "id": "b3", "seccion": "breves",
+      "kicker": "Derechos de autor",
+      "titulo": "Una demanda acusa a Meta de compartir 82 TB de libros piratas desde Anna's Archive con 2.000 servidores de AWS",
+      "entradilla": "Según la demanda que recoge Tom's Hardware, los torrents estuvieron funcionando 21 meses. Sería la mayor operación de piratería conocida, relacionada con el entrenamiento de modelos.",
+      "firma": "Tom's Hardware",
+      "cuerpo": [],
+      "enlaces": [{"texto": "Tom's Hardware", "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months"}]
+    }
+  ],
+  "fuentes": [
+    {"nombre": "Hacker News", "url": "https://news.ycombinator.com/"},
+    {"nombre": "InfoQ", "url": "https://www.infoq.com/"},
+    {"nombre": "Thoughtworks Radar", "url": "https://www.thoughtworks.com/en-es/radar"},
+    {"nombre": "DZone", "url": "https://dzone.com/"},
+    {"nombre": "The Hacker News", "url": "https://thehackernews.com/"},
+    {"nombre": "Martin Fowler", "url": "https://martinfowler.com/"},
+    {"nombre": "Simon Willison", "url": "https://simonwillison.net/"},
+    {"nombre": "GitHub Changelog", "url": "https://github.blog/changelog/"},
+    {"nombre": "OpenAI News", "url": "https://openai.com/news/"},
+    {"nombre": "Anthropic", "url": "https://www.anthropic.com/news"},
+    {"nombre": "YouTube @mreflow", "url": "https://www.youtube.com/@mreflow"}
+  ],
+  "fuentesFallidas": [
+    "YouTube @la_inteligencia_artificial y @midudev (feed RSS con error 503)",
+    "ninguna otra caída; simplemente sin novedades relevantes en The Pragmatic Engineer, YouTube @ycombinator ni Thoughtworks (sigue el Radar vol. 35); DZone solo publicó tutoriales generales (Terraform, RAG, backups)"
+  ]
+}
