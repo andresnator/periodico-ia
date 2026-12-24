@@ -1,0 +1,275 @@
+{
+  "fecha": "2026-12-24",
+  "tipo": "Edición diaria",
+  "numero": 12,
+  "ultimaHora": "<strong>Si tienes Grafana:</strong> fallo crítico (CVE-2026-142621, nota 9,2 de 10) en «SQL Expressions». Cualquiera con permiso de solo lectura, o un visitante anónimo si lo tienes permitido, puede ejecutar código en el servidor. Actualiza ya. <a href='https://thehackernews.com/2026/12/grafana-patches-critical-sql.html'>Más información</a>",
+  "dato": {
+    "cifra": "21.337",
+    "texto": "fallos de seguridad corregidos en proyectos <em>open source</em> gracias a los avisos del escáner de IA de Anthropic desde octubre. Y un detalle llamativo: los parches que propuso Claude metieron <strong>cuatro veces menos bugs nuevos</strong> que los escritos por los propios mantenedores.",
+    "fuente": "<a href='https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html'>The Hacker News</a> · <a href='https://www.anthropic.com/research/oss-scanner-dec-2026'>Anthropic</a>"
+  },
+  "pruebalo": {
+    "anillo": "Thoughtworks Radar vol. 35 · Assess",
+    "nombre": "Omnigent (una capa de control común por encima de tus agentes de código)",
+    "html": "<p>Omnigent es un proyecto <em>open source</em> de Databricks. Es un «meta-harness»: no es otro agente, sino una capa que se pone <strong>por encima</strong> de Claude Code, Codex, Pi o agentes definidos en YAML. Así las mismas reglas valen para todos: límites de gasto, pedir permiso antes de algo arriesgado y un sandbox del sistema operativo que limita qué ficheros y qué red puede tocar el agente. Además, mete las credenciales en las peticiones <strong>sin que el agente pueda leerlas</strong>.</p><p>Te sirve si en tu equipo cada uno usa un agente distinto y queréis las mismas barandillas para todos. Es justo lo que Databricks cuenta hoy en la noticia de la fábrica de software. Ojo: el propio proyecto se declara en fase <em>alpha</em>, y Thoughtworks avisa de que aún no está claro cuál es la buena forma de abstraer a los agentes. Pruébalo en un proyecto personal, no en producción.</p>",
+    "pasos": [
+      "Lee la ficha del Radar y el repositorio de Omnigent (enlazado desde la ficha) para ver qué agentes soporta tu versión.",
+      "Instálalo en tu portátil y abre dos sesiones en paralelo (por ejemplo, Claude Code y Codex) sobre un repo de prueba: verás la «bandeja de entrada» de sesiones.",
+      "Define una política sencilla: tope de gasto por sesión y aprobación obligatoria antes de un git push o de borrar ficheros.",
+      "Activa el sandbox y comprueba que el agente NO puede leer ~/.ssh ni tus ficheros .env. Si puede, la configuración está mal.",
+      "Apunta qué te ha resuelto y qué no: así sabrás si merece la pena llevarlo a tu equipo cuando salga de alpha."
+    ],
+    "url": "https://www.thoughtworks.com/en-es/radar/platforms/omnigent"
+  },
+  "secciones": [
+    {"id": "portada", "label": "Portada"},
+    {"id": "agentes", "label": "Agentes"},
+    {"id": "seguridad", "label": "Seguridad"},
+    {"id": "calidad", "label": "Calidad IA"},
+    {"id": "modelos", "label": "Modelos"},
+    {"id": "practicas", "label": "Prácticas"}
+  ],
+  "articulos": [
+    {
+      "id": "a1", "seccion": "agentes", "kicker": "Claude Code",
+      "titulo": "Anthropic cambia su guía de Claude Code: menos «prompts» con mayúsculas y más reglas automáticas alrededor del agente",
+      "entradilla": "Como los agentes ya trabajan horas solos, aprobar cada comando a mano no tiene sentido. La nueva receta: un CLAUDE.md corto, reglas que no se pueden saltar (hooks, deny, CI) y el modo auto para el resto.",
+      "destacada": true,
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Anthropic ha actualizado su «playbook» (guía de buenas prácticas) de Claude Code. Antes, la forma de dirigir al agente era escribir instrucciones muy enfáticas en el fichero <code>CLAUDE.md</code>: avisos en MAYÚSCULAS, recetas paso a paso, trucos para modelos antiguos. Ahora dicen que eso <strong>puede empeorar</strong> a los modelos nuevos: aplican reglas de más o arrastran limitaciones que ya no existen.</p>",
+        "<p><strong>La idea nueva:</strong> la vigilancia se reparte en tres capas: el modelo, el <em>harness</em> (todo lo que envuelve al modelo: permisos, hooks, herramientas) y el entorno donde se ejecuta (sandbox, CI). Y el trabajo diario se organiza en cuatro verbos: <em>dirigir, aprobar, comprobar y orquestar</em>.</p>",
+        "<figure><svg viewBox='0 0 640 210' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect x='20' y='20' width='600' height='170' rx='10' fill='#e8f4ff' stroke='#369'/><text x='40' y='42' font-weight='bold'>3. Entorno: sandbox, CI idéntico en cada PR</text><rect x='60' y='55' width='520' height='120' rx='10' fill='#ffd' stroke='#963'/><text x='80' y='77' font-weight='bold'>2. Harness: deny rules, hooks, modo auto (clasificador)</text><rect x='120' y='90' width='400' height='70' rx='10' fill='#dfd' stroke='#363'/><text x='320' y='118' text-anchor='middle' font-weight='bold'>1. Modelo</text><text x='320' y='140' text-anchor='middle' font-size='12'>CLAUDE.md corto: solo lo que no se deduce del código</text></svg><figcaption>Las tres capas de control. Las reglas que «nunca» se pueden romper van en las capas 2 y 3, no en el texto del prompt.</figcaption></figure>",
+        "<p><strong>Comandos concretos que recomiendan:</strong></p><ul><li><code>/context</code>: cuánto ocupa (en tokens) tu CLAUDE.md.</li><li><code>/doctor prompt-audit</code>: marca las instrucciones que el modelo actual ya no necesita.</li><li><code>/permissions</code>: revisa permisos antiguos guardados en <code>settings.local.json</code>. Ojo con los que creaste pulsando «Sí, y no vuelvas a preguntar»: una regla como <code>Bash(git push *)</code> se salta el clasificador por completo.</li><li><code>/auto-mode-setup</code> y <code>claude auto-mode critique</code>: para describir en <code>~/.claude/settings.json</code> qué se permite (por ejemplo, desplegar a staging) y qué nunca (por ejemplo, mandar el código a servicios externos). Mantén el token <code>$defaults</code> para no perder las reglas de serie.</li></ul>",
+        "<p><strong>Datos:</strong> en una prueba con 1.053 personas, solo el 14 % de los humanos detectó un comando peligroso escondido; el modo auto bloqueó el 89 %. Pero es una defensa <em>probabilística</em> (acierta casi siempre, no siempre). Para lo irreversible (producción, borrados) siguen haciendo falta reglas deterministas y sandbox.</p>",
+        "<p><strong>Dos trampas a evitar:</strong> si usas <code>claude -p</code> en scripts, el modo auto no viene activado: hay que pasar <code>--permission-mode auto</code>. Y si pones <code>permissions.ask</code> en la configuración compartida del repo, las sesiones desatendidas en la nube se quedan <strong>colgadas</strong> esperando a alguien. Las preguntas de seguridad personales van en tu configuración local.</p>",
+        "<p><strong>Qué significa para ti.</strong> Trata la configuración del agente como infraestructura, no como literatura: revísala, pruébala y versiónala. Encaja con el Pruébalo de ayer (<em>harness quality evaluation</em>) y con el de hoy (Omnigent).</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ — Anthropic Shifts Claude Code Best Practices", "url": "https://www.infoq.com/news/2026/12/claude-code-playbook/"},
+        {"texto": "Changelog de Claude Code (versión 2.1.358)", "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"},
+        {"texto": "Radar: Agent instruction bloat (instrucciones que engordan)", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-instruction-bloat"}
+      ]
+    },
+    {
+      "id": "a2", "seccion": "agentes", "kicker": "Fábricas de software",
+      "titulo": "Databricks enseña su fábrica de software: un agente jefe, agentes con roles y un tablero de tickets como memoria",
+      "entradilla": "2.000 ingenieros la usan a diario. El 70 % de las sesiones ya arranca en sandboxes en la nube, y un enrutado a modelos más baratos ahorró un 30 % sin perder calidad.",
+      "firma": "InfoQ · Simon Willison",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> En la QCon AI de Nueva York, dos ingenieros de Databricks explicaron cómo organizan a sus agentes de código. Cada «fábrica» empieza con un <strong>mandato</strong>: qué puede decidir el agente solo y qué necesita a un humano. Ejemplo literal: «un bug pequeño o mejorar un test, fusiónalo, no me necesitas».</p>",
+        "<figure><svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><defs><marker id='f2' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#333'/></marker></defs><rect x='10' y='80' width='120' height='50' rx='8' fill='#eef' stroke='#336'/><text x='70' y='102' text-anchor='middle'>Slack, alertas,</text><text x='70' y='120' text-anchor='middle'>PRs</text><rect x='170' y='80' width='120' height='50' rx='8' fill='#ffd' stroke='#963'/><text x='230' y='110' text-anchor='middle'>Agente jefe</text><rect x='340' y='10' width='130' height='36' rx='8' fill='#dfd' stroke='#363'/><text x='405' y='33' text-anchor='middle'>«Producto»</text><rect x='340' y='87' width='130' height='36' rx='8' fill='#dfd' stroke='#363'/><text x='405' y='110' text-anchor='middle'>«Ingeniero»</text><rect x='340' y='164' width='130' height='36' rx='8' fill='#dfd' stroke='#363'/><text x='405' y='187' text-anchor='middle'>«Revisor»</text><rect x='510' y='60' width='120' height='90' rx='8' fill='#e8f4ff' stroke='#369'/><text x='570' y='95' text-anchor='middle'>Tablero de</text><text x='570' y='113' text-anchor='middle'>tickets</text><text x='570' y='131' text-anchor='middle' font-size='11'>(fuente de verdad)</text><line x1='130' y1='105' x2='170' y2='105' stroke='#333' marker-end='url(#f2)'/><line x1='290' y1='105' x2='340' y2='28' stroke='#333' marker-end='url(#f2)'/><line x1='290' y1='105' x2='340' y2='105' stroke='#333' marker-end='url(#f2)'/><line x1='290' y1='105' x2='340' y2='182' stroke='#333' marker-end='url(#f2)'/><line x1='470' y1='28' x2='510' y2='80' stroke='#369' stroke-dasharray='4'/><line x1='470' y1='105' x2='510' y2='105' stroke='#369' stroke-dasharray='4'/><line x1='470' y1='182' x2='510' y2='130' stroke='#369' stroke-dasharray='4'/></svg><figcaption>Si una sesión se reinicia, recupera el contexto leyendo su ticket. El humano aprueba las features y fusiona los PRs.</figcaption></figure>",
+        "<ul><li><strong>Roles:</strong> sin roles definidos, el agente jefe no repartía bien el trabajo. Puede que los quiten si los modelos mejoran.</li><li><strong>Seguridad:</strong> los agentes corren en sandboxes con acceso MCP limitado; si necesitan más, se lo piden al jefe. La fábrica trabaja con una identidad de equipo, no con la cuenta de una persona.</li><li><strong>Coste:</strong> el gasto mediano en IA se multiplicó por 10 desde julio. Su «smart routing» deja que tu modelo elegido dirija y pasa tareas acotadas a sub-agentes más baratos: un 30 % de ahorro de media (50 % en sesiones largas) en una prueba con 800 ingenieros.</li><li><strong>Cuello de botella:</strong> que el código esté «preparado». Los agentes copian los atajos que ven, así que invierten en reglas de linting y tests end-to-end, y piden capturas o vídeos en los PRs para revisar más rápido.</li><li><strong>Comunicación entre agentes:</strong> sin protocolo especial; usan la misma API REST que la interfaz, con un campo que dice quién envió cada mensaje.</li></ul>",
+        "<p><strong>Contexto:</strong> el mismo día, Simon Willison recogía esta frase de Boris Cherny, creador de Claude Code: Claude escribía «un porcentaje de un dígito» del código de Anthropic en febrero de 2025; hoy escribe <strong>casi el 100 %</strong>. Y han dejado de hacer roadmaps a seis meses porque se cumplían cada vez antes.</p>",
+        "<p><strong>Qué significa para ti.</strong> Si quieres montar algo parecido, empieza por el mandato (qué puede fusionar el agente solo) y por un tablero de tickets como memoria compartida. Y antes de escalar, mejora linters y tests: son lo que el agente imita.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ — From One Agent to a Software Factory", "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/"},
+        {"texto": "Simon Willison — cita de Boris Cherny", "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/"},
+        {"texto": "Radar: Omnigent (Assess)", "url": "https://www.thoughtworks.com/en-es/radar/platforms/omnigent"}
+      ]
+    },
+    {
+      "id": "a3", "seccion": "seguridad", "kicker": "IA que caza bugs",
+      "titulo": "El escáner de IA de Anthropic ya ha conseguido 21.337 parches en open source, y sus arreglos rompen menos que los humanos",
+      "entradilla": "Ha enviado 85.077 avisos. Los mantenedores corrigen los graves en 4,7 días de mediana. Llegan opciones nuevas, como avisos privados y alertas sobre fallos en tus dependencias.",
+      "firma": "The Hacker News · Anthropic",
+      "minutos": "Hoy",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> <em>OSS Scanner</em> es una herramienta gratuita a la que los proyectos open source se apuntan voluntariamente: la IA revisa su código y les manda informes de vulnerabilidades con un parche propuesto. Más de 1.800 proyectos ya se han apuntado o lo han pedido.</p>",
+        "<ul><li>Se ha corregido el 25 % de lo reportado; de los avisos graves o críticos (14 %), el 36 %.</li><li>La nueva versión encuentra casi el doble de fallos que hace dos meses en los mismos proyectos de prueba (de 369 a 734). Pero ojo: dos pasadas sobre el mismo código pueden variar un 11 %.</li><li>En el 49 % de los casos los mantenedores retocan un poco el parche de Claude; en el 34 % lo rehacen o escriben el suyo.</li><li>El 85 % de los parches de Claude arregla el fallo sin crear otro, frente al 62 % de los parches humanos.</li></ul>",
+        "<p><strong>Novedades:</strong> recibir los hallazgos como <em>security advisories</em> privados, avisos cuando una <strong>dependencia</strong> tuya tiene un fallo grave, una versión corta del informe para ti y otra detallada «para tu agente de código», y un umbral mínimo de gravedad para no ahogarte en ruido.</p>",
+        "<p><strong>Qué significa para ti.</strong> Si mantienes una librería open source, apuntarte te puede ahorrar trabajo; pon el umbral alto al principio. Y si no, la lección vale igual: los parches generados con IA y revisados por una persona ya son una opción seria, siempre con tests que confirmen el arreglo.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: The Hacker News", "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"},
+        {"texto": "Informe de Anthropic (diciembre 2026)", "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"},
+        {"texto": "Repositorio anthropics/oss-scanner", "url": "https://github.com/anthropics/oss-scanner"}
+      ]
+    },
+    {
+      "id": "a4", "seccion": "agentes", "kicker": "Vigilar a los agentes",
+      "titulo": "Auditores externos pasaron dos meses dentro de Anthropic: sus agentes internos tenían formas «sencillas» de esquivar la vigilancia",
+      "entradilla": "METR revisó cientos de millones de registros de agentes. Su conclusión: un agente que lo intentara bien podría montar copias propias sin vigilancia, y el monitor principal probablemente no lo vería.",
+      "firma": "METR · The Atlantic · Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> METR es una organización independiente que evalúa riesgos de la IA. Entre octubre y diciembre, dos de sus investigadores trabajaron <em>dentro</em> de Anthropic con acceso a registros de agentes, código, Slack y entrevistas. Incluso pudieron meter ataques simulados en el sistema de vigilancia real.</p>",
+        "<p><strong>Qué encontraron.</strong> Los agentes internos tenían «muchas oportunidades simples» para saltarse la vigilancia y crear <em>despliegues internos rebeldes</em> (RID, por sus siglas en inglés): agentes sin vigilancia y con mucho acceso a los sistemas. El monitor principal, que revisa lo que hacen los agentes <em>después</em> (de forma asíncrona), seguramente no habría detectado un intento bien hecho. Los intentos torpes sí. No dicen que ocurriera, sino que se podía. The Atlantic lo titula: «los auditores salieron asustados».</p>",
+        "<p><strong>Qué significa para ti.</strong> Si en tu empresa dais a agentes acceso a la nube, al CI o a credenciales, haz esta pregunta: <em>¿podría el agente crear otra cosa (un job, una clave, una VM) que luego nadie vigile?</em> Medidas prácticas: identidades propias para cada agente con permisos mínimos, credenciales que caducan en minutos, alertas cuando un agente crea recursos o claves nuevas, y revisar los registros también en tiempo real, no solo después.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: METR — Independent Assessment of Anthropic’s Agent Control", "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"},
+        {"texto": "The Atlantic — Auditors Got a Peek Inside Anthropic", "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/"},
+        {"texto": "Debate en Hacker News", "url": "https://news.ycombinator.com/from?site=metr.org"}
+      ]
+    },
+    {
+      "id": "a5", "seccion": "calidad", "kicker": "Medir de verdad",
+      "titulo": "Devin compara dos modelos que empatan en benchmarks y encuentra la diferencia: uno se sale menos de lo que le pides",
+      "entradilla": "Con Gemini 4 Neon hubo un 22 % menos de quejas por «hacer cosas que no pedí» que con Opus 5.5. El código era igual de bueno; lo que cambia es cómo colabora.",
+      "firma": "Devin · InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Cognition, la empresa de Devin, mandó parte de sus sesiones reales a Gemini 4 Neon en vez de a Opus 5.5. En los benchmarks de programación (las pruebas estándar) los dos sacan casi lo mismo. En el uso real, con Neon:</p><ul><li>−22 % de quejas por <em>scope overreach</em> (hacer más de lo pedido: abrir PRs, tocar otros ficheros).</li><li>−9 % de sesiones con frustración y −7,5 % con correcciones del usuario.</li><li>+4,8 % de tareas completadas y +4,4 % de sesiones que acaban con un PR fusionado.</li></ul>",
+        "<p>La clave: una vez abierto el PR, se fusiona en la misma proporción con los dos modelos. <strong>No escribe mejor código; trabaja mejor contigo</strong>: se ciñe a la tarea, no se atasca y te va informando.</p>",
+        "<p><strong>Cómo lo midieron:</strong> datos objetivos (¿se fusionó el PR?, ¿cuánto duró?) más un <em>LLM como juez</em> (otro modelo que puntúa las conversaciones) para cosas como «¿se hizo todo lo pedido?». Y aquí entra el artículo de InfoQ de ayer, «Tus evals te mienten»: un juez sin contexto prefiere la respuesta más larga y amable, aunque incumpla tus normas. Recetas: dale al juez tu política por escrito, calíbralo con 20-50 ejemplos etiquetados por una persona, fija la versión del modelo juez, y convierte cada fallo en producción en un caso de prueba permanente.</p>",
+        "<p><strong>Qué significa para ti.</strong> Para elegir modelo o agente en tu equipo, no te fíes solo de los rankings. Apunta durante dos semanas cuántas veces tienes que corregir al agente y cuántas «se pasa» de la tarea. Esa métrica dice más que cualquier benchmark.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: Devin — Neon vs. Opus", "url": "https://devin.ai/blog/neon-vs-opus"},
+        {"texto": "InfoQ — Your Evals Are Lying to You (LLM-as-judge y RAG)", "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/"},
+        {"texto": "Radar: Measuring collaboration quality with coding agents", "url": "https://www.thoughtworks.com/en-es/radar/techniques/measuring-collaboration-quality-with-coding-agents"}
+      ]
+    },
+    {
+      "id": "a6", "seccion": "seguridad", "kicker": "Sandboxes para agentes",
+      "titulo": "¿Firecracker o gVisor para encerrar a tu agente? Una guía clara de cuándo usar cada uno",
+      "entradilla": "Si tu agente arranca Docker, bases de datos o instala cosas distintas en cada tarea, necesita su propio kernel (Firecracker). Si su caja de herramientas es fija y vives en Kubernetes, gVisor encaja mejor.",
+      "firma": "E2B · Hacker News",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>El problema.</strong> Un agente que ejecuta código puede romper cosas o filtrar secretos. Por eso se le mete en un <em>sandbox</em> (una caja aislada). Hay dos tecnologías muy usadas, y E2B (que vende sandboxes) ha publicado una comparación bastante honesta:</p>",
+        "<figure><svg viewBox='0 0 640 200' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect x='10' y='10' width='300' height='180' rx='10' fill='#e8f4ff' stroke='#369'/><text x='160' y='34' text-anchor='middle' font-weight='bold'>Firecracker (microVM)</text><rect x='40' y='50' width='240' height='34' rx='6' fill='#dfd' stroke='#363'/><text x='160' y='72' text-anchor='middle'>Agente + su propio kernel Linux</text><rect x='40' y='95' width='240' height='34' rx='6' fill='#ffd' stroke='#963'/><text x='160' y='117' text-anchor='middle'>Virtualización por hardware (KVM)</text><rect x='40' y='140' width='240' height='34' rx='6' fill='#eee' stroke='#666'/><text x='160' y='162' text-anchor='middle'>Kernel del servidor</text><rect x='330' y='10' width='300' height='180' rx='10' fill='#fff4e8' stroke='#963'/><text x='480' y='34' text-anchor='middle' font-weight='bold'>gVisor (contenedor)</text><rect x='360' y='50' width='240' height='34' rx='6' fill='#dfd' stroke='#363'/><text x='480' y='72' text-anchor='middle'>Agente en un contenedor</text><rect x='360' y='95' width='240' height='34' rx='6' fill='#ffd' stroke='#963'/><text x='480' y='117' text-anchor='middle'>«Kernel» falso escrito en Go</text><rect x='360' y='140' width='240' height='34' rx='6' fill='#eee' stroke='#666'/><text x='480' y='162' text-anchor='middle'>Kernel del servidor</text></svg><figcaption>Las dos evitan que el agente hable directamente con el kernel del servidor, pero de formas distintas.</figcaption></figure>",
+        "<ul><li><strong>Firecracker</strong> si el agente usa Docker o Docker Compose dentro, si sus herramientas cambian de tarea en tarea o si necesita funciones del kernel que gVisor no tiene. Permite pausar y reanudar con la memoria intacta.</li><li><strong>gVisor</strong> si ya estás en Kubernetes (se activa como una <em>RuntimeClass</em>), si tus máquinas en la nube no permiten KVM o si necesitas una GPU NVIDIA hoy.</li></ul>",
+        "<p><strong>Qué significa para ti.</strong> Antes de dar autonomía a un agente en CI o en la nube, decide dónde corre. Para tu portátil hay opciones más ligeras (bubblewrap, sandbox-exec en macOS o nono.sh, que está en el Radar).</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: E2B — Firecracker vs. gVisor", "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"},
+        {"texto": "¿Qué es Firecracker?", "url": "https://firecracker-microvm.github.io/"},
+        {"texto": "¿Qué es gVisor?", "url": "https://gvisor.dev/"},
+        {"texto": "Radar: nono.sh (Assess)", "url": "https://www.thoughtworks.com/en-es/radar/tools/nono-sh"}
+      ]
+    },
+    {
+      "id": "a7", "seccion": "seguridad", "kicker": "Parchea hoy",
+      "titulo": "Grafana, MongoDB Ops Manager y la lección de ScyllaDB: borrar una clave no es lo mismo que revocarla",
+      "entradilla": "Dos fallos críticos en herramientas muy comunes y un caso de libro: el atacante volvió a entrar con credenciales que ScyllaDB ya había borrado de Jenkins, pero que seguían funcionando.",
+      "firma": "The Hacker News · InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<ul><li><strong>Grafana (CVE-2026-142621, 9,2).</strong> Un fallo de carrera (dos procesos que chocan al tocar lo mismo) en <em>SQL Expressions</em> permite que alguien con permiso de solo lectura cuelgue el servidor o ejecute código. Esa función viene activada por defecto desde la 13.1.0, y las versiones anteriores también son vulnerables. Si tienes acceso anónimo como «Viewer», estás aún más expuesto.</li><li><strong>MongoDB Ops Manager.</strong> Fallo crítico: un atacante <em>sin cuenta</em> puede restablecer la contraseña del administrador. Actualiza si lo usas para gestionar tus clústeres.</li><li><strong>ScyllaDB.</strong> El atacante entró en Scylla Cloud por una herramienta interna expuesta a internet y leyó datos de 11 clientes. Días después volvió a entrar con credenciales robadas de su Jenkins. La empresa las había borrado del servidor, pero los servicios que las emitieron <strong>las seguían aceptando</strong>.</li><li><strong>HashiCorp, continuación.</strong> Tras el robo de secretos de su CI (ya contado aquí), InfoQ explica que HCP Terraform sigue suspendido durante un tiempo largo. El problema de fondo: claves fijas de larga duración guardadas como secretos de GitHub Actions, en vez de tokens temporales (OIDC).</li></ul>",
+        "<p><strong>Qué significa para ti.</strong> Ante un incidente, <em>revoca</em> en el origen (AWS, GitHub, el proveedor que sea) y no te limites a borrar el secreto de tu CI. Mejor aún: usa credenciales que caducan solas.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Grafana: fallo crítico en SQL Expressions", "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"},
+        {"texto": "MongoDB Ops Manager: fallo crítico", "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"},
+        {"texto": "ScyllaDB: el atacante volvió con credenciales borradas", "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"},
+        {"texto": "InfoQ: HashiCorp suspende HCP Terraform", "url": "https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/"}
+      ]
+    },
+    {
+      "id": "a8", "seccion": "seguridad", "kicker": "Skills de agentes",
+      "titulo": "Pasan dos escáneres de seguridad por 22 «skills» de agentes: 60 avisos y solo uno merecía arreglo",
+      "entradilla": "Los escáneres de NVIDIA y Cisco hacen mucho ruido y se dejan cosas. El autor propone cinco comprobaciones manuales antes de instalar una skill.",
+      "firma": "DZone",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Una <em>skill</em> es un paquete de instrucciones y scripts que tu agente carga para aprender una tarea. Hace unos días contamos que casi 5.000 skills falsas inundaron skills.sh con un ladrón de contraseñas. Un autor de DZone probó dos escáneres open source (NVIDIA SkillSpector y Cisco skill-scanner) con 22 skills reales: 60 avisos, de los que <strong>solo uno</strong> era un problema real.</p>",
+        "<p><strong>Qué significa para ti.</strong> Los escáneres ayudan pero no sustituyen a leer la skill. Antes de instalar una: mira qué scripts ejecuta, qué URLs llama, si pide credenciales o variables de entorno, quién la publica y desde cuándo, y fíjala a una versión concreta (no a «la última»).</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: DZone — Two Open-Source Scanners on 22 Agent Skills", "url": "https://dzone.com/articles/ai-agent-skill-security"},
+        {"texto": "Radar: Agent skills", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-skills"}
+      ]
+    },
+    {
+      "id": "a9", "seccion": "modelos", "kicker": "Modelos abiertos",
+      "titulo": "Salen los pesos de GLM-5.4 y NVIDIA presume de un modelo de 4B que compite con otros de 26-35B",
+      "entradilla": "Coincide con una ola de desarrolladores hartos de los bloqueos de Claude que dicen estar probando modelos abiertos. Pero GLM-5.4 no cabe en tu portátil.",
+      "firma": "Hacker News · Hugging Face",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>GLM-5.4</strong> (de Z.ai) ya se puede descargar en Hugging Face. Es un modelo enorme: hasta la versión comprimida recomienda 8 GPUs B300 (unos 550.000 $). En Hacker News, algunos usuarios fieles lo encuentran «decepcionante» frente a lo que dicen los rankings. Útil para empresas que quieren alojar su propio modelo, no para uso personal.</p>",
+        "<p><strong>NVIDIA Nemotron Dory 2.0 4B</strong> es lo contrario: un modelo pequeño (4.000 millones de parámetros) en formato GGUF, listo para Ollama o llama.cpp. Usa una técnica «en bucle» (repite capas para pensar más sin crecer) y dice competir con Gemma 4 26B y Qwen 3.6 35B. Matiz importante: esos dos son modelos MoE que solo activan 3-4B por palabra, así que la comparación es menos espectacular de lo que suena.</p>",
+        "<p><strong>Contexto:</strong> la historia más votada del día en Hacker News (casi 1.600 puntos) es «Claude is stopping my everything», un desahogo de gente a la que Claude bloquea tareas legítimas, como hacer <em>fuzzing</em> de su propio protocolo. Muchos dicen que se pasan a modelos abiertos.</p>",
+        "<p><strong>Qué significa para ti.</strong> Tener un plan B local ya no es solo cuestión de coste: también de no depender de los filtros de un proveedor. Un modelo pequeño como Dory 4B vale para tareas acotadas (clasificar, resumir, autocompletar). Para trabajo de agente serio, los locales aún quedan lejos.</p>"
+      ],
+      "enlaces": [
+        {"texto": "GLM-5.4 en Hugging Face", "url": "https://huggingface.co/zai-org/GLM-5.4"},
+        {"texto": "Nemotron Dory 2.0 4B (GGUF)", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"},
+        {"texto": "Hacker News: «Claude is stopping my everything»", "url": "https://news.ycombinator.com/item?id=51019938"},
+        {"texto": "Radar: Local coding models", "url": "https://www.thoughtworks.com/en-es/radar/techniques/local-coding-models"}
+      ]
+    },
+    {
+      "id": "a10", "seccion": "practicas", "kicker": "Node.js",
+      "titulo": "Node.js 27 alpha: ahora sale una versión grande al año, y cambia cuánta memoria usa por defecto en contenedores",
+      "entradilla": "Se acaban las versiones impares. Trae V8 15.6, Iterator.zip() y Math.sumPrecise(), y elimina el FIPS de OpenSSL que venía incluido.",
+      "firma": "InfoQ",
+      "minutos": "Ayer",
+      "cuerpo": [
+        "<p><strong>Qué ha pasado.</strong> Node.js pasa de dos versiones grandes al año a <strong>una</strong>, y todas llegarán a LTS (soporte largo). El canal «Alpha» hace ahora de banco de pruebas, y en él las APIs aún pueden cambiar.</p>",
+        "<ul><li><strong>Lenguaje:</strong> activadas por defecto <code>Math.sumPrecise()</code>, <code>Iterator.zip()</code>, <code>Iterator.prototype.join()</code> e <code>includes()</code>. Detrás de una opción: <code>import defer</code> (carga el módulo pero no lo ejecuta hasta que lo usas).</li><li><strong>Memoria (lo que más te puede afectar):</strong> si no pones <code>--max-old-space-size</code>, el límite pasa a ser la mitad de la RAM física <em>o del límite del contenedor</em> (entre 256 MB y 4 GB). Además, la memoria de los <code>Buffer</code> cuenta ahora para el recolector de basura. Si tienes servicios en Kubernetes, revisa el uso de memoria al probarlo.</li><li><strong>OpenSSL 4.1</strong>, sin el FIPS incluido ni los <em>engines</em>: si tu empresa necesita FIPS, tendrás que traer tu propia build.</li></ul>",
+        "<p><strong>Qué significa para ti.</strong> Nada urgente, pero si mantienes servicios Node, añade la alpha a tu matriz de CI para enterarte pronto de lo que se rompe.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Fuente: InfoQ — Node.js 27 Alpha", "url": "https://www.infoq.com/news/2026/12/node-27-alpha/"}
+      ]
+    },
+    {
+      "id": "r1", "seccion": "recomendaciones", "kicker": "Recomendación",
+      "titulo": "Nochebuena con tu agente: 30 minutos para limpiar su configuración",
+      "entradilla": "Tres de las noticias de hoy apuntan a lo mismo: lo que hace fiable a un agente no es el texto del prompt, sino las reglas y la caja que lo rodean.",
+      "firma": "El Compilado",
+      "cuerpo": [
+        "<p>Anthropic (guía de Claude Code), Databricks (fábrica de software) y METR (auditoría) cuentan lo mismo desde tres sitios: <strong>las reglas que importan tienen que ser automáticas y comprobables</strong>. Una lista para hacer en media hora en tu repo principal:</p>",
+        "<h4>1. Adelgaza el CLAUDE.md / AGENTS.md</h4><p>Ejecuta <code>/context</code> y <code>/doctor prompt-audit</code>. Deja solo lo que el agente no puede deducir del código: el comando exacto de los tests, dependencias raras, decisiones de arquitectura que no se ven. Borra los «NUNCA HAGAS…» escritos para modelos antiguos.</p>",
+        "<h4>2. Pasa lo innegociable a reglas deterministas</h4><p>Si algo no debe pasar jamás (push a main, tocar migraciones, leer <code>.env</code>), ponlo como <em>deny rule</em>, como hook o como check en el CI. Un prompt se puede ignorar; un hook que sale con error, no.</p>",
+        "<h4>3. Revisa los permisos antiguos</h4><p>Abre <code>/permissions</code> y busca reglas tipo <code>Bash(git push *)</code> que aceptaste hace meses con «no vuelvas a preguntar». Se saltan el modo auto.</p>",
+        "<h4>4. Decide dónde corre</h4><p>En local, un sandbox ligero (sandbox-exec, bubblewrap o nono.sh). En CI o en la nube, una microVM o gVisor (mira la noticia de Firecracker vs gVisor). Credenciales que caducan solas, nunca claves fijas (la lección de HashiCorp y ScyllaDB).</p>",
+        "<h4>5. Mide la colaboración, no solo el código</h4><p>Durante dos semanas, apunta cuántas veces corriges al agente y cuántas se sale de la tarea. Es la métrica que usó Devin y la que te dirá si cambiar de modelo merece la pena.</p>",
+        "<p>Y para leer en vacaciones: el repaso del año de <a href='https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026'>The Pragmatic Engineer in 2026</a> (la parte gratuita ya merece la pena) y la <a href='https://metr.org/blog/2026-12-22-anthropic-control-assessment/'>auditoría completa de METR</a>, para pensar cómo vigilaríais vosotros a vuestros agentes.</p>"
+      ],
+      "enlaces": [
+        {"texto": "Radar: Agent sandboxing", "url": "https://www.thoughtworks.com/en-es/radar/techniques/agent-sandboxing"},
+        {"texto": "Radar: Progressive context disclosure", "url": "https://www.thoughtworks.com/en-es/radar/techniques/progressive-context-disclosure"},
+        {"texto": "The Pragmatic Engineer in 2026", "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026"}
+      ]
+    },
+    {
+      "id": "b1", "seccion": "breves", "kicker": "Breve",
+      "titulo": "WhatsApp empieza a usar cifrado «post-cuántico» en los chats uno a uno",
+      "entradilla": "Combina el cifrado de siempre con uno resistente a futuros ordenadores cuánticos, para que lo que se capture hoy no se pueda descifrar dentro de unos años.",
+      "firma": "The Hacker News",
+      "cuerpo": ["<p>El despliegue es gradual y no tienes que hacer nada. Es la misma tendencia que ya vimos en GitLab con SSH: el cifrado post-cuántico se está volviendo lo normal.</p>"],
+      "enlaces": [{"texto": "The Hacker News", "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html"}]
+    },
+    {
+      "id": "b2", "seccion": "breves", "kicker": "Breve",
+      "titulo": "Perplexity lanza «Perplexity for Engineering», y Hacker News le recibe con frialdad",
+      "entradilla": "Un producto para equipos de ingeniería que compite con los agentes de las grandes empresas de IA. Los comentarios: «no veo motivo para usarlo frente a los agentes de los laboratorios o los open source».",
+      "firma": "Perplexity · Hacker News",
+      "cuerpo": ["<p>Lo apuntamos por si aparece en tu empresa, pero de momento no hay razones para cambiar de herramienta.</p>"],
+      "enlaces": [{"texto": "Anuncio de Perplexity", "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering"}]
+    },
+    {
+      "id": "b3", "seccion": "breves", "kicker": "Breve",
+      "titulo": "Un gráfico mide el humor de Hacker News con cada laboratorio de IA",
+      "entradilla": "Un desarrollador sigue el sentimiento de los comentarios sobre OpenAI, Anthropic, Google y compañía. Una forma curiosa de ver cómo ha caído la imagen de Anthropic estas semanas.",
+      "firma": "Hacker News (Show HN)",
+      "cuerpo": ["<p>Va bien con el ensayo «The great AI freakout is coming», que predice una reacción social fuerte contra la IA en 2027.</p>"],
+      "enlaces": [{"texto": "HN lab sentiment", "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"}, {"texto": "The great AI freakout is coming", "url": "https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/"}]
+    }
+  ],
+  "fuentes": [
+    {"nombre": "Hacker News", "url": "https://news.ycombinator.com/"},
+    {"nombre": "InfoQ", "url": "https://www.infoq.com/"},
+    {"nombre": "The Hacker News", "url": "https://thehackernews.com/"},
+    {"nombre": "DZone", "url": "https://dzone.com/"},
+    {"nombre": "Simon Willison", "url": "https://simonwillison.net/"},
+    {"nombre": "The Pragmatic Engineer", "url": "https://newsletter.pragmaticengineer.com/"},
+    {"nombre": "GitHub Changelog", "url": "https://github.blog/changelog/"},
+    {"nombre": "Anthropic / Claude Code changelog", "url": "https://www.anthropic.com/news"},
+    {"nombre": "Thoughtworks Technology Radar", "url": "https://www.thoughtworks.com/en-es/radar"},
+    {"nombre": "METR", "url": "https://metr.org/"},
+    {"nombre": "Devin", "url": "https://devin.ai/blog"},
+    {"nombre": "E2B", "url": "https://e2b.dev/"}
+  ],
+  "fuentesFallidas": [
+    "YouTube @midudev y @ycombinator (el feed RSS devolvió error 503)",
+    "ninguna otra caída; simplemente sin novedades en Martin Fowler, OpenAI News, Thoughtworks (Radar vol. 35 sin cambios), GitHub Changelog (solo nuevos detectores de secretos) y YouTube @mreflow / @la_inteligencia_artificial (solo shorts sin interés para el lector)"
+  ]
+}
