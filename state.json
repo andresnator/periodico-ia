@@ -1,6 +1,6 @@
 {
- "last_run": "2026-12-25T21:05:00+01:00",
- "last_edition": "2026-12-25",
+ "last_run": "2026-12-26T05:00:00+01:00",
+ "last_edition": "2026-12-26",
  "tried_items": [
   "Safe Chain (Thoughtworks Radar vol. 35, Assess)",
   "Programmatic tool calling (Thoughtworks Radar vol. 35, Assess)",
@@ -13,9 +13,20 @@
   "Agent pipeline responsibility (Thoughtworks Radar vol. 35, Assess)",
   "Harness quality evaluation (Thoughtworks Radar vol. 35, Assess)",
   "Omnigent (Thoughtworks Radar vol. 35, Assess)",
-  "AgentsView (Thoughtworks Radar vol. 35, Assess)"
+  "AgentsView (Thoughtworks Radar vol. 35, Assess)",
+  "nono.sh (Thoughtworks Radar vol. 35, Assess)"
  ],
  "published_urls": [
+  "https://ytimesy.com/blog/bash-only",
+  "https://news.ycombinator.com/item?id=51055600",
+  "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+  "https://news.ycombinator.com/item?id=51056347",
+  "https://aaryan1524.github.io/Visualize/",
+  "https://news.ycombinator.com/item?id=51053961",
+  "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+  "https://news.ycombinator.com/item?id=51054983",
+  "https://news.ycombinator.com/item?id=51056117",
+  "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
   "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
   "https://news.ycombinator.com/item?id=50843712",
   "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
@@ -630,14 +641,21 @@
   "Antes de volver al trabajo: cinco «frenos» para que tu agente no cambie cosas a tus espaldas",
   "Jensen Huang: NVIDIA pasará a ser también una empresa de modelos de IA «de frontera»",
   "Un tribunal de Países Bajos ordena a Meta dejar de vender allí sus gafas inteligentes",
-  "Roban más de 80 millones de dólares a Coinbase aprovechando un fallo en cómo procesaba los depósitos"
+  "Roban más de 80 millones de dólares a Coinbase aprovechando un fallo en cómo procesaba los depósitos",
+  "«Bash es la única herramienta que necesita un agente de código»: 240 pruebas, los mismos aciertos y hasta un 38 % menos de tokens",
+  "Opus 5.6 sube al nº 1 del índice de Artificial Analysis, y el dato útil es otro: en esfuerzo «bajo» ya supera al Opus 5.5 «máximo» por la octava parte",
+  "/visualize: una «skill» abierta que convierte una pregunta en una lección interactiva en 3D… a unos 8 dólares cada una",
+  "Menos herramientas, más jaula: cómo darle a tu agente «solo bash» sin darle las llaves de casa",
+  "Dejan a dos copias de un modelo charlar libremente y algunos acaban fantaseando con hacer daño a personas",
+  "Elon Musk dice que SpaceX entrena un modelo de 3,6 billones de parámetros en 220.000 GPU GB300",
+  "Una operación de INTERPOL contra fraudes por internet identifica 5.760 sospechosos y recupera 142 millones de dólares"
  ],
  "source_checkpoints": {
   "dzone_latest_pubdate": "Fri, 25 Dec 2026 20:00:00 GMT",
   "youtube_mreflow_latest": "2026-12-23T15:00:00+00:00",
   "youtube_la_inteligencia_artificial_latest": "2026-12-24T15:46:00+00:00",
   "thoughtworks_radar_volume": 35,
-  "thn_latest": "2026-12-25 attacker-abuses-universitys-firewall",
+  "thn_latest": "2026-12-26 interpol-led-cyber-fraud-operation",
   "infoq_latest": "2026-12-25 tech-debt presentation / aurora-cluster-groups",
   "github_changelog_latest": "2026-12-24 copilot-jetbrains-automations-cron",
   "openai_latest": "2026-12-22 chatgpt-financial-services",
@@ -646,7 +664,7 @@
   "youtube_midudev_latest": "2026-12-24T19:00",
   "youtube_yc_latest": "2026-12-18 controlling-computer-thoughts",
   "willison_latest": "2026-12-25T15:45 pelican-brass-band",
-  "hn_last_check": "2026-12-25T20:05:00+00:00",
+  "hn_last_check": "2026-12-26T04:00:00+00:00",
   "fowler_latest": "2026-12-21 fragments",
   "anthropic_latest": "2026-12-21 opus-5-6 (no new posts 12-25)"
  }
